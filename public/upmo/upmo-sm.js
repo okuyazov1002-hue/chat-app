@@ -51,7 +51,7 @@ e.addEventListener("click",function(){if(BUSY){return;}var pn=document.getElemen
 if(SEL===p.code){e.classList.add("smSelOn");}return e;}
 function draw(){
 var olw=document.getElementById("smList"),sc0=olw?olw.scrollTop:0;var pv0=null;if(olw){var pc=olw.querySelector(".smSelOn");if(pc){var lr=olw.getBoundingClientRect(),cr=pc.getBoundingClientRect();pv0={t:cr.top-lr.top+olw.scrollTop,h:cr.height};}}hold.innerHTML="";
-var L=el("div","flex:none;width:520px;height:calc(100% - 20px);margin:12px 0 8px 0;display:flex;flex-direction:column;min-height:0;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;box-shadow:0 2px 10px rgba(106,90,214,.08);overflow:hidden;");
+var L=el("div","flex:none;width:520px;height:calc(100% - 20px);margin:12px 0 8px 0;display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(106,90,214,.08);overflow:hidden;");
 var hl=el("div","flex:none;display:flex;align-items:center;padding:12px 8px 8px;margin:0 0 0 7px;width:504px;box-sizing:border-box;");
 var si=document.createElement("input");si.type="text";si.id="smSearch";si.value=PQ;si.placeholder="\u041f\u043e\u0438\u0441\u043a: \u043a\u043e\u0434, \u043d\u0430\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u0438\u0435";
 si.style.cssText="box-sizing:border-box;flex:1 1 auto;min-width:0;height:26px;margin:0;padding:0 12px;border:0;border-radius:13px;outline:none;background:#fff;box-shadow:inset 0 0 0 1px #d9d3f7;font:700 9px system-ui,sans-serif;color:#1f2547;";
@@ -103,7 +103,7 @@ var q=PQ.trim().toLowerCase();
 LUs=[];var ls=items().filter(function(p){return !q||(p.code+" "+(p.name||"")).toLowerCase().indexOf(q)>=0;});
 if(!ls.length){LW.appendChild(el("div","padding:10px 27px;font:700 10px system-ui,sans-serif;color:#9aa0bf;","\u041d\u0435\u0442 \u0437\u0430\u043f\u0438\u0441\u0435\u0439"));}
 ls.forEach(function(p){LW.appendChild(rowEl(p));});
-L.appendChild(LW);hold.appendChild(L);LW.id="smList";LW.scrollTop=sc0;
+try{var tc=0,tp=0;ls.forEach(function(p){var r=SM[p.code]||{},has=r.cost!==undefined&&r.cost!=="",pd=paidOf(p.code),c0=has?nm(r.cost):0;var si=(r.status)?ST.indexOf(r.status):0;if(si===2){c0=pd;}tc+=c0;tp+=pd;});var TB=el("div","flex:none;display:flex;align-items:center;gap:18px;justify-content:flex-end;box-sizing:border-box;width:504px;margin:0 0 6px 7px;padding:6px 16px;border-bottom:1px solid #e3e7f0;font:700 9px system-ui,sans-serif;color:#1f2547;");TB.id="smTot";[["Итого стоимость",fm(tc),"#1f2547"],["Оплачено",fm(tp),"#1e7a43"],["Остаток",fm(tc-tp),(tc-tp<0)?"#d9534f":"#1f2547"]].forEach(function(z){var c=el("div","display:flex;gap:6px;align-items:baseline;");c.appendChild(el("span","color:#6b7280;",z[0]));c.appendChild(el("span","color:"+z[2]+";",z[1]));TB.appendChild(c);});L.appendChild(TB);}catch(e){}L.appendChild(LW);hold.appendChild(L);LW.id="smList";LW.scrollTop=sc0;
 var sp=items().filter(function(p){return p.code===SEL;})[0];if(sp){hold.appendChild(pnl(sp));}
 }
 draw();
