@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPMO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/side.css">
+</head>
+<body style="margin:0">
+<aside class="upmo-side">
+  <div class="logo" aria-hidden="true">
+    <i class="o" style="height:15px"></i><i class="f" style="height:23px"></i><i class="o" style="height:30px"></i><i class="g" style="height:38px"></i>
+  </div>
+  <div class="mid">
+    <nav aria-label="Основное меню">
+      <a href="/" class="active" style="--i:0" aria-label="Главная" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></a>
+      <a href="/map.html" style="--i:1" aria-label="Карта"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></a>
+      <a href="/gantt.html" style="--i:2" aria-label="Диаграмма Ганта"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="9" height="4" rx="1.5"/><rect x="8" y="10" width="12" height="4" rx="1.5"/><rect x="5" y="16" width="10" height="4" rx="1.5"/></svg></a>
+      <a href="/report.html" style="--i:3" aria-label="Отчёт"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></a>
+      <a href="/staff.html" style="--i:4" aria-label="Персонал"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 2 4.5 5"/></svg></a>
+    </nav>
+  </div>
+  <div class="spacer"></div>
+</aside>
+<main id="view" style="margin-left:124px;padding:28px"></main>
+<script>
+(function(){
+  var nav=document.querySelector(".upmo-side nav"),view=document.getElementById("view"),links=nav.querySelectorAll("a");
+  var names={"/":"home","/map.html":"map","/gantt.html":"gantt","/report.html":"report","/staff.html":"staff"};
+  function show(p){
+    links.forEach(function(a){var on=a.getAttribute("href")===p;a.classList.toggle("active",on);if(on){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}});
+    show.t=(show.t||0)+1;var my=show.t;view.classList.add("out");Promise.all([fetch("/view/"+(names[p]||"home"),{credentials:"same-origin"}).then(function(r){if(r.redirected&&r.url.indexOf("login.html")>-1){location.href="/login.html";return ""}return r.ok?r.text():""}),new Promise(function(ok){setTimeout(ok,220)})]).then(function(x){if(my!==show.t)return;view.innerHTML=x[0];view.querySelectorAll("script").forEach(function(s){var n=document.createElement("script");n.textContent=s.textContent;s.replaceWith(n)});view.classList.remove("out")});
+  }
+  nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var p=a.getAttribute("href");if(p===location.pathname)return;history.pushState(null,"",p);show(p)});
+  window.addEventListener("popstate",function(){show(location.pathname)});
+  show(location.pathname);
+})();
+</script>
+<script src="/bg-waves.js" defer></script>
+</body>
+</html>
+
+
+

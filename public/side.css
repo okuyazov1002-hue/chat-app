@@ -1,0 +1,40 @@
+﻿.upmo-side{position:fixed;left:20px;top:20px;bottom:20px;width:64px;display:flex;flex-direction:column;z-index:50;font-family:Inter,system-ui,sans-serif}
+.upmo-side .logo{width:64px;height:64px;flex:none;box-sizing:border-box;border-radius:24px;background:#E9E1D3;box-shadow:7px 7px 15px #C7BBA3,-7px -7px 15px #FCF8EE;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:17px}
+.upmo-side .logo i{width:6px;border-radius:3px;box-sizing:border-box;display:block}
+.upmo-side .logo i:nth-child(1){height:11px!important}
+.upmo-side .logo i:nth-child(2){height:17px!important}
+.upmo-side .logo i:nth-child(3){height:22px!important}
+.upmo-side .logo i:nth-child(4){height:28px!important}
+.upmo-side .logo .o{border:1.2px solid #7A4E2D;background:#FBF6EA}
+.upmo-side .logo .f{background:#7A4E2D}
+.upmo-side .logo .g{background:#C9913F}
+.upmo-side .mid{flex:1;display:flex;align-items:center;justify-content:center}
+.upmo-side .spacer{width:64px;height:64px;flex:none}
+.upmo-side nav{width:64px;box-sizing:border-box;border-radius:32px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:9px;background:#E9E1D3;box-shadow:7px 7px 15px #C7BBA3,-7px -7px 15px #FCF8EE}
+.upmo-side nav a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E9E1D3;box-shadow:4px 4px 8px #C7BBA3,-4px -4px 8px #FCF8EE;transition:box-shadow .2s}
+.upmo-side nav a svg{width:17px;height:17px;fill:none;stroke:#5A3E26;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upmo-side nav a:hover{box-shadow:2px 2px 5px #C7BBA3,-2px -2px 5px #FCF8EE}
+.upmo-side nav a.active{box-shadow:inset 4px 4px 8px #CBBFA8,inset -4px -4px 8px #FBF7EC}
+.upmo-side nav a.active svg{stroke:#7A4E2D}
+.upmo-side nav a:focus-visible{outline:2px solid #7A4E2D;outline-offset:3px}
+@keyframes sideIn{from{opacity:0;transform:translateX(-32px)}}
+@keyframes btnOut{from{opacity:0;transform:translateX(-18px) scale(.3)}to{opacity:1;transform:none}}
+.upmo-side .logo{animation:sideIn .7s cubic-bezier(.2,.8,.2,1) both}
+.upmo-side nav{animation:sideIn .7s cubic-bezier(.2,.8,.2,1) .15s both}
+.upmo-side nav a{animation:btnOut .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.8s + var(--i)*.12s)}
+@media (prefers-reduced-motion:reduce){.upmo-side .logo,.upmo-side nav,.upmo-side nav a{animation:none}}
+
+.upmo-side nav a{position:relative;transition:box-shadow .35s ease}
+.upmo-side nav a svg{transition:stroke .35s ease}
+.upmo-side nav a::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 4px 4px 8px #CBBFA8,inset -4px -4px 8px #FBF7EC;opacity:0;transition:opacity .35s ease}
+.upmo-side nav a.active{box-shadow:0 0 0 #C7BBA300,0 0 0 #FCF8EE00}
+.upmo-side nav a.active::after{opacity:1}
+#view{transition:opacity .25s ease}
+#view.out{opacity:0}
+@media (prefers-reduced-motion:reduce){.upmo-side nav a,.upmo-side nav a::after,.upmo-side nav a svg,#view{transition:none}}
+
+.upmo-side nav a::before{content:attr(aria-label);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-6px,-50%);padding:6px 11px;border-radius:13px;background:#E9E1D3;color:#3B2A1C;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:5px 5px 11px #C7BBA3,-5px -5px 11px #FCF8EE;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.upmo-side nav a:hover::before,.upmo-side nav a:focus-visible::before{opacity:1;transform:translate(0,-50%);transition-delay:.1s}
+@media (prefers-reduced-motion:reduce){.upmo-side nav a::before{transition:none}}
+
+

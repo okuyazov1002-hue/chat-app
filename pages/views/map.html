@@ -1,0 +1,123 @@
+<style>
+.mapwrap{position:fixed;left:100px;top:20px;bottom:20px;right:20px;display:flex;gap:16px;font-family:Inter,system-ui,sans-serif;color:#3B2A1C}
+.mapbox{flex:none;width:max-content;min-width:360px;max-width:50vw;box-sizing:border-box;border-radius:32px;padding:24px 18px 18px;display:flex;flex-direction:column;background:#E9E1D3;box-shadow:9px 9px 20px #C7BBA3,-9px -9px 20px #FCF8EE;transform-origin:left center;animation:mapOpen .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mapOpen{from{opacity:0;transform:translateX(-30px) scaleX(.55)}}
+.mapbox h2{margin:0 0 12px 8px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.msearch{width:100%;box-sizing:border-box;height:36px;border:0;border-radius:18px;padding:0 14px;margin-bottom:6px;font:inherit;font-size:11px;color:#3B2A1C;background:#E9E1D3;box-shadow:inset 3px 3px 7px #CBBFA8,inset -3px -3px 7px #FBF7EC}
+.msearch::placeholder{color:#6B5A48;opacity:1}
+.msearch:focus-visible,.mp button:focus-visible,.ob:focus-visible{outline:2px solid #7A4E2D;outline-offset:2px}
+#mapList{flex:1;overflow:auto;padding-right:4px}
+.mg{margin:10px 0 4px 8px;font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#6B5A48}
+.mp button{white-space:nowrap;display:block;width:100%;text-align:left;border:0;background:none;padding:7px 9px;border-radius:12px;font:inherit;font-size:10px;line-height:1.3;color:#3B2A1C;cursor:pointer;transition:box-shadow .25s ease}
+.mp button:hover,.mp.open>button{box-shadow:inset 3px 3px 7px #CBBFA8,inset -3px -3px 7px #FBF7EC}
+.mo{display:grid;grid-template-rows:0fr;opacity:0;font-size:9px;color:#6B5A48;transition:grid-template-rows .35s ease,opacity .3s ease}
+.mo>div{overflow:hidden;min-height:0}
+.mo span{display:block;padding:2px 11px 7px}
+.mp.open .mo{grid-template-rows:1fr;opacity:1}
+.mp .ob{white-space:nowrap;display:block;width:100%;text-align:left;border:0;background:none;padding:6px 9px 6px 22px;border-radius:10px;font:inherit;font-size:10px;color:#3B2A1C;cursor:pointer;transition:background .2s ease}
+.mp .ob:hover{background:rgba(122,78,45,.08)}
+.mp .ob.on{background:rgba(122,78,45,.16);font-weight:600}
+.mnone{margin:8px;font-size:10px;color:#6B5A48}
+.mg,.mp{animation:itemIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + min(var(--i)*.07s,1.4s))}
+@keyframes itemIn{from{opacity:0;transform:translateX(-14px)}}
+.mapview{flex:1;min-width:0;box-sizing:border-box;border-radius:32px;padding:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E9E1D3;box-shadow:9px 9px 20px #C7BBA3,-9px -9px 20px #FCF8EE;color:#6B5A48;font-size:12px;transform-origin:right center;animation:viewOpen .7s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes viewOpen{from{opacity:0;transform:translateX(30px) scaleX(.55)}}
+.mapview.has{padding:0;display:block}
+.mapview iframe{display:block;border:0;width:100%;height:100%;background:#fff}
+@media (prefers-reduced-motion:reduce){.mapbox,.mapview,.mg,.mp{animation:none}.mo,.mp button{transition:none}}
+.mp .ob span{display:inline;padding:0}
+</style>
+<div class="mapwrap">
+<section class="mapbox" aria-label="Проекты и объекты">
+  <h2>Проекты и объекты</h2>
+  <input class="msearch" id="mapSearch" type="search" placeholder="Поиск проекта или объекта" aria-label="Поиск проекта или объекта">
+  <div id="mapList"><div class="mnone">Загрузка…</div></div>
+</section>
+<section class="mapview" id="mapView" aria-label="Просмотр"><span>Выберите объект слева</span></section>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("mapList"),view=document.getElementById("mapView"),q=document.getElementById("mapSearch");
+  var G={main:"Основные проекты",aux:"Вспомогательные проекты",extra:"Другие проекты"};
+  /* Объекты проектов. Новые объекты добавлять сюда: file — путь к 3D-файлу в public/3d/ */
+  var OBJ=[
+    {code:"IEE03",name:"Главная понизительная подстанция №03",pv:6,objs:[]},
+    {code:"OXS01",name:"Кислородная станция",pv:3,objs:[
+      {code:"AB01",name:"Цех с бытовыми помещениями",file:"/3d/voc.html",v:"b21"},
+      {code:"ZZ01",name:"Общеплощадочные работы",file:"/3d/voc.html",v:"v3"},
+      {code:"AS01",name:"Блоки разделения воздуха",file:"/3d/voc.html",v:"b22"},
+      {code:"AS02",name:"Буферный резервуар воздуха КИПиА",file:"/3d/voc.html",v:"p346_983_40"},
+      {code:"AS03",name:"Вакуумный резервуар жидкого азота 20м3",file:"/3d/voc.html",v:"p182_1190_40"},
+      {code:"AS04",name:"Вакуумный резервуар жидкого кислорода 100м3",file:"/3d/voc.html",v:"p255_1190_40"},
+      {code:"AS05",name:"Насос жидкого кислорода",file:"/3d/voc.html",v:"p198_1145_35"},
+      {code:"AS06",name:"Испаритель жидкого кислорода",file:"/3d/voc.html",v:"p219_1088_35"},
+      {code:"AS07",name:"Испаритель жидкого азота",file:"/3d/voc.html",v:"p333_1141_35"},
+      {code:"AS08",name:"Водяной насос",file:"/3d/voc.html",v:"p240_1036_45"},
+      {code:"AS09",name:"Сброс отработанной жидкости",file:"/3d/voc.html",v:"p30_1035_40"},
+      {code:"AN01",name:"Анализаторная",file:"/3d/voc.html",v:"p122_1133_40"},
+      {code:"PP01",name:"Блок комплексной очистки",file:"/3d/voc.html",v:"b25"},
+      {code:"WC01",name:"Здание охлаждения",file:"/3d/voc.html",v:"b20"},
+      {code:"EX01",name:"Здания расширителя",file:"/3d/voc.html",v:"b24"},
+      {code:"CS01",name:"Компрессорная станция",file:"/3d/voc.html",v:"b19"},
+      {code:"TS01",name:"Здание электрощитовой с ТП",file:"/3d/voc.html",v:"b23"},
+      {code:"PP02",name:"Блок очистки и подготовки газов",file:"/3d/voc.html",v:"p924_643_60"},
+      {code:"CS02",name:"Воздушные фильтры",file:"/3d/voc.html",v:"p551_395_120"}
+    ]},    {code:"WAC01",name:"Водооборотный цикл",objs:[
+      {code:"WAC01",name:"ВОЦ: 3D-модель площадки",file:"/3d/voc.html",v:1}
+    ]}
+  ];
+  function objsOf(code){var r=[];OBJ.forEach(function(g){if(g.code===code){r=r.concat(g.objs)}});return r}
+  function bold(parent,code,name){var c=document.createElement("b");c.textContent=code;var n=document.createElement("span");n.textContent=" "+(name||"");parent.appendChild(c);parent.appendChild(n)}
+  var fr=null;
+  function goView(file,v){v=(typeof v==="string")?v:"v"+v;
+    var base=file.split("#")[0];
+    if(!fr){view.classList.add("has");view.textContent="";fr=document.createElement("iframe");fr.title="Карта";fr.setAttribute("allow","fullscreen");fr.src=base+"#"+v;view.appendChild(fr);return}
+    var cur=(fr.getAttribute("src")||"").split("#")[0];
+    if(cur!==base){fr.src=base+"#"+v;return}
+    try{fr.contentWindow.location.hash=v+"_"+Date.now()}catch(e){fr.src=base+"#"+v}
+  }
+  function open3d(x,btn){
+    [].forEach.call(box.querySelectorAll(".ob"),function(n){n.classList.remove("on")});
+    btn.classList.add("on");
+    goView(x.file,x.v||0);
+  }
+  function build(a){
+    box.textContent="";var k=0,codes={};
+    a.forEach(function(z){codes[z.code]=1});
+    var extra=OBJ.filter(function(g){return !codes[g.code]}).map(function(g){return {type:"extra",code:g.code,name:g.name}});
+    var all=a.concat(extra);
+    if(!all.length){var e=document.createElement("div");e.className="mnone";e.textContent="Проектов пока нет";box.appendChild(e);return}
+    ["main","aux","extra"].forEach(function(t){
+      var items=all.filter(function(z){return z.type===t});if(!items.length)return;
+      var grp=document.createElement("div");grp.className="grp";
+      var h=document.createElement("div");h.className="mg";h.textContent=G[t];h.style.setProperty("--i",k++);grp.appendChild(h);
+      items.forEach(function(z){
+        var d=document.createElement("div");d.className="mp";d.style.setProperty("--i",k++);
+        var os=objsOf(z.code);
+        d.dataset.s=(z.code+" "+(z.name||"")).toLowerCase();
+        d.dataset.o=os.map(function(x){return x.code+" "+x.name}).join(" ").toLowerCase();
+        var b=document.createElement("button");b.type="button";bold(b,z.code,z.name);
+        var o=document.createElement("div");o.className="mo";var w=document.createElement("div");
+        if(!os.length){var sp=document.createElement("span");sp.textContent="Объектов пока нет";w.appendChild(sp)}
+        else{os.forEach(function(x){var ob=document.createElement("button");ob.type="button";ob.className="ob";bold(ob,x.code,x.name);ob.addEventListener("click",function(){open3d(x,ob)});w.appendChild(ob)})}
+        o.appendChild(w);
+        b.addEventListener("click",function(){var was=d.classList.contains("open");[].forEach.call(box.querySelectorAll(".mp.open"),function(n){n.classList.remove("open")});if(!was)d.classList.add("open");var g=OBJ.filter(function(q){return q.code===z.code})[0];if(g&&(g.pv!=null||g.objs.length))goView("/3d/voc.html",g.pv!=null?g.pv:(g.objs[0].v||0))});
+        d.appendChild(b);d.appendChild(o);grp.appendChild(d);
+      });
+      box.appendChild(grp);
+    });
+  }
+  q.addEventListener("input",function(){
+    var s=q.value.trim().toLowerCase();
+    [].forEach.call(box.querySelectorAll(".grp"),function(g){
+      var any=false;
+      [].forEach.call(g.querySelectorAll(".mp"),function(p){
+        var inP=!s||p.dataset.s.indexOf(s)>-1,inO=!!s&&p.dataset.o.indexOf(s)>-1,m=inP||inO;
+        p.hidden=!m;if(m){any=true}p.classList.toggle("open",inO&&!inP);
+      });
+      g.hidden=!any;
+    });
+  });
+  fetch("/api/projects",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(a){build(a);goView("/3d/voc.html",0)});
+})();
+</script>
