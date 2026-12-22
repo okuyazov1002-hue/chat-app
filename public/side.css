@@ -1,4 +1,4 @@
-﻿.upmo-side{position:fixed;left:20px;top:20px;bottom:20px;width:64px;display:flex;flex-direction:column;z-index:50;font-family:Inter,system-ui,sans-serif}
+.upmo-side{position:fixed;left:20px;top:20px;bottom:20px;width:64px;display:flex;flex-direction:column;z-index:50;font-family:Inter,system-ui,sans-serif}
 .upmo-side .logo{width:64px;height:64px;flex:none;box-sizing:border-box;border-radius:24px;background:#E9E1D3;box-shadow:7px 7px 15px #C7BBA3,-7px -7px 15px #FCF8EE;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:17px}
 .upmo-side .logo i{width:6px;border-radius:3px;box-sizing:border-box;display:block}
 .upmo-side .logo i:nth-child(1){height:11px!important}
@@ -38,3 +38,24 @@
 @media (prefers-reduced-motion:reduce){.upmo-side nav a::before{transition:none}}
 
 
+
+.upmo-side .usr{position:absolute;left:0;bottom:0;width:64px;box-sizing:border-box;border-radius:32px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:9px;background:#E9E1D3;box-shadow:7px 7px 15px #C7BBA3,-7px -7px 15px #FCF8EE;animation:sideIn .7s cubic-bezier(.2,.8,.2,1) .3s both}
+.upmo-side .usr button{position:relative;width:40px;height:40px;border:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#E9E1D3;box-shadow:4px 4px 8px #C7BBA3,-4px -4px 8px #FCF8EE;transition:box-shadow .2s ease}
+.upmo-side .usr button svg{width:17px;height:17px;fill:none;stroke:#5A3E26;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upmo-side .usr button.out svg{stroke:#B3261E}
+.upmo-side .usr button:hover{box-shadow:2px 2px 5px #C7BBA3,-2px -2px 5px #FCF8EE}
+.upmo-side .usr button:focus-visible{outline:2px solid #7A4E2D;outline-offset:3px}
+.upmo-side .usr button::before{content:attr(aria-label);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-6px,-50%);padding:6px 11px;border-radius:13px;background:#E9E1D3;color:#3B2A1C;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:5px 5px 11px #C7BBA3,-5px -5px 11px #FCF8EE;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.upmo-side .usr button:hover::before,.upmo-side .usr button:focus-visible::before{opacity:1;transform:translate(0,-50%);transition-delay:.1s}
+.usr-toast{position:fixed;left:100px;bottom:28px;z-index:80;padding:8px 14px;border-radius:14px;background:#E9E1D3;color:#3B2A1C;font:600 11px Inter,system-ui,sans-serif;box-shadow:5px 5px 11px #C7BBA3,-5px -5px 11px #FCF8EE}
+@media (prefers-reduced-motion:reduce){.upmo-side .usr{animation:none}.upmo-side .usr button,.upmo-side .usr button::before{transition:none}}
+.upmo-side .logo{align-items:center;padding-bottom:0;text-decoration:none}
+.upmo-side .logo svg{display:block;filter:drop-shadow(4px 4px 4px #B3A586) drop-shadow(-3px -3px 3px #FFFBF1)}
+.upmo-side .usr{animation-delay:.15s}
+.upmo-side .usr button{animation:btnOut .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.8s + var(--i)*.12s)}
+@media (prefers-reduced-motion:reduce){.upmo-side .usr button{animation:none}}
+.upmo-side .logo svg{filter:drop-shadow(2px 2px 2px #B3A586) drop-shadow(-1.5px -1.5px 2px #FFFBF1)}
+.upmo-side .logo .a{transform-box:fill-box;transform-origin:center;animation:upmoAnim 3s ease-in-out infinite}
+.upmo-side .logo .ph1{animation-delay:-1.5s}
+@keyframes upmoAnim{0%,100%{transform:scale(1,1.25)}50%{transform:scale(1,.4)}}
+@media (prefers-reduced-motion:reduce){.upmo-side .logo .a{animation:none}}

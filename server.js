@@ -100,7 +100,7 @@ app.get("/api/gantt/:project", ganttAuth, async function (req, res) {
 app.post("/api/gantt/:project/task", ganttAuth, async function (req, res) {
   try {
     const b = req.body || {}, name = gstr(b.name, 200), start = gdate(b.start), end = gdate(b.end), stage = Number(b.stage);
-    if (!name || !start || !end || end < start || !Number.isInteger(stage) || stage < 0 || stage > 3) return res.status(400).json({ error: "bad" });
+    if (!name || !start || !end || end < start || !Number.isInteger(stage) || stage < 0 || stage > 999) return res.status(400).json({ error: "bad" });
     const doc = { id: gid(), project: gstr(req.params.project, 40), stage: stage, name: name, start: start, end: end };
     await gcol("gantt_tasks").insertOne(Object.assign({}, doc));
     res.json(doc);
@@ -113,7 +113,7 @@ app.put("/api/gantt/task/:id", ganttAuth, async function (req, res) {
     if (b.name != null) { const n = gstr(b.name, 200); if (!n) return res.status(400).json({ error: "bad" }); set.name = n; }
     if (b.start != null) { const d = gdate(b.start); if (!d) return res.status(400).json({ error: "bad" }); set.start = d; }
     if (b.end != null) { const d = gdate(b.end); if (!d) return res.status(400).json({ error: "bad" }); set.end = d; }
-    if (b.stage != null) { const st = Number(b.stage); if (!Number.isInteger(st) || st < 0 || st > 3) return res.status(400).json({ error: "bad" }); set.stage = st; }
+    if (b.stage != null) { const st = Number(b.stage); if (!Number.isInteger(st) || st < 0 || st > 999) return res.status(400).json({ error: "bad" }); set.stage = st; }
     const cur = await gcol("gantt_tasks").findOne({ id: gstr(req.params.id, 40) }, { projection: { _id: 0 } });
     if (!cur) return res.status(404).json({ error: "none" });
     const nx = Object.assign({}, cur, set);
@@ -149,6 +149,81 @@ app.post("/api/gantt/:project/link", ganttAuth, async function (req, res) {
 app.delete("/api/gantt/link/:id", ganttAuth, async function (req, res) {
   try { await gcol("gantt_links").deleteOne({ id: gstr(req.params.id, 40) }); res.json({ ok: true }); }
   catch (e) { res.status(500).json({ error: "db" }); }
+});
+app.use("/api/gstages", express.json({ limit: "1mb" }));
+app.use("/api/projects", express.json({ limit: "1mb" }));
+const pq = function (id) { const n = Number(id); return Number.isFinite(n) ? { $or: [{ id: id }, { id: n }] } : { id: id }; };
+const ptype = function (v) { return v === "aux" ? "aux" : "main"; };
+app.post("/api/projects", ganttAuth, async function (req, res) {
+  try {
+    const code = gstr(req.body.code, 20).toUpperCase(), name = gstr(req.body.name, 200);
+    if (!code || !name) return res.status(400).json({ error: "bad" });
+    const col = gcol("tender_reg");
+    if (await col.findOne({ code: code })) return res.status(409).json({ error: "dup" });
+    const last = await col.find({}, { projection: { ord: 1 } }).sort({ ord: -1 }).limit(1).toArray();
+    const doc = { id: gid(), type: ptype(req.body.type), code: code, name: name, ord: ((last[0] && Number(last[0].ord)) || 0) + 1 };
+    await col.insertOne(doc);
+    res.json({ id: doc.id, type: doc.type, code: doc.code, name: doc.name, ord: doc.ord });
+  } catch (e) { res.status(500).json({ error: "server" }); }
+});
+app.put("/api/projects/:id", ganttAuth, async function (req, res) {
+  try {
+    const col = gcol("tender_reg"), cur = await col.findOne(pq(req.params.id));
+    if (!cur) return res.status(404).json({ error: "none" });
+    const set = {};
+    if (req.body.name != null) { const n = gstr(req.body.name, 200); if (!n) return res.status(400).json({ error: "bad" }); set.name = n; }
+    if (req.body.type != null) set.type = ptype(req.body.type);
+    if (req.body.code != null) {
+      const c = gstr(req.body.code, 20).toUpperCase();
+      if (!c) return res.status(400).json({ error: "bad" });
+      if (c !== cur.code) { if (await col.findOne({ code: c })) return res.status(409).json({ error: "dup" }); set.code = c; }
+    }
+    if (Object.keys(set).length) await col.updateOne({ _id: cur._id }, { $set: set });
+    if (set.code) {
+      for (const n of ["gantt_tasks", "gantt_links", "gantt_stages"]) await gcol(n).updateMany({ project: cur.code }, { $set: { project: set.code } });
+    }
+    const o = Object.assign({}, cur, set);
+    res.json({ id: o.id, type: o.type, code: o.code, name: o.name, ord: o.ord });
+  } catch (e) { res.status(500).json({ error: "server" }); }
+});
+app.delete("/api/projects/:id", ganttAuth, async function (req, res) {
+  try {
+    const col = gcol("tender_reg"), cur = await col.findOne(pq(req.params.id));
+    if (!cur) return res.status(404).json({ error: "none" });
+    await col.deleteOne({ _id: cur._id });
+    for (const n of ["gantt_tasks", "gantt_links", "gantt_stages"]) await gcol(n).deleteMany({ project: cur.code });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: "server" }); }
+});
+app.get("/api/gstages", ganttAuth, async function (req, res) {
+  try { res.json(await gcol("gantt_stages").find({}, { projection: { _id: 0 } }).sort({ project: 1, ord: 1 }).toArray()); }
+  catch (e) { res.status(500).json({ error: "server" }); }
+});
+app.put("/api/gstages/:project", ganttAuth, async function (req, res) {
+  try {
+    const p = gstr(req.params.project, 40), a = Array.isArray(req.body.stages) ? req.body.stages : null;
+    if (!p || !a || a.length < 1 || a.length > 20) return res.status(400).json({ error: "bad" });
+    const seen = {}, list = [];
+    for (let i = 0; i < a.length; i++) {
+      const k = Number(a[i] && a[i].key), nm = gstr(a[i] && a[i].name, 60);
+      if (!Number.isInteger(k) || k < 0 || k > 999 || seen[k] || !nm) return res.status(400).json({ error: "bad" });
+      seen[k] = 1; list.push({ project: p, key: k, name: nm, ord: i });
+    }
+    const col = gcol("gantt_stages"), prevDocs = await col.find({ project: p }).toArray();
+    const prev = prevDocs.length ? prevDocs.map(function (d) { return d.key; }) : [0, 1, 2, 3];
+    const gone = prev.filter(function (k) { return !seen[k]; });
+    if (gone.length) {
+      const dead = await gcol("gantt_tasks").find({ project: p, stage: { $in: gone } }, { projection: { id: 1 } }).toArray();
+      const ids = dead.map(function (d) { return d.id; });
+      if (ids.length) {
+        await gcol("gantt_links").deleteMany({ project: p, $or: [{ from: { $in: ids } }, { to: { $in: ids } }] });
+        await gcol("gantt_tasks").deleteMany({ project: p, id: { $in: ids } });
+      }
+    }
+    await col.deleteMany({ project: p });
+    await col.insertMany(list);
+    res.json(list.map(function (d) { return { project: d.project, key: d.key, name: d.name, ord: d.ord }; }));
+  } catch (e) { res.status(500).json({ error: "server" }); }
 });
 app.listen(process.env.PORT || 3000);
 

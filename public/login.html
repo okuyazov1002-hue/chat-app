@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -20,7 +20,11 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:flex-end;p
 .top.gold{opacity:.6;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 140' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C110 90 210 -10 330 40 S470 10 520 30 L520 0 L0 0 Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 140' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C110 90 210 -10 330 40 S470 10 520 30 L520 0 L0 0 Z'/%3E%3C/svg%3E")}
 .card{position:relative;z-index:1;width:380px;max-width:calc(100vw - 32px);border-radius:42px;padding:36px 34px;display:flex;flex-direction:column;align-items:center;background:#ECE4D4;box-shadow:14px 14px 30px #C9BDA5,-12px -12px 26px #FDF9F0}
 .head{display:flex;align-items:center;justify-content:center;gap:16px}
-.logo{width:84px;flex:none}
+.logo{width:88px;height:88px;flex:none;border-radius:32px;background:#E9E1D3;box-shadow:9px 9px 20px #C7BBA3,-9px -9px 20px #FCF8EE;display:flex;align-items:center;justify-content:center}
+.logo svg{display:block;filter:drop-shadow(3px 3px 4px #C2B699) drop-shadow(-3px -3px 3px #FFFCF3)}
+.bt{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.bt h1{margin:0;font-size:46px;line-height:1;font-weight:800;letter-spacing:1px;color:#F1E9DA;text-shadow:3px 3px 6px #C2B699,-3px -3px 6px #FFFCF3}
+.bt .sub{margin:0;font-size:8.5px;font-weight:600;letter-spacing:.2px;color:#3B2A1C}
 h1{margin:0;font-size:36px;font-weight:700;letter-spacing:1px;line-height:1.1;color:#3B2A1C}
 .fld{display:block;width:100%;margin-top:16px}
 .fld.first{margin-top:26px}
@@ -49,42 +53,42 @@ button{margin-top:24px;width:100%;height:56px;border:0;border-radius:28px;font-s
 .go .lgw{animation:lgwave 1.8s ease-in-out infinite;animation-delay:calc(2.2s + var(--i)*.15s)}
 .go .lgsw{animation:lgshw 1.8s ease-in-out infinite;animation-delay:calc(2.2s + var(--i)*.15s)}
 @media (prefers-reduced-motion: reduce){.go .lgw,.go .lgsw{animation:none}}
-input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:#3B2A1C;caret-color:#3B2A1C;transition:background-color 99999s ease-in-out 0s}@media (max-width:700px){body{justify-content:center;padding-right:0}}.show{align-self:flex-start;display:flex;align-items:center;gap:8px;margin:14px 0 0 8px;font-size:14px;color:#6B5A48;cursor:pointer}.show input{width:16px;height:16px;padding:0;margin:0;border-radius:4px;box-shadow:none;accent-color:#7A4E2D}.forgot{width:auto;height:auto;margin-top:16px;padding:4px 8px;border-radius:8px;background:none;box-shadow:none;color:#7A4E2D;font-size:14px;font-weight:600;letter-spacing:0}.forgot:hover{text-decoration:underline}.hint{display:none;margin:12px 0 0;font-size:13px;line-height:1.4;color:#6B5A48;text-align:center}.hint.on{display:block}.card,.card *{-webkit-user-select:none;user-select:none;caret-color:transparent}.card input[type=text],.card input[type=password]{-webkit-user-select:text;user-select:text;caret-color:#3B2A1C}.card label{cursor:default}.card input{cursor:text}.card .show,.card .show *{cursor:pointer}.card{transition:transform .7s cubic-bezier(.55,0,.8,.2),opacity .7s ease}.card.leave{transform:translateX(100vw);opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.card{transition:none}}</style>
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:#3B2A1C;caret-color:#3B2A1C;transition:background-color 99999s ease-in-out 0s}@media (max-width:700px){body{justify-content:center;padding-right:0}}.show{align-self:flex-start;display:flex;align-items:center;gap:8px;margin:14px 0 0 8px;font-size:14px;color:#6B5A48;cursor:pointer}.show input{width:16px;height:16px;padding:0;margin:0;border-radius:4px;box-shadow:none;accent-color:#7A4E2D}.forgot{width:auto;height:auto;margin-top:16px;padding:4px 8px;border-radius:8px;background:none;box-shadow:none;color:#7A4E2D;font-size:14px;font-weight:600;letter-spacing:0}.forgot:hover{text-decoration:underline}.hint{display:none;margin:12px 0 0;font-size:13px;line-height:1.4;color:#6B5A48;text-align:center}.hint.on{display:block}.card,.card *{-webkit-user-select:none;user-select:none;caret-color:transparent}.card input[type=text],.card input[type=password]{-webkit-user-select:text;user-select:text;caret-color:#3B2A1C}.card label{cursor:default}.card input{cursor:text}.card .show,.card .show *{cursor:pointer}.card{transition:transform .7s cubic-bezier(.55,0,.8,.2),opacity .7s ease}.card.leave{transform:translateX(100vw);opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){.card{transition:none}}.upmo-head{display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.upmo-tile{width:84px;height:84px;flex:none;border-radius:30px;background:#ECE4D4;box-shadow:6px 6px 14px #C9BDA5,-6px -6px 12px #FDF9F0;display:flex;align-items:center;justify-content:center}
+.upmo-tile svg{filter:drop-shadow(2.5px 2.5px 2.5px #B3A586) drop-shadow(-2px -2px 2.5px #FFFBF1)}
+.upmo-tile .a{transform-box:fill-box;transform-origin:center;animation:upmoAnim 3s ease-in-out infinite}
+.upmo-tile .ph1{animation-delay:-1.5s}
+@keyframes upmoAnim{0%,100%{transform:scale(1,1.25)}50%{transform:scale(1,.4)}}
+@media (prefers-reduced-motion:reduce){.upmo-tile .a{animation:none}}
+.upmo-name{width:201px;flex:none;display:flex;flex-direction:column;align-items:stretch;font-family:Inter,system-ui,sans-serif}
+.upmo-name h1{margin:0;font-size:58px;font-weight:800;letter-spacing:1px;line-height:1;color:#ECE4D4;text-shadow:4px 4px 6px #BFB197,-3px -3px 5px #FFFBF1;transform:scale(1.1,1.15);transform-origin:left bottom;white-space:nowrap}
+.upmo-name small{margin-top:6px;font-size:11px;line-height:13px;font-weight:600;color:#5A3E26;white-space:nowrap}
+</style>
 </head>
 <body>
 
 <form class="card" method="post" action="/login">
   <div class="head">
-    <div class="logo">
-    <svg class="lg go" viewBox="325 250 374 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPMO" style="width:84px;display:block;overflow:visible">
-      <defs>
-        <linearGradient id="lgTl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe7d4"></stop><stop offset="1" stop-color="#e2d8c0"></stop></linearGradient>
-        <linearGradient id="lgBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a5f"></stop><stop offset="1" stop-color="#85673f"></stop></linearGradient>
-        <linearGradient id="lgLn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8975f"></stop><stop offset="1" stop-color="#7b5d38"></stop></linearGradient>
-        <filter id="lgBs" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
-        <filter id="lgTs" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
-        <filter id="lgCs" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-      </defs>
-      <rect x="352" y="290" width="328" height="328" rx="62" fill="#5a4630" opacity=".22" filter="url(#lgTs)"></rect>
-      <rect class="lgt" x="348" y="270" width="328" height="328" rx="62" fill="url(#lgTl)"></rect>
-      <g fill="#b99a72">
-        <circle cx="378" cy="405" r="3"></circle><circle cx="513" cy="295" r="3"></circle><circle cx="458" cy="328" r="3.5"></circle>
-        <circle cx="643" cy="487" r="3"></circle><circle cx="614" cy="552" r="3"></circle><circle cx="405" cy="560" r="3"></circle>
+    <div class="upmo-head">
+  <div class="upmo-tile">
+    <svg width="84" height="84" viewBox="0 0 200 200" role="img" aria-label="UPMO">
+      <g transform="translate(100 100) rotate(45)" fill="#ECE4D4">
+        <circle class="a ph0" cx="-42" cy="-60" r="7"/>
+        <rect class="a ph0" x="-49" y="-38" width="14" height="44" rx="7"/>
+        <rect class="a ph1" x="-25" y="-62" width="14" height="80" rx="7"/>
+        <rect class="a ph0" x="-25" y="32" width="14" height="34" rx="7"/>
+        <circle class="a ph1" cx="6" cy="-64" r="7"/>
+        <rect class="a ph0" x="-1" y="-40" width="14" height="102" rx="7"/>
+        <rect class="a ph0" x="23" y="-62" width="14" height="36" rx="7"/>
+        <rect class="a ph1" x="23" y="-10" width="14" height="86" rx="7"/>
       </g>
-      <g class="lgsw" style="--i:0"><ellipse class="lgs" style="--i:0" cx="428" cy="556" rx="26" ry="6" fill="#4a3a28" opacity=".3" filter="url(#lgBs)"></ellipse></g>
-      <g class="lgsw" style="--i:1"><ellipse class="lgs" style="--i:1" cx="484" cy="556" rx="26" ry="6" fill="#4a3a28" opacity=".3" filter="url(#lgBs)"></ellipse></g>
-      <g class="lgsw" style="--i:2"><ellipse class="lgs" style="--i:2" cx="540" cy="556" rx="26" ry="6" fill="#4a3a28" opacity=".3" filter="url(#lgBs)"></ellipse></g>
-      <g class="lgsw" style="--i:3"><ellipse class="lgs" style="--i:3" cx="596" cy="556" rx="26" ry="6" fill="#4a3a28" opacity=".3" filter="url(#lgBs)"></ellipse></g>
-      <g class="lgw" style="--i:0"><rect class="lgb" style="--i:0" x="409.5" y="411.5" width="37" height="117" rx="6" fill="#f7f1e3" stroke="#a98a5f" stroke-width="3"></rect></g>
-      <g class="lgw" style="--i:1"><rect class="lgb" style="--i:1" x="464" y="425" width="40" height="105" rx="7" fill="url(#lgBr)"></rect></g>
-      <g class="lgw" style="--i:2"><rect class="lgb" style="--i:2" x="521.5" y="306.5" width="37" height="222" rx="6" fill="#f7f1e3" stroke="#a98a5f" stroke-width="3"></rect></g>
-      <g class="lgw" style="--i:3"><rect class="lgb" style="--i:3" x="576" y="350" width="40" height="180" rx="7" fill="url(#lgBr)"></rect></g>
-      <path class="lgc" pathLength="1" d="M388 505 C420 470 445 438 478 448 C508 458 522 470 550 454 C586 436 616 405 641 350" fill="none" stroke="#6b4f2e" stroke-width="10" stroke-linecap="round" opacity=".28" filter="url(#lgCs)" transform="translate(0,9)"></path>
-      <path class="lgc" pathLength="1" d="M388 505 C420 470 445 438 478 448 C508 458 522 470 550 454 C586 436 616 405 641 350" fill="none" stroke="#fbf7ec" stroke-width="10" stroke-linecap="round" opacity=".9"></path>
-      <path class="lgc" pathLength="1" d="M388 505 C420 470 445 438 478 448 C508 458 522 470 550 454 C586 436 616 405 641 350" fill="none" stroke="url(#lgLn)" stroke-width="5" stroke-linecap="round"></path>
     </svg>
-    </div>
+  </div>
+  <div class="upmo-name">
     <h1>UPMO</h1>
+    <small>United Project Management Office</small>
+  </div>
+</div>
   </div>
 
   <label class="fld first"><span class="sr">Логин</span><input type="text" name="username" placeholder="Логин" autocomplete="username" required></label>
@@ -96,7 +100,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
   <p class="hint" id="hint">Для сброса пароля обратитесь к администратору UPMO.</p>
 </form>
 <script>if(/[?&]e=1/.test(location.search)){document.getElementById('err').classList.add('on')}</script>
-<script>(function(){var l=document.querySelector(".logo"),s=l.querySelector("svg");l.style.cursor="pointer";l.addEventListener("click",function(){s.classList.remove("go");void s.getBoundingClientRect();s.classList.add("go")})})()</script><script src="/bg-waves.js" defer></script><script>(function(){var p=document.querySelector("input[name=password]");document.getElementById("showpw").addEventListener("change",function(){p.type=this.checked?"text":"password"});var h=document.getElementById("hint");document.getElementById("forgot").addEventListener("click",function(){h.classList.toggle("on")})})()</script><script>(function(){var f=document.querySelector("form.card"),err=document.getElementById("err");function bad(m,b){err.textContent=m;err.classList.add("on");b.disabled=false}f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button[type=submit]");b.disabled=true;fetch("/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(r.status===429){return bad("Много попыток, подождите 15 минут",b)}if(r.url.indexOf("login.html")>-1){return bad("Неверный логин или пароль",b)}if(!r.ok){return bad("Ошибка сервера",b)}f.classList.add("leave");setTimeout(function(){location.href="/"},650)}).catch(function(){bad("Нет связи с сервером",b)})})})()</script></body>
+<script src="/bg-waves.js" defer></script><script>(function(){var p=document.querySelector("input[name=password]");document.getElementById("showpw").addEventListener("change",function(){p.type=this.checked?"text":"password"});var h=document.getElementById("hint");document.getElementById("forgot").addEventListener("click",function(){h.classList.toggle("on")})})()</script><script>(function(){var f=document.querySelector("form.card"),err=document.getElementById("err");function bad(m,b){err.textContent=m;err.classList.add("on");b.disabled=false}f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button[type=submit]");b.disabled=true;fetch("/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(r.status===429){return bad("Много попыток, подождите 15 минут",b)}if(r.url.indexOf("login.html")>-1){return bad("Неверный логин или пароль",b)}if(!r.ok){return bad("Ошибка сервера",b)}f.classList.add("leave");setTimeout(function(){location.href="/"},650)}).catch(function(){bad("Нет связи с сервером",b)})})})()</script></body>
 </html>
 
 

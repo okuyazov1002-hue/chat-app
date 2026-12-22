@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -9,9 +9,20 @@
 </head>
 <body style="margin:0">
 <aside class="upmo-side">
-  <div class="logo" aria-hidden="true">
-    <i class="o" style="height:15px"></i><i class="f" style="height:23px"></i><i class="o" style="height:30px"></i><i class="g" style="height:38px"></i>
-  </div>
+  <a class="logo" href="/" aria-label="Главная">
+  <svg width="64" height="64" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+      <g transform="translate(100 100) rotate(45)" fill="#ECE4D4">
+        <circle class="a ph0" cx="-42" cy="-60" r="7"/>
+        <rect class="a ph0" x="-49" y="-38" width="14" height="44" rx="7"/>
+        <rect class="a ph1" x="-25" y="-62" width="14" height="80" rx="7"/>
+        <rect class="a ph0" x="-25" y="32" width="14" height="34" rx="7"/>
+        <circle class="a ph1" cx="6" cy="-64" r="7"/>
+        <rect class="a ph0" x="-1" y="-40" width="14" height="102" rx="7"/>
+        <rect class="a ph0" x="23" y="-62" width="14" height="36" rx="7"/>
+        <rect class="a ph1" x="23" y="-10" width="14" height="86" rx="7"/>
+      </g>
+    </svg>
+</a>
   <div class="mid">
     <nav aria-label="Основное меню">
       <a href="/" class="active" style="--i:0" aria-label="Главная" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></a>
@@ -22,7 +33,20 @@
     </nav>
   </div>
   <div class="spacer"></div>
-</aside>
+<div class="usr">
+  <button type="button" id="upmoProfile" style="--i:5" aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button>
+  <button type="button" class="out" id="upmoLogout" style="--i:6" aria-label="Выйти"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+</div>
+<script>
+(function(){
+  var l=document.getElementById("upmoLogout"),p=document.getElementById("upmoProfile");
+  l.addEventListener("click",function(){location.href="/logout"});
+  p.addEventListener("click",function(){
+    var t=document.createElement("div");t.className="usr-toast";t.textContent="Профиль: скоро";
+    document.body.appendChild(t);setTimeout(function(){t.remove()},1800);
+  });
+})();
+</script></aside>
 <main id="view" style="margin-left:124px;padding:28px"></main>
 <script>
 (function(){

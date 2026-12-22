@@ -109,6 +109,15 @@
 .dpc.sel{background:linear-gradient(180deg,#8E5C36,#6B4222);color:#fff;font-weight:600}
 .dpf{display:block;width:100%;margin-top:6px;border:0;background:none;padding:4px;font:600 10px Inter,system-ui,sans-serif;color:#7A4E2D;cursor:pointer;border-radius:10px}
 .dpf:hover{background:rgba(122,78,45,.10)}
+.gtbox{position:relative}
+.gtadd{position:absolute;top:18px;right:18px;width:28px;height:28px;border:0;border-radius:14px;background:#E9E1D3;box-shadow:3px 3px 6px #C7BBA3,-3px -3px 6px #FCF8EE;font:600 16px/1 Inter,system-ui,sans-serif;color:#7A4E2D;cursor:pointer;padding:0}
+.gtadd:hover{color:#5C3A20}
+.gtadd:active{box-shadow:inset 2px 2px 5px #CBBFA8,inset -2px -2px 5px #FBF7EC}
+.gtadd:focus-visible{outline:2px solid #7A4E2D;outline-offset:2px}
+#gtList.na .gtg,#gtList.na .gtp{animation:none}
+.gtp .gts{user-select:none;cursor:grab}
+.gtp .gts.drag{position:relative;z-index:5;transition:none;cursor:grabbing;background:#E9E1D3;box-shadow:3px 3px 8px #C7BBA3,-3px -3px 8px #FCF8EE}
+#gtList.sorting,#gtList.sorting .gts{cursor:grabbing}
 .gterr{min-height:14px;margin:2px 0 0 10px;font-size:10px;color:#9A3A2A}
 .gtbt{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .gtbt button{height:32px;padding:0 16px;border:0;border-radius:16px;font:600 11px Inter,system-ui,sans-serif;color:#6B5A48;background:#E9E1D3;box-shadow:3px 3px 7px #C7BBA3,-3px -3px 7px #FCF8EE;cursor:pointer}
@@ -120,7 +129,7 @@
 </style>
 <div class="gtwrap">
 <section class="gtbox" aria-label="Проекты">
-  <h2>Проекты</h2>
+  <h2>Проекты</h2><button type="button" class="gtadd" id="gtAdd" aria-label="Добавить проект" title="Добавить проект">+</button>
   <input class="gtsearch" id="gtSearch" type="search" placeholder="Поиск проекта" aria-label="Поиск проекта">
   <div id="gtList"><div class="gtnone">Загрузка...</div></div>
 </section>
@@ -263,7 +272,7 @@
     var f=c.querySelector("input,select");if(f)f.focus();
   }
   function taskDialog(t,code,stage,start,end){
-    var nm=inp("text",t?t.name:""),st=sel(ST.map(function(s,i){return [i,s]}),t?t.stage:stage),d1=dpick(t?t.start:start),d2=dpick(t?t.end:end);
+    var nm=inp("text",t?t.name:""),st=sel(stg(code).map(function(s){return [s.key,s.name]}),t?t.stage:stage),d1=dpick(t?t.start:start),d2=dpick(t?t.end:end);
     nm.maxLength=200;nm.placeholder="Название работы";
     dlg(t?"Изменить работу":"Добавить работу",[["Проект",el("gtinfo",code+" "+(PN[code]||""))],["Название",nm],["Этап",st],["Начало",d1],["Конец",d2]],t?"Сохранить":"Добавить",function(er,ok){
       var name=nm.value.trim();
@@ -384,7 +393,7 @@
     function mu(){
       window.removeEventListener("mousemove",mm);window.removeEventListener("mouseup",mu);
       if(mv<3||(ns===s&&ne===en)){if(mv>=3)render(cal.scrollLeft,false);return}
-      var p=ghost?api("POST","/api/gantt/"+encodeURIComponent(code)+"/task",{name:ST[stage],stage:stage,start:ns,end:ne}):api("PUT","/api/gantt/task/"+t.id,{start:ns,end:ne});
+      var p=ghost?api("POST","/api/gantt/"+encodeURIComponent(code)+"/task",{name:sname(code,stage),stage:stage,start:ns,end:ne}):api("PUT","/api/gantt/task/"+t.id,{start:ns,end:ne});
       p.then(function(r){
         if(ghost){tasks.push(r)}else{tasks=tasks.map(function(x){return x.id===r.id?r:x})}
         render(cal.scrollLeft,false);
@@ -420,7 +429,7 @@
         }
         rp.appendChild(pr);
         var so=el("rso"),wr=document.createElement("div");
-        ST.forEach(function(s,si){
+        stg(code).forEach(function(sg){var si=sg.key;
           var sr=el("rr srow");sr.dataset.code=code;sr.dataset.stage=si;
           pt.filter(function(t){return t.stage===si}).forEach(function(t){
             var x1=dateX(t.start),x2=endX(t.end),b=el("gtbar","");
@@ -432,7 +441,7 @@
           if(!pt.some(function(t){return t.stage===si})){
             var n0=new Date(),gs=iso(new Date(n0.getFullYear(),n0.getMonth(),1)),ge=iso(new Date(n0.getFullYear(),n0.getMonth()+3,0));
             var gb=el("gtbar ghost","");gb.dataset.code=code;gb.dataset.stage=si;gb.dataset.start=gs;gb.dataset.end=ge;
-            gb.style.left=dateX(gs)+"px";gb.style.width=Math.max(6,endX(ge)-dateX(gs))+"px";gb.title=ST[si];
+            gb.style.left=dateX(gs)+"px";gb.style.width=Math.max(6,endX(ge)-dateX(gs))+"px";gb.title=sg.name;
             gb.appendChild(hd("l"));gb.appendChild(hd("r"));sr.appendChild(gb);dl(gb,sr,gs,ge);
           }
           wr.appendChild(sr);
@@ -453,8 +462,156 @@
     })).then(function(){render(cal.scrollLeft,false)});
   }
   var G={main:"Основные проекты",aux:"Вспомогательные проекты"};
+  var PROJ=[],SG={},built=0;
+  function stg(c){return SG[c]||ST.map(function(n,i){return {key:i,name:n}})}
+  function sname(c,k){var a=stg(c);for(var i=0;i<a.length;i++)if(a[i].key===+k)return a[i].name;return ""}
+  function setStages(a){SG={};(a||[]).forEach(function(d){(SG[d.project]=SG[d.project]||[]).push({key:d.key,name:d.name})})}
+  function afterEdit(){
+    var os={};
+    [].forEach.call(box.querySelectorAll(".gtp.open"),function(p){os[p.dataset.code]=1});
+    build(PROJ);
+    [].forEach.call(box.querySelectorAll(".gtp"),function(p){if(os[p.dataset.code])p.classList.add("open")});
+    if(q.value)q.dispatchEvent(new Event("input"));
+    render(cal.scrollLeft,false);
+  }
+  function saveStages(code,list){
+    return api("PUT","/api/gstages/"+encodeURIComponent(code),{stages:list}).then(function(r){SG[code]=r.map(function(d){return {key:d.key,name:d.name}})});
+  }
+  function projDialog(z){
+    var cd=inp("text",z?z.code:""),nm=inp("text",z?z.name:""),tp=sel([["main","Основной проект"],["aux","Вспомогательный проект"]],z?z.type:"main");
+    cd.maxLength=20;nm.maxLength=200;cd.placeholder="Например, PSP01";nm.placeholder="Наименование проекта";
+    dlg(z?"Изменить проект":"Добавить проект",[["Код",cd],["Наименование",nm],["Тип",tp]],z?"Сохранить":"Добавить",function(er,ok){
+      var code=cd.value.trim().toUpperCase(),name=nm.value.trim();
+      if(!code){er.textContent="Введите код";return}
+      if(!name){er.textContent="Введите наименование";return}
+      ok.disabled=true;
+      var body={code:code,name:name,type:tp.value};
+      var p=z?api("PUT","/api/projects/"+encodeURIComponent(z.id),body):api("POST","/api/projects",body);
+      p.then(function(r){
+        if(z){
+          var old=z.code;
+          PROJ=PROJ.map(function(x){return x.id===r.id?r:x});
+          if(old!==r.code){
+            tasks.forEach(function(t){if(t.project===old)t.project=r.code});
+            links.forEach(function(l){if(l.project===old)l.project=r.code});
+            if(SG[old]){SG[r.code]=SG[old];delete SG[old]}
+            delete PN[old];
+          }
+        }else{PROJ.push(r)}
+        PROJ.sort(function(a,b){return (a.ord||0)-(b.ord||0)});
+        closeModal();afterEdit();
+      }).catch(function(e){ok.disabled=false;er.textContent=(e&&e.error==="dup")?"Такой код уже есть":"Не удалось сохранить"});
+    });
+  }
+  function delProject(z){
+    var n=tasks.filter(function(t){return t.project===z.code}).length;
+    dlg("Удалить проект?",[["",el("gtinfo",z.code+" "+(z.name||""))],["",el("gtinfo","Работ будет удалено: "+n)]],"Удалить",function(er,ok){
+      ok.disabled=true;
+      api("DELETE","/api/projects/"+encodeURIComponent(z.id)).then(function(){
+        PROJ=PROJ.filter(function(x){return x.id!==z.id});
+        tasks=tasks.filter(function(t){return t.project!==z.code});
+        links=links.filter(function(l){return l.project!==z.code});
+        delete SG[z.code];delete PN[z.code];
+        closeModal();afterEdit();
+      }).catch(function(){ok.disabled=false;er.textContent="Не удалось удалить"});
+    });
+  }
+  function addStage(code){
+    var nm=inp("text","");nm.maxLength=60;nm.placeholder="Название этапа";
+    dlg("Добавить этап",[["Проект",el("gtinfo",code+" "+(PN[code]||""))],["Название",nm]],"Добавить",function(er,ok){
+      var name=nm.value.trim();
+      if(!name){er.textContent="Введите название";return}
+      var cur=stg(code),mx=-1;
+      cur.forEach(function(s){if(s.key>mx)mx=s.key});
+      ok.disabled=true;
+      saveStages(code,cur.concat([{key:mx+1,name:name}])).then(function(){closeModal();afterEdit()}).catch(function(){ok.disabled=false;er.textContent="Не удалось сохранить"});
+    });
+  }
+  function renameStage(code,key){
+    var nm=inp("text",sname(code,key));nm.maxLength=60;
+    dlg("Переименовать этап",[["Проект",el("gtinfo",code+" "+(PN[code]||""))],["Название",nm]],"Сохранить",function(er,ok){
+      var name=nm.value.trim();
+      if(!name){er.textContent="Введите название";return}
+      ok.disabled=true;
+      saveStages(code,stg(code).map(function(s){return s.key===key?{key:key,name:name}:s})).then(function(){closeModal();afterEdit()}).catch(function(){ok.disabled=false;er.textContent="Не удалось сохранить"});
+    });
+  }
+  function delStage(code,key){
+    var cur=stg(code);
+    if(cur.length<2){toast("Нельзя удалить последний этап");return}
+    var dead=tasks.filter(function(t){return t.project===code&&t.stage===key});
+    dlg("Удалить этап?",[["",el("gtinfo",code+" "+EM+" "+sname(code,key))],["",el("gtinfo","Работ будет удалено: "+dead.length)]],"Удалить",function(er,ok){
+      ok.disabled=true;
+      saveStages(code,cur.filter(function(s){return s.key!==key})).then(function(){
+        var ids={};dead.forEach(function(t){ids[t.id]=1});
+        tasks=tasks.filter(function(t){return !ids[t.id]});
+        links=links.filter(function(l){return !ids[l.from]&&!ids[l.to]});
+        closeModal();afterEdit();
+      }).catch(function(){ok.disabled=false;er.textContent="Не удалось удалить"});
+    });
+  }
+  function pz(c){for(var i=0;i<PROJ.length;i++)if(PROJ[i].code===c)return PROJ[i];return null}
+  on(box,"contextmenu",function(e){
+    e.preventDefault();
+    var x=e.clientX,y=e.clientY,tg=e.target;
+    var sb=tg.closest&&tg.closest(".gts"),pj=tg.closest&&tg.closest(".gtp");
+    if(sb){
+      var c=sb.dataset.code,k=+sb.dataset.key;
+      openMenu(x,y,[
+        {hd:true,t:c+" "+EM+" "+sname(c,k)},
+        {t:"Переименовать этап"+EL,fn:function(){renameStage(c,k)}},
+        {t:"Добавить этап"+EL,fn:function(){addStage(c)}},
+        {t:"Удалить этап",red:true,fn:function(){delStage(c,k)}}
+      ]);
+    }else if(pj){
+      var z=pz(pj.dataset.code);if(!z)return;
+      openMenu(x,y,[
+        {hd:true,t:z.code+" "+(z.name||"")},
+        {t:"Добавить этап"+EL,fn:function(){addStage(z.code)}},
+        {t:"Изменить проект"+EL,fn:function(){projDialog(z)}},
+        {t:"Добавить проект"+EL,fn:function(){projDialog(null)}},
+        {t:"Удалить проект",red:true,fn:function(){delProject(z)}}
+      ]);
+    }else{
+      openMenu(x,y,[{hd:true,t:"Проекты"},{t:"Добавить проект"+EL,fn:function(){projDialog(null)}}]);
+    }
+  });
+  on(document.getElementById("gtAdd"),"click",function(){projDialog(null)});
+  var ds=null,dragFlag=false;
+  on(box,"mousedown",function(e){
+    if(e.button!==0)return;
+    var sb=e.target.closest&&e.target.closest(".gts");
+    if(!sb)return;
+    ds={sb:sb,y:e.clientY,on:false,w:sb.parentNode,code:sb.dataset.code};
+  });
+  box.addEventListener("click",function(e){if(dragFlag){e.stopPropagation();e.preventDefault()}},true);
+  on(window,"mousemove",function(e){
+    if(!ds)return;
+    var dy=e.clientY-ds.y;
+    if(!ds.on){
+      if(Math.abs(dy)<5)return;
+      ds.on=true;ds.sb.classList.add("drag");box.classList.add("sorting");closeMenu();
+    }
+    var sb=ds.sb,w=ds.w,prev=sb.previousElementSibling,next=sb.nextElementSibling;
+    if(prev){var r=prev.getBoundingClientRect();if(e.clientY<r.top+r.height/2){w.insertBefore(sb,prev);ds.y-=r.height}}
+    else if(next){var r2=next.getBoundingClientRect();if(e.clientY>r2.top+r2.height/2){w.insertBefore(next,sb);ds.y+=r2.height}}
+    if(prev&&sb.previousElementSibling===prev&&next){var r3=next.getBoundingClientRect();if(e.clientY>r3.top+r3.height/2){w.insertBefore(next,sb);ds.y+=r3.height}}
+    sb.style.transform="translateY("+(e.clientY-ds.y)+"px)";
+  });
+  on(window,"mouseup",function(){
+    if(!ds)return;
+    var d=ds;ds=null;
+    if(!d.on)return;
+    d.sb.classList.remove("drag");d.sb.style.transform="";box.classList.remove("sorting");
+    dragFlag=true;setTimeout(function(){dragFlag=false},0);
+    var keys=[].map.call(d.w.children,function(b){return +b.dataset.key});
+    var cur=stg(d.code),map={};
+    cur.forEach(function(s){map[s.key]=s});
+    if(keys.join()===cur.map(function(s){return s.key}).join())return;
+    saveStages(d.code,keys.map(function(k){return map[k]})).then(afterEdit).catch(function(){afterEdit()});
+  });
   function build(a){
-    box.textContent="";box.appendChild(el("gtsp"));var k=0;
+    if(built)box.classList.add("na");built=1;box.textContent="";box.appendChild(el("gtsp"));var k=0;
     if(!a.length){box.appendChild(el("gtnone","Проектов пока нет"));return}
     ["main","aux"].forEach(function(t){
       var items=a.filter(function(z){return z.type===t});if(!items.length)return;
@@ -479,8 +636,8 @@
           }
         });
         var o=el("gto"),wr=document.createElement("div");
-        ST.forEach(function(s){
-          var sb=document.createElement("button");sb.type="button";sb.className="gts";sb.textContent=s;
+        stg(z.code).forEach(function(sg){var s=sg.name;
+          var sb=document.createElement("button");sb.type="button";sb.className="gts";sb.textContent=s;sb.dataset.code=z.code;sb.dataset.key=sg.key;
           sb.addEventListener("click",function(){
             [].forEach.call(box.querySelectorAll(".gts.on"),function(x){x.classList.remove("on")});
             sb.classList.add("on");
@@ -559,9 +716,9 @@
         {t:"Удалить связь",red:true,fn:function(){delLink(l)}}
       ]);
     }else if(row){
-      var code=row.dataset.code,hs=row.dataset.stage!=null,st=hs?+row.dataset.stage:0;
+      var code=row.dataset.code,hs=row.dataset.stage!=null,st=hs?+row.dataset.stage:stg(code)[0].key;
       openMenu(x,y,[
-        {hd:true,t:code+(hs?" "+EM+" "+ST[st]:"")},
+        {hd:true,t:code+(hs?" "+EM+" "+sname(code,st):"")},
         {t:"Добавить работу"+EL,fn:function(){addAt(x,code,st)}}
       ]);
     }
@@ -569,7 +726,7 @@
   on(document,"mousedown",function(e){if(menu&&!menu.contains(e.target))closeMenu()});
   on(document,"mousedown",function(e){[].forEach.call(document.querySelectorAll(".gtsel.open"),function(w){if(!w.contains(e.target))w.classList.remove("open")})});
   on(document,"keydown",function(e){if(e.key==="Escape"){closeMenu();closeModal();endLink()}});
-  fetch("/api/projects",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(a){
+  Promise.all([fetch("/api/projects",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}),fetch("/api/gstages",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})]).then(function(rr){var a=rr[0];PROJ=a;setStages(rr[1]);
     build(a);render(todayLeft(),false);
     setTimeout(align,900);
     loadAll(a.map(function(z){return z.code}));
