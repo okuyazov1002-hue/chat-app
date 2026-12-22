@@ -19,7 +19,7 @@ canvas{width:100%;height:100%;display:block;cursor:grab}
 <style id="upmo-clean">body>*:not(#wrap):not(#err):not(script){display:none!important}</style></head>
 <body>
 <div id="wrap"><canvas id="c"></canvas><div id="lbl" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></div></div>
-<div id="bar"><button data-v="0">Вся площадка</button><button data-v="1">ВОЦ</button><button data-v="2">Градирни</button><button data-v="3">Кислородная станция</button><button data-v="4">Сверху</button><button data-v="5">Вид с земли</button><button data-v="6">ГПП-3</button><button data-v="7">Существующее здание</button><button data-v="8">Старая станция</button><button data-v="9">КПП</button><button data-v="10">Весь завод</button><button data-v="11">ГПП-1</button></div>
+<div id="bar"><button data-v="0">Вся площадка</button><button data-v="1">ВОЦ</button><button data-v="2">Градирни</button><button data-v="3">Кислородная станция</button><button data-v="4">Сверху</button><button data-v="5">Вид с земли</button><button data-v="6">ГПП-3</button><button data-v="7">Существующее здание</button><button data-v="8">Старая станция</button><button data-v="9">КПП</button><button data-v="10">Весь завод</button><button data-v="11">ГПП-1</button><button data-v="12">HER01 Цех электролиза меди</button></div>
 <div id="hint">Левая кнопка: вращение. Правая кнопка (или Shift) и стрелки/WASD: перемещение. Колесо: масштаб. Кислородная станция по эскизу генплана, масштаб ориентировочный, высоты зданий условные.</div>
 <div id="err"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -3050,7 +3050,7 @@ if((e.ctrlKey||e.metaKey)&&k==='KeyZ'){undo();}else if(!sel.length){return;}
 else if(k==='ArrowUp')mv(1,0);else if(k==='ArrowDown')mv(-1,0);else if(k==='ArrowLeft')mv(0,-1);else if(k==='ArrowRight')mv(0,1);else if(k==='KeyQ')rot(.0873);else if(k==='KeyE')rot(-.0873);else if(k==='KeyR')upd(1);else if(k==='KeyF')upd(-1);else if(k==='Delete'||k==='Backspace')hide();else if(k==='Escape'){sel=[];showHL();}else return;
 e.preventDefault();e.stopImmediatePropagation();});
 })();}catch(edE){document.getElementById('err').textContent='Редактор: '+edE.message;}
-var LB=[['Существующее здание',-248,11,13],['Старая кислородная станция',-345,16,90],['Речка',-410,5,0],['ГПП-2 Главная понизительная подстанция',294,22,664],['ГПП-1 Главная понизительная подстанция',106,17,197],['OPS01-CP Новый автомобильный КПП (Таганчи–Бука)',-424,9,-62],['Парковка',65,6,-45],['Весовая с навесом',0,7,12],['ТП Трансформаторная подстанция',-116,8,68.5],['Теплицы',-266.5,6,-5.4],['Теплицы',-266.5,6,20.2],['ГПП-3 Модульное здание ОПУ и ЗРУ 6 кВ',-203,9,-69],['ГПП-3 Силовые трансформаторы 63 МВА',-240,9,-70],['CT01 Градирни',-30,11.5,-19.5],['PH01 Насосная станция',-30,6.4,-4.5],['WT01 Водоподготовка',-38.5,5.2,10.5],['ES01 Электрощитовая',-38,4.4,20],['OP01 Операторная',-19.5,4,20],['WL01 Скважина',-77,4.9,-48],['2 Здание основного воздушного компрессора',gx(540),15.5,gz(493)],['12 Здание охлаждения, две градирни',gx(504),22.5,gz(790)],['1 Цех с бытовыми помещениями',gx(911),11.5,gz(943)],['11 Блок разделения воздуха',gx(201),41.5,gz(999)],['26 Электрощитовая с подстанцией',gx(610),7,gz(197)],['9 Здание расширителя',gx(195),11.5,gz(774)],['24, 25 Блок комплексной очистки',gx(603),8.5,gz(1070)],['До станции около 66 м по прямой',-77,2.6,5.2]];
+var LB=[['Существующее здание',-248,11,13],['Старая кислородная станция',-345,16,90],['Речка',-410,5,0],['ГПП-2 Главная понизительная подстанция',294,22,664],['ГПП-1 Главная понизительная подстанция',106,17,197],['OPS01-CP Новый автомобильный КПП (Таганчи–Бука)',-424,9,-62],['Парковка',65,6,-45],['Весовая с навесом',0,7,12],['ТП Трансформаторная подстанция',-116,8,68.5],['Теплицы',-266.5,6,-5.4],['Теплицы',-266.5,6,20.2],['ГПП-3 Модульное здание ОПУ и ЗРУ 6 кВ',-203,9,-69],['ГПП-3 Силовые трансформаторы 63 МВА',-240,9,-70],['CT01 Градирни',-30,11.5,-19.5],['PH01 Насосная станция',-30,6.4,-4.5],['WT01 Водоподготовка',-38.5,5.2,10.5],['ES01 Электрощитовая',-38,4.4,20],['OP01 Операторная',-19.5,4,20],['WL01 Скважина',-77,4.9,-48],['2 Здание основного воздушного компрессора',gx(540),15.5,gz(493)],['12 Здание охлаждения, две градирни',gx(504),22.5,gz(790)],['1 Цех с бытовыми помещениями',gx(911),11.5,gz(943)],['11 Блок разделения воздуха',gx(201),41.5,gz(999)],['26 Электрощитовая с подстанцией',gx(610),7,gz(197)],['9 Здание расширителя',gx(195),11.5,gz(774)],['24, 25 Блок комплексной очистки',gx(603),8.5,gz(1070)],['До станции около 66 м по прямой',-77,2.6,5.2],['HER01 Цех электролиза меди',-171,30,793]];
 var labs=LB.map(function(l){var e=document.createElement('div');e.textContent=l[0];e.style.cssText='position:absolute;transform:translate(-50%,-100%);background:rgba(255,255,255,.88);color:#1d2630;font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;border:0.5px solid rgba(0,0,0,.2)';lb.appendChild(e);return{e:e,p:new THREE.Vector3(l[1],l[2],l[3])};});
 var showL=false;
 try{(function(){var on=false,bn=document.getElementById('rl'),o0={bg:S.background,fog:S.fog,ex:R.toneMappingExposure,si:sun.intensity},hl=null,env=null,sk=null;S.children.forEach(function(c){if(c.isHemisphereLight)hl=c;});var hi=hl?hl.intensity:0;
@@ -3058,7 +3058,7 @@ function mk(){var c=document.createElement('canvas');c.width=1024;c.height=512;v
 function set(v){on=v;if(on){if(!sk)sk=mk();if(!env){var pm=new THREE.PMREMGenerator(R);env=pm.fromEquirectangular(sk).texture;pm.dispose();}S.background=sk;S.environment=env;S.fog=new THREE.Fog(0xcdd9e2,350,2200);R.toneMappingExposure=.74;sun.intensity=2.0;if(hl)hl.intensity=.22;S.traverse(function(o){if(o.material&&o.material.envMapIntensity!==undefined)o.material.envMapIntensity=.45;});}else{S.background=o0.bg;S.environment=null;S.fog=o0.fog;R.toneMappingExposure=o0.ex;sun.intensity=o0.si;if(hl)hl.intensity=hi;}bn.textContent='Реалистично: '+(on?'вкл':'выкл');}
 })();}catch(rle){document.getElementById('err').textContent='Реалистично: '+rle.message;}
 var ang=.8,pol=1.0,dist=230,tg=new THREE.Vector3(-65,0,0),goal=null;
-var PRE=[{a:.8,p:1.0,d:230,t:[-65,0,0]},{a:.55,p:1.0,d:88,t:[-32,3,-2]},{a:.45,p:1.25,d:40,t:[-30,5,-19]},{a:.8,p:.95,d:140,t:[-165,0,0]},{a:0,p:.28,d:300,t:[-65,0,0]},{a:.9,p:1.5,d:38,t:[0,2,0]},{a:.8,p:.95,d:120,t:[-225,0,-70]},{a:.8,p:.95,d:100,t:[-245,0,12]},{a:.8,p:.75,d:190,t:[-340,0,110]},{a:.8,p:.8,d:120,t:[-430,0,-70]},{a:.6,p:.9,d:1100,t:[-61,0,427]},{a:3.5,p:1.15,d:80,t:[106,4,185]}];
+var PRE=[{a:.8,p:1.0,d:230,t:[-65,0,0]},{a:.55,p:1.0,d:88,t:[-32,3,-2]},{a:.45,p:1.25,d:40,t:[-30,5,-19]},{a:.8,p:.95,d:140,t:[-165,0,0]},{a:0,p:.28,d:300,t:[-65,0,0]},{a:.9,p:1.5,d:38,t:[0,2,0]},{a:.8,p:.95,d:120,t:[-225,0,-70]},{a:.8,p:.95,d:100,t:[-245,0,12]},{a:.8,p:.75,d:190,t:[-340,0,110]},{a:.8,p:.8,d:120,t:[-430,0,-70]},{a:.6,p:.9,d:1100,t:[-61,0,427]},{a:3.5,p:1.15,d:80,t:[106,4,185]},{a:-.95,p:1.0,d:390,t:[-171,0,793]}];
 document.querySelectorAll('button[data-v]').forEach(function(b){b.onclick=function(){goal=PRE[+b.dataset.v];};});function _go(){var h=location.hash,q=h.match(/v(\d+)/),w=h.match(/b(\d+)/),u=h.match(/p(\d+)_(\d+)_(\d+)/);if(q)goal=PRE[+q[1]];else if(u)goal={a:.8,p:1.0,d:+u[3],t:[gx(+u[1]),0,gz(+u[2])]};else if(w&&LB[+w[1]])goal={a:.8,p:1.0,d:75,t:[LB[+w[1]][1],0,LB[+w[1]][3]]};}_go();window.addEventListener("hashchange",_go);
 /* кнопки перемещения камеры по сторонам света */
 (function(){var pn=document.createElement('div');pn.style.cssText='position:fixed;right:10px;bottom:90px;z-index:41;display:grid;grid-template-columns:repeat(3,54px);gap:4px';[['',0,0],['▲ С',0,-1],['',0,0],['◀ З',-1,0],['',0,0],['В ▶',1,0],['',0,0],['▼ Ю',0,1],['',0,0]].forEach(function(d){var b=document.createElement(d[0]?'button':'span');if(d[0]){b.textContent=d[0];b.style.cssText='height:40px;border:1px solid #888;border-radius:8px;background:#fff;color:#1d2630;font:600 13px system-ui,sans-serif;cursor:pointer';b.onclick=function(){goal=null;tg.x+=d[1]*40;tg.z+=d[2]*40;};}pn.appendChild(b);});document.body.appendChild(pn);})();
@@ -3266,6 +3266,188 @@ pipe([x+1.5,1.8,z+3.2],[x+1.5,.4,z+3.2],.07);pipe([x+1.5,.4,z+3.2],[x-1.5,.4,z+5
 function cy(x,y,z,r,h,m,n){var c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,n||24),m);c.position.set(x,y,z);c.position.y=y+h/2;S.add(c);return c;}
 [559.5,567.5].forEach(function(z){pumpUnit(-366.8,z);});
 })();}catch(n1E){document.getElementById('err').textContent='Площадка N, насосы: '+n1E.message;}
+/* HER01 Цех электролиза меди: по стрелке севера на генплане АБК с юга, ось A на востоке */
+try{(function(){
+/* ===== Объект для переноса: addHER01(THREE,parent) -> группа. Метры, начало координат - центр здания на уровне пола (0.000 = 493,45). Ось 1 на -x, ряд A на +z. ===== */
+function addHER01(THREE,parent){
+var G=new THREE.Group();G.name='HER01 Цех электролиза меди';parent.add(G);
+/* фактуры и материалы в стиле модели WAC01 (те же приёмы: T, nz, mcher, swm, asph) */
+function T(w,h,fn,rx,ry){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');fn(x,w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.set(rx||1,ry||1);return t;}
+function nz(x,w,h,n,a){for(var i=0;i<n;i++){var v=(Math.random()*255)|0;x.fillStyle='rgba('+v+','+v+','+v+','+a+')';x.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2);}}
+var MC={},IN=false;function M(c){var k=(IN?'i':'')+c;if(!MC[k]){MC[k]=new THREE.MeshStandardMaterial({color:c,roughness:.75,metalness:.08});if(IN)MC[k].color.convertSRGBToLinear();}return MC[k];}  /* IN: интерьер, цвета плотнее, чтобы ванны и краны читались */
+function swm(col,rx,ry){return new THREE.MeshStandardMaterial({roughness:.6,metalness:.2,map:T(256,64,function(x,w,h){x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,h-4,w,4);x.fillRect(0,0,3,h);x.fillStyle='rgba(255,255,255,.4)';x.fillRect(0,h-7,w,3);x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,h/2,w,2);},rx,ry)});}
+function mcher(rx,ry){var t=T(128,128,function(x,w,h){x.fillStyle='#7891b0';x.fillRect(0,0,w,h);var i,v;for(i=0;i<w;i++){v=Math.sin(i/32*Math.PI*2);x.fillStyle=v>0?'rgba(255,255,255,'+(v*.32)+')':'rgba(0,0,0,'+(-v*.34)+')';x.fillRect(i,0,1,h);}for(i=0;i<h;i+=64){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,i,w,4);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,i+4,w,3);}},rx,ry);return new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:.2,roughness:.5,metalness:.35});}
+function asph(rx,ry){return new THREE.MeshStandardMaterial({roughness:.95,map:T(256,256,function(x,w,h){x.fillStyle='#464a4d';x.fillRect(0,0,w,h);nz(x,w,h,5000,.18);},rx,ry)});}
+var WT={};function wallTex(w,h){var rx=Math.max(1,Math.round(w/6)),ry=Math.max(1,Math.round(h/1.2)),k=rx+'_'+ry;return WT[k]||(WT[k]=swm('#d4d0c4',rx,ry));}
+var wall=0xd4d0c4,roof=0x7891b0,roofEdge=0x5f7794,blue=0x2d78b5,glass=0x1d3041,base=0xb9b7b0,asphC=0x464a4d,white=0xf2f2ee,kerb=0xc9cac4,lawn=0x6f9a48,conc=0xb9b8b1,steel=0x9aa3a9;
+function add(o,cast){o.castShadow=cast!==false;o.receiveShadow=true;G.add(o);return o;}
+function B(w,h,d,x,y,z,c,cast){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));o.position.set(x,y+h/2,z);return add(o,cast);}
+function C(rt,rb,h,x,y,z,c,n){var o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n||12),M(c));o.position.set(x,y+h/2,z);return add(o);}
+var K=294/1603;function X(u){return (u-326)*K-147;}function Z(v){return (v-731)*K;}
+function flat(x1,x2,z1,z2,top,c){var o=B(x2-x1,.1,z2-z1,(x1+x2)/2,top-.1,(z1+z2)/2,c,false);if(c===0x464a4d)o.material=asph((x2-x1)/6,(z2-z1)/6);return o;}
+
+/* пролёт: тонкие стены + два ската; za<zb, ya/yb высота у краёв, yr конёк; open: длинные стены, которых нет внутри */
+var ROOF=G.userData.roof=[];
+function hall(x1,x2,za,zb,ya,yr,yb,skipA,skipB){
+ var zm=(za+zb)/2,L=x2-x1,c=(x1+x2)/2;
+ if(!skipA)B(L,ya+.15,.3,c,-.15,za+.15,wall).material=wallTex(L,ya);
+ if(!skipB)B(L,yb+.15,.3,c,-.15,zb-.15,wall).material=wallTex(L,yb);
+ [x1,x2-.3].forEach(function(x){var sh=new THREE.Shape();sh.moveTo(-za,-.15);sh.lineTo(-za,ya);sh.lineTo(-zm,yr);sh.lineTo(-zb,yb);sh.lineTo(-zb,-.15);
+  var g=new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false});g.rotateY(Math.PI/2);var o=new THREE.Mesh(g,swm('#d4d0c4',1/6,1/1.2));o.position.x=x;add(o);});
+ [[za,ya,zm,yr],[zm,yr,zb,yb]].forEach(function(p){var dz=p[2]-p[0],dy=p[3]-p[1],r=B(L+.8,.25,Math.hypot(dz,dy)+.1,c,0,(p[0]+p[2])/2,roof);r.material=mcher(Math.round((L+.8)/2.4),Math.max(1,Math.round(Math.hypot(dz,dy)/4.8)));r.position.y=(p[1]+p[3])/2+.14;r.rotation.x=-Math.atan2(dy,dz);ROOF.push(r);
+  });
+ ROOF.push(B(L+.8,.3,.8,c,yr+.15,zm,roofEdge));
+}
+/* отметки по разрезам A19045-01-10-1A-0009 */
+hall(-147,147,0,36,18.6,21.1,18.6,true,true);hall(-147,147,-36,0,18.6,21.1,18.6,true,true);           /* два зала электролиза */
+var sx1=X(513),sx2=X(1875);hall(sx1,sx2,36,61.5,16.7,18.1,16.7,true,false);                  /* боковой пролёт A-B */
+var N=[[X(617),X(1105)],[X(1209),X(1735)]];N.forEach(function(n){hall(n[0],n[1],-62,-36,16.7,18.1,16.7,false,true);});
+[[X(325),X(520),-36.6],[X(520),X(617),Z(470)],[X(1105),X(1209),Z(470)],[X(1735),X(1929),Z(442)]].forEach(function(r){ if(r[2]<-37) hall(r[0],r[1],r[2],-36,9.6,10.4,11,false,true); });
+
+/* стены главных залов: снаружи на всю высоту, над боковыми пролётами только верхняя полоса */
+function lw(x1,x2,z,y0){if(x2-x1>.2)B(x2-x1,18.6-y0,.3,(x1+x2)/2,y0,z,wall).material=wallTex(x2-x1,18.6-y0);}
+lw(-147,sx1,35.85,-.15);lw(sx1,sx2,35.85,16.7);lw(sx2,147,35.85,-.15);
+(function(){var p=-147;N.forEach(function(n){lw(p,n[0],-35.85,-.15);lw(n[0],n[1],-35.85,16.7);p=n[1];});lw(p,147,-35.85,-.15);})();
+/* фасады: цоколь, окна, полоса, двери, водостоки. side: ось стены */
+function faceX(x1,x2,z,out,h){var L=x2-x1,c=(x1+x2)/2;B(L,1.2,.3,c,-.1,z+out*.1,base);B(L,.9,.25,c,h-1.1,z+out*.08,blue);
+ for(var x=x1+3;x<x2-2;x+=6){B(3.8,2,.14,x,h*.55-.1,z+out*.05,0xdfe3e5);B(3.6,1.8,.2,x,h*.55,z+out*.06,glass);B(3.8,1.4,.14,x,3.1,z+out*.05,0xdfe3e5);B(3.6,1.2,.2,x,3.2,z+out*.06,glass);B(.18,h-1.2,.18,x+3,0,z+out*.12,steel);}}
+function faceZ(x,z1,z2,out,h){var L=z2-z1,c=(z1+z2)/2;B(.3,1.2,L,x+out*.1,-.1,c,base);B(.25,.9,L,x+out*.08,h-1.1,c,blue);
+ for(var z=z1+3;z<z2-2;z+=6){B(.14,2,3.8,x+out*.05,h*.55-.1,z,0xdfe3e5);B(.2,1.8,3.6,x+out*.06,h*.55,z,glass);B(.14,1.4,3.8,x+out*.05,3.1,z,0xdfe3e5);B(.2,1.2,3.6,x+out*.06,3.2,z,glass);}}
+faceX(X(513),sx2,61.5,1,16.7);N.forEach(function(n){faceX(n[0],n[1],-62,-1,16.7);});
+faceX(sx2,147,36,1,18.6);faceX(-147,X(325)+.1,36,1,18.6);
+faceZ(-147,-36,36,-1,18.6);faceZ(147,-36,36,1,18.6);faceZ(sx2,36,61.5,1,16.7);
+function gateX(u,z,out){var x=X(u);B(5.4,5.6,.45,x,0,z,blue);B(4.6,5,.55,x,0,z,0x3c4449);for(var y=.5;y<5;y+=.6)B(4.6,.08,.6,x,y,z,steel,false);B(6,.25,1.8,x,5.7,z+out*.8,roofEdge);}
+[600,890,1000,1290,1590].forEach(function(u){gateX(u,61.5,1);});[680,1010,1070,1290,1600].forEach(function(u){gateX(u,-62,-1);});
+[-18,18].forEach(function(z){[147].forEach(function(x){B(.45,6,5.6,x,0,z,blue);B(.55,5.4,4.8,x,0,z,0x3c4449);});});
+/* вентустановки на кровле бокового пролёта (по разрезам) */
+var n0=G.children.length;for(var u=-104;u<=124;u+=38){[-4,4].forEach(function(d){B(.3,3,.3,u+d,17,39.5,steel);B(.3,2.6,.3,u+d,17,43.5,steel);});B(10,.25,5.5,u,20,41.5,roofEdge);B(8.5,2.2,3.6,u,20.25,41.5,0x3f474d);[-2.5,0,2.5].forEach(function(d){C(.95,.95,.3,u+d,22.45,41.5,steel,16);});}
+ROOF.push.apply(ROOF,G.children.slice(n0));
+/* ===== внутри ===== */
+IN=true;
+B(294,.12,72,0,-.12,0,0xc4c2ba,false);B(sx2-sx1,.12,25.5,(sx1+sx2)/2,-.12,48.75,0xc4c2ba,false);N.forEach(function(n){B(n[1]-n[0],.12,26,(n[0]+n[1])/2,-.12,-49,0xc4c2ba,false);});
+function inst(w,h,d,c,list){var m=new THREE.InstancedMesh(new THREE.BoxGeometry(w,h,d),M(c),list.length),o=new THREE.Object3D();list.forEach(function(p,i){o.position.set(p[0],p[1]+h/2,p[2]);o.updateMatrix();m.setMatrixAt(i,o.matrix);});m.frustumCulled=false;add(m);}
+/* колонны каркаса */
+var col=[],colS=[];for(var x=-147;x<=147.1;x+=12){[36,0,-36].forEach(function(z){col.push([x,0,z]);});if(x>sx1&&x<sx2){colS.push([x,0,37.6],[x,0,61]);}N.forEach(function(n){if(x>n[0]&&x<n[1])colS.push([x,0,-37.6],[x,0,-61.4]);});}
+inst(.8,18.6,1.1,0x6f7d88,col);inst(.45,14.4,.7,0x6f7d88,colS);
+/* электролизные ванны: 3 серии (16x24, 16x24, 16x26) на площадке +4,5 м; 4 группы по длине, 8 рядов поперёк */
+var groups=[[[397,490],[498,592],[600,696],[702,790],12],[[968,1062],[1069,1163],[1170,1266],[1272,1365],12],[[1472,1571],[1580,1680],[1689,1788],[1797,1897],13]];
+var rows=[567.5,610,653,696,764,806,850,892.5],cells=[],liq=[],bus=[],plates=[],legs=[],deck=[];
+groups.forEach(function(sec){var n=sec[4];for(var k=0;k<4;k++){var x1=X(sec[k][0]),x2=X(sec[k][1]),st=(x2-x1)/n;rows.forEach(function(v){var z=Z(v);for(var i=0;i<n;i++){var cx=x1+st*(i+.5);cells.push([cx,4.5,z]);liq.push([cx,5.72,z]);for(var j=-5;j<=5;j++)plates.push([cx,5.75,z+j*.55]);}bus.push([(x1+x2)/2,5.6,z-3.35],[(x1+x2)/2,5.6,z+3.35]);for(var lx=x1+1;lx<x2;lx+=5)[-2.4,2.4].forEach(function(d){legs.push([lx,0,z+d]);});});}
+ var a=X(sec[0][0])-1.2,b=X(sec[3][1])+1.2;[Z(588.7),Z(631.5),Z(674.5),Z(785),Z(828),Z(871),Z(546),Z(717),Z(743),Z(914)].forEach(function(z){deck.push({a:a,b:b,z:z});});});
+var st0=(X(490)-X(397))/12;
+inst(st0*.82,1.25,6.3,0x9c8f7c,cells);inst(st0*.6,.06,5.9,0x1f8f8a,liq);inst(st0*.5,.5,.08,0xc7773b,plates);inst((X(490)-X(397)),.22,.3,0xb8682f,bus);inst(.6,4.5,.6,0xb9b8b1,legs);
+deck.forEach(function(d){B(d.b-d.a,.2,1,(d.a+d.b)/2,4.5,d.z,0x9aa3a9,false);B(d.b-d.a,.08,.08,(d.a+d.b)/2,5.7,d.z,0xd9a400,false);});
+/* краны: главные залы 32/5 т (УГР +12,08), боковые 5 т (УГР +11,33) */
+function crane(x,z1,z2,y){var L=z2-z1,z=(z1+z2)/2;[-2.2,2.2].forEach(function(d){B(.9,1.5,L,x+d,y,z,0xe0a81a);});[z1,z2].forEach(function(e){B(6.4,.8,1,x,y-.2,e,0x3a3f43);});
+ var tz=z+L*.14;B(5.6,1.2,4.2,x,y+1.5,tz,0x3a3f43);B(3,2.4,2.4,x+4.2,y-2.6,z1+3,0xf2c200);B(2.2,1,.2,x+4.2,y-1.6,z1+4.25,glass);
+ [-2,2].forEach(function(dx){[-1.4,1.4].forEach(function(dz){B(.1,y-7.6,.1,x+dx,7.6,tz+dz,0x22282c,false);});});B(5.4,.6,3.6,x,7,tz,0xe0a81a);for(var i=-2.2;i<=2.2;i+=.55)B(.1,1.3,3,x+i,5.8,tz,0xc7773b,false);}
+[36,-36].forEach(function(){});
+[[1.2,34.8],[-34.8,-1.2]].forEach(function(h){B(294,.8,.5,0,11.3,h[0],0x6f7d88);B(294,.8,.5,0,11.3,h[1],0x6f7d88);});
+crane(X(545),1.2,34.8,12.08);crane(X(1220),1.2,34.8,12.08);crane(X(645),-34.8,-1.2,12.08);crane(X(1640),-34.8,-1.2,12.08);
+crane(30,37.8,60.6,11.33);crane(-55,-60.6,-37.8,11.33);crane(60,-60.6,-37.8,11.33);
+/* машины сдирки катодов и подготовки анодов, транспортёры (проходы между сериями) */
+[862,924,1420,1455].forEach(function(u){var x=X(u);B(2,.3,56,x,1.6,0,0x6d777d);for(var z=-27;z<=27;z+=3){B(.2,1.6,.2,x,0,z,steel);B(1.6,1.1,.15,x,1.9,z+.8,u%2?0xb9c0c4:0xc7773b);}});
+[[862,37],[900,-33],[870,48]].forEach(function(p){var x=X(p[0]);B(6,2.6,4.5,x,0,p[1],0x2f6f5a);B(4,1.4,3,x,2.6,p[1],0xb9c0c4);C(.3,.3,2.4,x+2,4,p[1],0xf2c200,8);});
+/* баки циркуляции электролита и шламовые (по генплану) */
+[[668,975],[716,975],[668,1022],[716,1022],[1185,975],[1235,975],[1185,1022],[1235,1022]].forEach(function(p){C(3.3,3.3,6,X(p[0]),0,Z(p[1]),0xd8dcdc,20);C(3.4,3.4,.3,X(p[0]),6,Z(p[1]),blue,20);});
+[[620,985],[1140,985]].forEach(function(p){for(var i=0;i<3;i++)B(5,3.2,8,X(p[0])+i*5.6-4,0,Z(p[1]),0x9fb0ba);});
+/* выпрямительные: трансформаторы */
+[[560,455],[1155,455],[1790,428],[1870,428]].forEach(function(p){var x=X(p[0]),z=Z(p[1]);B(7,.4,4.5,x,0,z,conc);B(4,3,2.6,x,.4,z,0x6d777d);for(var i=-1.6;i<=1.6;i+=.4)B(.12,2.4,3.4,x+i,.7,z,steel);[-1,0,1].forEach(function(i){C(.18,.25,1.2,x+i,3.4,z,0x8a4b2a);});});
+
+IN=false;
+/* АБК: 24x24 м, 5 этажей по 4,8 м (A19045-01-40-1A-0010) */
+(function(){var x=(X(380)+X(513))/2,z=49.8,w=24.4,d=24.4;B(w,24,d,x,0,z,0xd9d2c3).material=swm('#d9d2c3',4,20);B(w+.3,1,d+.3,x,-.1,z,base);B(w+.5,.7,d+.5,x,23.8,z,blue);B(w-1,.2,d-1,x,24.5,z,roof);
+ for(var f=0;f<5;f++){var y=1.3+f*4.8;for(var i=-9;i<=9;i+=4.5){if(!(f===0&&i===0)){B(2.6,2.2,.2,x+i,y,z+d/2,glass);}B(.2,2.2,2.6,x-w/2,y,z+i,glass);}B(w+.15,.18,d+.15,x,f*4.8+4.7,z,0xcfc9ba);}
+ B(5,3.2,.4,x,0,z+d/2,glass);B(7,.3,3,x,3.4,z+d/2+1.4,blue);[-3,3].forEach(function(i){C(.12,.12,3.4,x+i,0,z+d/2+2.6,steel);});
+ [[-8,-8],[8,-8],[8,8]].forEach(function(p){B(5,2.6,5,x+p[0],24.5,z+p[1],0xe2ddd0);B(5.4,.25,5.4,x+p[0],27.1,z+p[1],roofEdge);});})();
+
+/* ===== площадка, дороги, благоустройство ===== */
+var FX1=X(318),FX2=X(1975),FZ1=Z(225),FZ2=Z(1145);
+var bx1=-147,bx2=147;
+flat(-127,147,-72,66,-.14,asphC);
+(function(){var sh=new THREE.Shape();[[-149.4,-52],[-128,-72],[-127,-72],[-127,66],[-149.4,66]].forEach(function(p,i){sh[i?'lineTo':'moveTo'](p[0],-p[1]);});
+var o=new THREE.Mesh(new THREE.ShapeGeometry(sh),asph(1/6,1/6));o.rotation.x=-Math.PI/2;o.position.y=-.14;add(o);})();                       /* кольцевой проезд */
+flat(X(1215),X(1700),FZ1+3,-72,-.14,asphC);                    /* площадка у резервуаров */
+flat(X(1005)-24,X(1150)-24,FZ1,-72,-.12,asphC);                    /* въезд анодов */
+                       /* выезд катодов */
+flat(bx1,sx2,61.5,63.8,-.08,conc);flat(N[0][0],N[1][1],-64.3,-62,-.08,conc);
+/* бордюры и разметка */
+[[-72,1]].forEach(function(r){for(var x=bx1+22;x<bx2-3;x+=7){B(3.2,.03,.18,x,-.13,r[0]+r[1]*4.8,white,false);}});
+[[-127,X(1005)-24],[X(1150)-24,X(1215)],[X(1700),147]].forEach(function(s){B(s[1]-s[0],.25,.3,(s[0]+s[1])/2,-.2,-72,kerb);});
+
+/* пожарные резервуары, дизель-генератор, КПП (по генплану) */
+[[1297,1413],[1428,1545]].forEach(function(r){var x=(X(r[0])+X(r[1]))/2,z=Z(294),w=X(r[1])-X(r[0]);B(w,.9,14,x,-.2,z,conc);B(w-1.6,.1,12.4,x,.72,z,0x2f7fa8,false);for(var p=-w/2;p<=w/2;p+=2){B(.08,1,.08,x+p,.7,z-7,steel);B(.08,1,.08,x+p,.7,z+7,steel);}B(w,.08,.08,x,1.6,z-7,steel);B(w,.08,.08,x,1.6,z+7,steel);});
+(function(){var x=X(1637),z=Z(305);B(14,.3,10,x,-.2,z,conc);B(11,3.2,4.5,x,.1,z,0x2e6b4a);B(11.3,.25,4.8,x,3.3,z,roofEdge);[-3,0,3].forEach(function(p){C(.3,.3,2.4,x+p,3.5,z,0x33383b);});})();
+/* ограждение h=2 м с проёмами въездов */
+function fence(a,b){var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.max(1,Math.round(L/3)),ang=-Math.atan2(dz,dx);for(var i=0;i<=n;i++)B(.14,2,.14,a[0]+dx*i/n,-.2,a[1]+dz*i/n,0x4a5258);[.5,1.6].forEach(function(y){var r=B(L,.1,.08,(a[0]+b[0])/2,y,(a[1]+b[1])/2,0x4a5258);r.rotation.y=ang;});var p=B(L,1.3,.03,(a[0]+b[0])/2,.35,(a[1]+b[1])/2,0x78848b,false);p.material=new THREE.MeshLambertMaterial({color:0x6a757c,transparent:true,opacity:.35});p.rotation.y=ang;}
+/* ограждение по генплану A19045-01-00-1A-0001 (жёлтая линия); проёмы у КПП и на въезде анодов */
+function GP(ix,iy){return [(ix-62)*.3978-147,(iy-288)*.3978];}
+var E=75.6,S0=-149.4;   /* восточная линия между двумя дорогами, южная за южным проездом */
+function run(p){for(var i=0;i<p.length-1;i++)fence(p[i],p[i+1]);}
+run([[GP(390,0)[0]-24,GP(0,93)[1]],GP(197,90),GP(180,108),[-128,-71.6],[S0,-52],[S0,E],[-132,E]]);
+run([[-126,E],[-58,E]]);
+run([[-49,E],[GP(825,0)[0],E],GP(826,112),GP(808,108),GP(808,57),[GP(430,0)[0]-24,GP(0,57)[1]],[GP(430,0)[0]-24,GP(0,93)[1]]]);
+/* КПП: три будки по красным отметкам и шлагбаумы */
+function kpp(x,z,len,wid){B(len,3,wid,x,-.2,z,0xf0ece2);B(len+.5,.3,wid+.3,x,2.8,z,blue);B(len*.75,1.1,wid+.08,x,1.1,z,glass);B(1,2.2,wid+.12,x+len*.38,-.2,z,0x4a5258);}
+function bar(x1,x2,z){B(.4,1.1,.4,x1,-.2,z,0xd6b21d);var n=Math.round((x2-x1)/1),w=(x2-x1)/n;for(var i=0;i<n;i++)B(w,.14,.14,x1+w*(i+.5),.85,z,i%2?0xffffff:0xc0262c,false);}
+kpp(-136,E,7.6,1.8);bar(-132,-126,E);
+kpp(-62.6,E,8,1.8);bar(-58,-49,E);
+kpp(GP(421,0)[0]-24,GP(0,93)[1],7,4);bar(GP(390,0)[0]-24,GP(412,0)[0]-24,GP(0,93)[1]);
+/* деревья, кусты, фонари, машины */
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function tree(x,z){var s=.8+rnd()*.45;C(.18*s,.24*s,1.6*s,x,-.2,z,0x6b4a2f,7);var o=new THREE.Mesh(new THREE.SphereGeometry(1.7*s,12,9),M(0x3f6b34));o.position.set(x,2.8*s,z);o.scale.y=1.15;add(o);}
+function cyp(x,z){C(.02,.9,5.2,x,.2,z,0x2f5f35,9);C(.15,.15,.5,x,-.2,z,0x6b4a2f,6);}
+var x;
+for(x=bx1+25;x<=bx2;x+=29){[[-73.2,1]].forEach(function(r){if(r[0]<0&&x>X(1000)-24&&x<X(1720))return;C(.1,.16,8,x,-.2,r[0],steel,8);B(.15,.15,1.6,x,7.7,r[0]+r[1]*.8,steel);B(.55,.18,.8,x,7.6,r[0]+r[1]*1.6,0xfff3c4);});}
+function car(x,z,c,ry){var g=new THREE.Group();g.position.set(x,-.14,z);g.rotation.y=ry||0;G.add(g);function P(w,h,d,px,y,c2){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c2));o.position.set(px,y+h/2,0);o.castShadow=true;g.add(o);return o;}P(4.4,.8,1.9,0,.35,c);P(2.3,.7,1.75,-.2,1.15,c);P(2.35,.5,1.8,-.2,1.25,glass);[-1.4,1.4].forEach(function(px){[-.95,.95].forEach(function(pz){var w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.3,10),M(0x1c1e20));w.rotation.x=Math.PI/2;w.position.set(px,.38,pz);g.add(w);});});}
+car(-60,-67,0x2c4f7c,0);
+function truck(x,z,ry){var g=new THREE.Group();g.position.set(x,-.14,z);g.rotation.y=ry;G.add(g);[[2.4,2.4,2.5,3.6,.7,0x1f5f8b],[7,.5,2.5,-1.4,.8,0x3a3f43],[5.5,1,2.2,-1.8,1.3,0xb8682f]].forEach(function(p){var o=new THREE.Mesh(new THREE.BoxGeometry(p[0],p[1],p[2]),M(p[5]));o.position.set(p[3],p[4]+p[1]/2,0);o.castShadow=true;g.add(o);});[-3.8,-2.4,3.6].forEach(function(px){[-1.2,1.2].forEach(function(pz){var w=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.45,12),M(0x1c1e20));w.rotation.x=Math.PI/2;w.position.set(px,.6,pz);g.add(w);});});}
+truck(X(1035)-24,-80,Math.PI/2);
+G.position.y=.3;   /* чтобы дороги и газоны лежали выше земли основной модели (-0,05) */
+return G;
+}
+var H=addHER01(THREE,S);H.rotation.y=Math.PI/2;S.updateMatrixWorld(true);
+var bx=new THREE.Box3().setFromObject(H),c=bx.getCenter(new THREE.Vector3());H.scale.setScalar(.95);H.position.x=-167.8;H.position.z=789.4;/* восточная дорога продлена на юг до конца площадки HER01 */
+(function(){var bb=new THREE.Box3();S.children.slice().forEach(function(o){if(!o.isMesh||o.geometry.type!=='BoxGeometry')return;bb.setFromObject(o);if(Math.abs(bb.min.z-579.9)<.2&&bb.min.x<-95&&bb.max.x>-87&&bb.max.z<580.3)o.visible=false;});
+var z0=580,z1=931.3,L=z1-z0;
+function box(w,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);S.add(o);}
+var p=new THREE.Mesh(new THREE.PlaneGeometry(9.1,L),asph(1.6,L/6));p.rotation.x=-Math.PI/2;p.position.set(-90.55,.16,z0+L/2);S.add(p);
+var km=mat(0xbdbab0,.9,0),dm=mat(0xe8e0a0,.9,0);
+[[580,642.4]].forEach(function(q){box(.2,.2,q[1]-q[0],-95.1,.09,(q[0]+q[1])/2,km);});
+box(.2,.2,L,-86,.14,z0+L/2,km);box(9.1,.2,.2,-90.55,.09,z1,km);
+for(var z=z0+1;z<z1-2;z+=4)box(.1,.02,2,-90.55,.18,z+1,dm);})();
+/* вторая дорога вдоль восточной стены цеха, такая же как восточная */
+(function(){var z0=649.8,z1=929.1,L=z1-z0,cx=-101.5;
+function box(w,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);S.add(o);}
+var p=new THREE.Mesh(new THREE.PlaneGeometry(9.1,929.1-z0),asph(1.6,(929.1-z0)/6));p.rotation.x=-Math.PI/2;p.position.set(cx,.17,(z0+929.1)/2);S.add(p);
+var km=mat(0xbdbab0,.9,0),dm=mat(0xe8e0a0,.9,0);
+box(.2,.2,L,cx-4.55,.14,z0+L/2,km);box(.2,.2,L,cx+4.55,.14,z0+L/2,km);
+for(var z=z0+1;z<z1-2;z+=4)box(.1,.02,2,cx,.19,z+1,dm);})();
+/* дорога вдоль северного торца, соединяет западный и восточный проезды */
+(function(){var x0=-236.2,x1=-96.95,L=x1-x0,w=9.1,cz=645.5;
+function box(a,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(a,h,d),m);o.position.set(x,y,z);S.add(o);}
+var p=new THREE.Mesh(new THREE.PlaneGeometry(L,w),asph(L/6,1.6));p.rotation.x=-Math.PI/2;p.position.set((x0+x1)/2,.175,cz);S.add(p);
+var km=mat(0xbdbab0,.9,0),dm=mat(0xe8e0a0,.9,0);
+box(L,.2,.2,(x0+x1)/2,.14,cz-w/2,km);box(.2,.2,w,x1,.14,cz,km);box(.2,.2,w,x0,.14,cz,km);
+for(var x=x0+7;x<x1-8;x+=4)box(2,.02,.1,x+1,.195,cz,dm);})();
+/* въезды через КПП: соединяем обе восточные дороги в проёмах ограждения */
+[[909.1,914.9],[836,844.5]].forEach(function(q){var w=q[1]-q[0];var o=new THREE.Mesh(new THREE.BoxGeometry(2.9,.28,w),asph(.5,w/6));o.position.set(-96,.12,(q[0]+q[1])/2);S.add(o);});
+/* продолжение западной дороги на юг, мимо КПП */
+(function(){var z0=647,z1=840,L=z1-z0,cx=-259,w=7.2,bb=new THREE.Box3();
+S.children.slice().forEach(function(o){if(!o.isMesh||o.geometry.type!=='BoxGeometry')return;bb.setFromObject(o);if(bb.min.x>-264&&bb.max.x<-254&&bb.min.z>646.4&&bb.max.z<647.6)o.visible=false;});
+function box(a,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(a,h,d),m);o.position.set(x,y,z);S.add(o);}
+var p=new THREE.Mesh(new THREE.PlaneGeometry(w,L+.3),asph(1.3,L/6));p.rotation.x=-Math.PI/2;p.position.set(cx,.17,z0+L/2-.15);S.add(p);
+var km=mat(0xbdbab0,.9,0),dm=mat(0xe8e0a0,.9,0);
+box(.2,.2,L,cx-w/2,.14,z0+L/2,km);box(.2,.2,808-z0,cx+w/2,.14,(z0+808)/2,km);box(.2,.2,z1-834,cx+w/2,.14,(z1+834)/2,km);box(w,.2,.2,cx,.14,z1,km);
+for(var z=z0+1;z<z1-2;z+=4)box(.1,.02,2,cx,.195,z+1,dm);})();
+/* разрез кровли на северном торце двух залов электролиза, чтобы было видно внутри */
+H.userData.roof.forEach(function(r){var p=r.geometry.parameters;if(!p||Math.abs(p.width-294.8)>.1||Math.abs(r.position.z)>=36)return;
+var m=r.material.clone();m.side=THREE.DoubleSide;m.onBeforeCompile=function(sh){
+sh.vertexShader='varying vec3 vCut;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCut=(modelMatrix*vec4(transformed,1.0)).xyz;');
+sh.fragmentShader='varying vec3 vCut;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat xl=(789.4-vCut.z)/0.95,zl=(vCut.x+167.8)/0.95;float cl=zl<-18.0?105.0:zl<-4.0?mix(104.0,97.0,(zl+18.0)/14.0):zl<14.0?mix(97.0,80.0,(zl+4.0)/18.0):mix(80.0,68.0,clamp((zl-14.0)/22.0,0.0,1.0));if(xl>cl)discard;');};
+r.material=m;});
+window.__her=[bx.getSize(new THREE.Vector3()),c];
+})();}catch(herE){document.getElementById('err').textContent='HER01: '+herE.message;}
 safeMerge();
 requestAnimationFrame(loop);
 }catch(e){document.getElementById('err').textContent='Ошибка: '+e.message;}
