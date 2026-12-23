@@ -23,6 +23,7 @@ canvas{width:100%;height:100%;display:block;cursor:grab}
 <div id="hint">Левая кнопка: вращение. Правая кнопка (или Shift) и стрелки/WASD: перемещение. Колесо: масштаб. Кислородная станция по эскизу генплана, масштаб ориентировочный, высоты зданий условные.</div>
 <div id="err"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="shop.js"></script>
 <script>
 (function(){
 try{
@@ -462,7 +463,7 @@ var bd=B(2.6,.3,15,bx,.35,bz,concM);bd.rotation.y=bt;
 [-1,1].forEach(function(sd){var r=B(.08,.08,15,bx+sd*1.25*bc,1.35,bz-sd*1.25*bs,rl);r.rotation.y=bt;var r2=B(.08,.08,15,bx+sd*1.25*bc,.9,bz-sd*1.25*bs,rl);r2.rotation.y=bt;for(var q=-7;q<=7;q+=2){B(.08,1.1,.08,bx+q*bs+sd*1.25*bc,.5,bz+q*bc-sd*1.25*bs,rl);}});
 })();}catch(de){document.getElementById('err').textContent='Дамба: '+de.message;}
 try{(function(){
-var rp=[[-382.5,-112],[-383.3,-102],[-383.5,-93],[-386.5,-76],[-389.3,-58.5],[-397.7,-34.5],[-407.3,-7.8],[-416.7,17.2],[-430.7,38.8],[-441,58.8],[-446.7,78.8],[-450.7,95.5],[-453.3,115.5],[-456,148.8],[-458,181],[-458.5,260],[-458.5,360],[-458.5,460],[-458.5,560],[-458.5,640],[-458.5,705]];
+var rp=[[-382.5,-112],[-383.3,-102],[-383.5,-93],[-386.5,-76],[-389.3,-58.5],[-398.7,-34.5],[-409.3,-7.8],[-419.7,17.2],[-434.7,38.8],[-446,58.8],[-451.7,78.8],[-455.7,95.5],[-458.3,115.5],[-461,148.8],[-463,181],[-463.5,260],[-463.5,360],[-463.5,460],[-463.5,560],[-463.5,640],[-463.5,705]];
 var cv=new THREE.CatmullRomCurve3(rp.map(function(p){return new THREE.Vector3(p[0],0,p[1]);})).getPoints(90).map(function(v){return [v.x,v.z];});
 function rib(pts,w,y,m){var pos=[],idx=[],n=pts.length;
 for(var i=0;i<n;i++){var a=pts[Math.max(i-1,0)],b=pts[i],c=pts[Math.min(i+1,n-1)];var d1x=b[0]-a[0],d1z=b[1]-a[1],d2x=c[0]-b[0],d2z=c[1]-b[1];if(i==0){d1x=d2x;d1z=d2z;}if(i==n-1){d2x=d1x;d2z=d1z;}
@@ -3033,7 +3034,7 @@ var ib=document.createElement('div');ib.style.cssText='position:fixed;left:10px;
 ib.innerHTML='<div id="ibT" style="user-select:text;-webkit-user-select:text;white-space:pre-wrap;word-break:break-word"></div><div style="margin-top:5px"><button id="ibC" style="'+bs+'">Копировать название</button> <span id="ibM" style="color:#555"></span></div>';document.body.appendChild(ib);
 var ibText='';
 function nearLab(c){if(typeof LB==='undefined')return '';var best=null,bd=1e9;LB.forEach(function(l){var d=Math.hypot(c.x-l[1],c.z-l[3]);if(d<bd&&l[0].indexOf('До станции')<0){bd=d;best=l[0];}});return best&&bd<140?best+' ('+Math.round(bd)+' м)':'';}
-function desc(o){bb.setFromObject(o);bb.getSize(sz);bb.getCenter(ct);var g=o.geometry?o.geometry.type.replace('Geometry',''):o.type;var nm={Box:'Параллелепипед',Cylinder:'Цилиндр',Sphere:'Сфера/купол',Plane:'Плоскость',Shape:'Плоская фигура',Buffer:'Фигура',Tube:'Труба',Torus:'Кольцо',Circle:'Круг',Group:'Группа'}[g]||g;var f=function(n){return n.toFixed(1);};var s='['+nm+'] ';if(g==='Cylinder')s+='Ø'+f(Math.max(sz.x,sz.z))+' × h'+f(sz.y)+' м';else s+=f(sz.x)+'×'+f(sz.y)+'×'+f(sz.z)+' м (Ш×В×Г)';s+=' · центр X '+f(ct.x)+' Z '+f(ct.z)+' · низ Y '+f(bb.min.y);try{s+=' · цвет #'+o.material.color.getHexString();}catch(e5){}var nl=nearLab(ct);if(nl)s+=' · рядом: '+nl;return s+' · ID: '+ud(o).ek;}
+function desc(o){bb.setFromObject(o);bb.getSize(sz);bb.getCenter(ct);var g=o.geometry?o.geometry.type.replace('Geometry',''):o.type;var nm={Box:'Параллелепипед',Cylinder:'Цилиндр',Sphere:'Сфера/купол',Plane:'Плоскость',Shape:'Плоская фигура',Buffer:'Фигура',Tube:'Труба',Torus:'Кольцо',Circle:'Круг',Group:'Группа'}[g]||g;var f=function(n){return n.toFixed(1);};var s='['+nm+(ud(o).name?': '+ud(o).name:'')+'] ';if(g==='Cylinder')s+='Ø'+f(Math.max(sz.x,sz.z))+' × h'+f(sz.y)+' м';else s+=f(sz.x)+'×'+f(sz.y)+'×'+f(sz.z)+' м (Ш×В×Г)';s+=' · центр X '+f(ct.x)+' Z '+f(ct.z)+' · низ Y '+f(bb.min.y);try{s+=' · цвет #'+o.material.color.getHexString();}catch(e5){}var nl=nearLab(ct);if(nl)s+=' · рядом: '+nl;return s+' · ID: '+ud(o).ek;}
 function showInfo(){if(!sel.length){ib.style.display='none';ibText='';return;}var L=sel.slice(0,6).map(desc);if(sel.length>6)L.push('… и ещё '+(sel.length-6)+' объектов');ibText=L.join('\n');document.getElementById('ibT').textContent=ibText;document.getElementById('ibM').textContent='';ib.style.display='block';}
 document.getElementById('ibC').addEventListener('click',function(){var m=document.getElementById('ibM');try{navigator.clipboard.writeText(ibText).then(function(){m.textContent='Скопировано';},function(){m.textContent='Выдели текст и скопируй вручную';});}catch(e6){var ta=document.createElement('textarea');ta.value=ibText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');m.textContent='Скопировано';}catch(e7){m.textContent='Выдели текст и скопируй вручную';}document.body.removeChild(ta);}});
 var cd=null;cvs.addEventListener('pointerdown',function(e){cd=ed?null:{x:e.clientX,y:e.clientY,b:e.button,s:e.shiftKey};});
@@ -3078,7 +3079,7 @@ cam.position.set(tg.x+dist*Math.sin(pol)*Math.sin(ang),tg.y+dist*Math.cos(pol),t
 sun.target.position.set(tg.x,0,tg.z);sun.position.set(tg.x-40,65,tg.z+35);sun.target.updateMatrixWorld();
 fans.forEach(function(f){f.rotation.y+=.1;});
 sprs.forEach(function(s){var u=s.userData,p=(t*.07+u.o)%1;s.position.set(u.cx+p*7+Math.sin(t+u.o*9)*.4,9.7+p*14,-19.5+Math.cos(t*.8+u.o*7)*.4);var s2=3+p*9;s.scale.set(s2,s2,1);s.material.opacity=.5*(1-p)*Math.min(1,p*6);});
-sprs2.forEach(function(s){var u=s.userData,p=(t*.08+u.o)%1;s.position.set(u.cx+p*2.5+Math.sin(t*.9+u.o*9)*.5,7.6+p*13,u.cz+Math.cos(t*.7+u.o*7)*.5);var s2=2.5+p*7;s.scale.set(s2,s2,1);s.material.opacity=.5*(1-p)*Math.min(1,p*6);});labs.forEach(function(L){v.copy(L.p).project(cam);var vis=showL&&v.z<1;L.e.style.display=vis?'block':'none';if(vis){L.e.style.left=((v.x*.5+.5)*W)+'px';L.e.style.top=((-v.y*.5+.5)*H)+'px';}});
+sprs2.forEach(function(s){var u=s.userData,p=(t*.08+u.o)%1;s.position.set(u.cx+p*2.5+Math.sin(t*.9+u.o*9)*.5,7.6+p*13,u.cz+Math.cos(t*.7+u.o*7)*.5);var s2=2.5+p*7;s.scale.set(s2,s2,1);s.material.opacity=.5*(1-p)*Math.min(1,p*6);});if(window.__herCodes)window.__herCodes.list.forEach(function(L){v.copy(L.p).project(cam);var vis=window.__herCodes.on&&v.z<1;L.e.style.display=vis?'block':'none';if(vis){L.e.style.left=((v.x*.5+.5)*W)+'px';L.e.style.top=((-v.y*.5+.5)*H)+'px';}});labs.forEach(function(L){v.copy(L.p).project(cam);var vis=showL&&v.z<1;L.e.style.display=vis?'block':'none';if(vis){L.e.style.left=((v.x*.5+.5)*W)+'px';L.e.style.top=((-v.y*.5+.5)*H)+'px';}});
 S.fog=null;if(dist<420)cam.layers.enable(2);else cam.layers.disable(2);R.render(S,cam);
 loop.n=(loop.n||0)+1;if(!loop.t0)loop.t0=t;if(t-loop.t0>=1){var se=document.getElementById('stat');if(!se){se=document.createElement('div');se.id='stat';se.style.cssText='position:fixed;right:10px;bottom:46px;z-index:40;background:rgba(255,255,255,.95);border:1px solid #888;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif;color:#1d2630';document.body.appendChild(se);}se.textContent=(R.getContext().isContextLost()?'3D отключился! ':'')+'кадров/с: '+(loop.n/(t-loop.t0)).toFixed(1)+' · кусков: '+R.info.render.calls+' · треугольников: '+(R.info.render.triangles/1e6).toFixed(2)+' млн · склеено: '+mrg.length+' · машин убрано: '+(window.__cars||0)+' · площадка: '+(window.__lot||0)+' · X '+tg.x.toFixed(0)+' Z '+tg.z.toFixed(0);loop.n=0;loop.t0=t;var ep=document.getElementById('edP');se.textContent+=' · даль '+dist.toFixed(0)+(ep&&ep.style.display==='block'?' · РЕЖИМ ПРАВКИ':'')+(window.__le?' · ошибка: '+window.__le:'');}}
 /* ускорение: одинаковые по материалу детали рисуются одним куском; в режиме правки возвращаются отдельные */
@@ -3446,9 +3447,148 @@ var m=r.material.clone();m.side=THREE.DoubleSide;m.onBeforeCompile=function(sh){
 sh.vertexShader='varying vec3 vCut;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCut=(modelMatrix*vec4(transformed,1.0)).xyz;');
 sh.fragmentShader='varying vec3 vCut;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat xl=(789.4-vCut.z)/0.95,zl=(vCut.x+167.8)/0.95;float cl=zl<-18.0?105.0:zl<-4.0?mix(104.0,97.0,(zl+18.0)/14.0):zl<14.0?mix(97.0,80.0,(zl+4.0)/18.0):mix(80.0,68.0,clamp((zl-14.0)/22.0,0.0,1.0));if(xl>cl)discard;');};
 r.material=m;});
+/* коды объектов HER01: кнопка показывает и прячет метки */
+(function(){var G=function(ix,iy){return [(ix-62)*.3978-147,(iy-288)*.3978];};
+var L=[['CH01',-30,-18,26],['CH02',-30,18,26],['AB01',-125,49,23],['SR01'].concat(G(237,168),20),['AS01'].concat(G(357,145),20),['WB01'].concat(G(408,175),20),
+['RF01'].concat(G(175,180),20),['RF02'].concat(G(443,180),20),['RF03'].concat(G(720,180),20),
+['EC01'].concat(G(232,405),20),['EC02'].concat(G(457,405),20),['EC03'].concat(G(678,405),20),['ST01'].concat(G(277,405),20),['ST02'].concat(G(502,405),20),['ST03'].concat(G(724,405),20),
+['AF01'].concat(G(178,400),20),['AF02'].concat(G(539,400),20),['AF03'].concat(G(770,400),20),['CP01'].concat(G(628,428),20),['CR01'].concat(G(635,380),20),
+['TS01'].concat(G(178,430),20),['TS02'].concat(G(539,430),20),['TS03'].concat(G(225,135),20),['TS04'].concat(G(506,135),20),['TS05'].concat(G(775,430),20),
+['DG01',93.4,-78,7],['FT01',41.7,-80,5],['FT02',65.8,-80,5],['GH01',-136,75.6,6],['GH02',-62.6,75.6,6],['GH03',-28.2,-77.6,6],['FN01',100,75.6,3],['RD01',20,-68,2]];
+var on=false,hs=L.map(function(l){var e=document.createElement('div');e.textContent=l[0];e.style.cssText='position:absolute;display:none;transform:translate(-50%,-100%);background:#fff;color:#b3141b;font:bold 12px sans-serif;padding:1px 5px;border-radius:5px;white-space:nowrap;border:1px solid #b3141b';lb.appendChild(e);return{e:e,p:new THREE.Vector3(-167.8+.95*l[2],l[3],789.4-.95*l[1])};});
+window.__herCodes={list:hs,get on(){return on;}};
+var b12=document.querySelector('button[data-v="12"]'),bt=document.createElement('button');bt.textContent='Коды HER01';b12.parentNode.appendChild(bt);
+bt.onclick=function(){on=!on;bt.style.fontWeight=on?'bold':'';if(on)b12.click();};})();
 window.__her=[bx.getSize(new THREE.Vector3()),c];
 })();}catch(herE){document.getElementById('err').textContent='HER01: '+herE.message;}
+/* удалить старый цех: все объекты в кварталах P1–P5 (x -380..-279, z 540..637), кроме плоских плит, дорог и длинных труб; DEL_OLD=false отменяет */
+try{(function(){var DEL_OLD=true;if(!DEL_OLD)return;S.updateMatrixWorld(true);var dl=[],bb=new THREE.Box3(),sz=new THREE.Vector3(),ct=new THREE.Vector3();
+S.children.slice().forEach(function(o){if(!(o.isMesh||o.isGroup||o.isLine||o.isLineSegments))return;bb.setFromObject(o);if(bb.isEmpty())return;bb.getSize(sz);bb.getCenter(ct);
+if(ct.x<-380||ct.x>-279||ct.z<525||ct.z>637)return;if(sz.x>60||sz.z>60)return;if(sz.y<.6&&Math.min(sz.x,sz.z)<1.5)return;dl.push(o);});
+dl.forEach(function(o){S.remove(o);});})();}catch(oldE){document.getElementById('err').textContent='Удаление старого цеха: '+oldE.message;}
+/* дочистка по треугольникам: всё в области A (x -380..-279, z 525..637) и все плоские (дороги, бордюры, разметка) в области B (x -400..-255, z 500..650); земля остаётся */
+try{(function(){var DEL_TRI=true;if(!DEL_TRI)return;var A=[-380,-279,525,637],Bx=[-400,-255,500,650];S.updateMatrixWorld(true);
+S.children.slice().forEach(function(o){if(!o.isMesh||o.isInstancedMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position)return;
+var bb=new THREE.Box3().setFromObject(o);if(bb.isEmpty()||bb.max.x<Bx[0]||bb.min.x>Bx[1]||bb.max.z<Bx[2]||bb.min.z>Bx[3])return;
+var g=o.geometry,pa=g.attributes.position,ix=g.index,n=ix?ix.count:pa.count,mw=o.matrixWorld,p=new THREE.Vector3(),keep=[],rm=0,t,k,id,inA,inB,fl;
+for(t=0;t+2<n;t+=3){inA=true;inB=true;fl=true;var ids=[];
+for(k=0;k<3;k++){id=ix?ix.getX(t+k):t+k;ids.push(id);p.fromBufferAttribute(pa,id).applyMatrix4(mw);
+if(!(p.x>=A[0]&&p.x<=A[1]&&p.z>=A[2]&&p.z<=A[3]))inA=false;if(!(p.x>=Bx[0]&&p.x<=Bx[1]&&p.z>=Bx[2]&&p.z<=Bx[3]))inB=false;if(p.y>.6)fl=false;}
+if(inA||(inB&&fl))rm++;else keep.push(ids[0],ids[1],ids[2]);}
+if(!rm)return;if(!keep.length){S.remove(o);return;}
+if(!Array.isArray(o.material))g.clearGroups();g.setIndex(new THREE.BufferAttribute(new Uint32Array(keep),1));});})();}catch(triE){document.getElementById('err').textContent='Дочистка: '+triE.message;}
+/* цех у речки: сдвиг на 4 м на запад; то, что выходит за границу участка, растянуто по вершинам */
+try{(function(){var X1=-455,X2=-322,Z1=268,Z2=452,DX=-4,b=new THREE.Box3(),v=new THREE.Vector3(),M=new THREE.Matrix4();S.updateMatrixWorld(true);
+function inR(x,z){return x>=X1&&x<=X2&&z>=Z1&&z<=Z2;}
+S.children.slice().forEach(function(o){if(o.isLight||o.isCamera||o.userData.ed)return;
+if(o.isInstancedMesh){var i,ch=false;for(i=0;i<o.count;i++){o.getMatrixAt(i,M);v.setFromMatrixPosition(M).applyMatrix4(o.matrixWorld);if(inR(v.x,v.z)){M.elements[12]+=DX;o.setMatrixAt(i,M);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;return;}
+if(o.isSprite){if(inR(o.position.x,o.position.z))o.position.x+=DX;return;}
+b.setFromObject(o);if(b.isEmpty()||b.max.x<X1||b.min.x>X2||b.max.z<Z1||b.min.z>Z2)return;
+if(b.min.x>=X1&&b.max.x<=X2&&b.min.z>=Z1&&b.max.z<=Z2){o.position.x+=DX;if(o.userData.p0)o.userData.p0.x+=DX;return;}
+o.traverse(function(m){if(!m.isMesh||!m.geometry||!m.geometry.attributes.position)return;var g=m.geometry.clone(),pa=g.attributes.position,inv=m.matrixWorld.clone().invert(),k,ch=false;for(k=0;k<pa.count;k++){v.fromBufferAttribute(pa,k).applyMatrix4(m.matrixWorld);if(inR(v.x,v.z)){v.x+=DX;v.applyMatrix4(inv);pa.setXYZ(k,v.x,v.y,v.z);ch=true;}}if(ch){g.computeBoundingBox();g.computeBoundingSphere();m.geometry=g;}});});})();}catch(mvE){document.getElementById('err').textContent='Сдвиг цеха: '+mvE.message;}
+/* серно-кислотный цех из shop.js — в северо-западном квартале (масштаб SHOP_K, центр SHOP_X/SHOP_Z) */
+try{(function(){var SHOP_K=.54383,SHOP_X=-323.5,SHOP_Z=581,SHOP_N=1;if(!window.buildShop)throw new Error('shop.js не загружен');var W=window.buildShop(THREE),skip={'Земля':1,'Осевая разметка':1},ms=[];
+W.scale.setScalar(SHOP_K);W.position.set(SHOP_X+11.9*SHOP_K,0,SHOP_Z-3.5*SHOP_K);W.updateMatrixWorld(true);
+W.traverse(function(o){if(o.isMesh&&!(o.userData&&skip[o.userData.name]))ms.push(o);});
+var n0=S.children.length;ms.forEach(function(o){var m=o.matrixWorld.clone();if(o.parent)o.parent.remove(o);o.matrix.copy(m);m.decompose(o.position,o.quaternion,o.scale);S.add(o);if(o.userData.name==='Дорога (асфальт)'){o.material=asph(SHOP_K/12,SHOP_K/12);o.scale.y=.25/.24;}var u=o.userData,p=o.position;u.ek='shop|'+(u.name||'')+'|'+(o.geometry?o.geometry.type:'G')+'|'+p.x.toFixed(2)+'|'+p.y.toFixed(2)+'|'+p.z.toFixed(2)+'#'+(SHOP_N++);u.p0=o.position.clone();u.q0=o.quaternion.clone();});
+/* южная часть цеха: всё южнее Z0 сдвинуто на 5 м на юг; объекты на линии разреза и дороги растянуты по вершинам */
+var Z0=578,DZS=5,ZF=588,XW=-339.5;ms.forEach(function(o){o.updateMatrixWorld(true);var b=new THREE.Box3().setFromObject(o);if(b.max.z<=Z0)return;var road=o.userData.name==='Дорога (асфальт)',pad=!road&&b.max.y-b.min.y<.6&&b.max.z-b.min.z>20&&(b.min.x+b.max.x)/2>XW,zt=(road||pad)?-1:Z0;if(!road&&!pad&&b.min.z>=Z0){o.position.z+=DZS;return;}if(!road&&!pad&&b.max.z-b.min.z<5){if((b.min.z+b.max.z)/2>Z0)o.position.z+=DZS;return;}var g=o.geometry.clone(),pa=g.attributes.position,inv=o.matrixWorld.clone().invert(),v=new THREE.Vector3(),i;for(i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(v.z>(zt<0?(v.x>XW?ZF:Z0):zt)){v.z+=DZS;v.applyMatrix4(inv);pa.setXYZ(i,v.x,v.y,v.z);if(road&&g.attributes.uv)g.attributes.uv.setY(i,g.attributes.uv.getY(i)-DZS/SHOP_K);}}pa.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;});
+/* восточная дорога у серого здания: 2 м ближе к зданию (скругление перекрёстка переходит плавно) */
+(function(){ms.forEach(function(o){if(o.userData.name!=='Дорога (асфальт)')return;o.updateMatrixWorld(true);var g=o.geometry.clone(),pa=g.attributes.position,inv=o.matrixWorld.clone().invert(),v=new THREE.Vector3(),i;for(i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(v.x<-289.5||v.x>-275.5||v.z<540||v.z>578.5)continue;v.x-=4*Math.min(1,(-275.5-v.x)/4);v.applyMatrix4(inv);pa.setXYZ(i,v.x,v.y,v.z);}g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;});})();
+/* восточная дорога южного квартала: 2,8 м ближе к оборудованию */
+(function(){ms.forEach(function(o){if(o.userData.name!=='Дорога (асфальт)')return;o.updateMatrixWorld(true);var g=o.geometry.clone(),pa=g.attributes.position,inv=o.matrixWorld.clone().invert(),v=new THREE.Vector3(),i;for(i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(v.x<-277.5||v.z<573)continue;v.x-=4.3;v.applyMatrix4(inv);pa.setXYZ(i,v.x,v.y,v.z);}g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;});})();
+/* старые бордюры из shop.js убраны: ниже строятся новые по краям дороги */
+ms.forEach(function(o){if(o.userData.name==='Бордюр')S.remove(o);});
+/* СКЦ: бордюры по краям дороги и осевая разметка */
+(function(){var rd=ms.filter(function(o){return o.userData.name==='Дорога (асфальт)';})[0];if(!rd)return;rd.updateMatrixWorld(true);
+var pa=rd.geometry.attributes.position,ix=rd.geometry.index,n=ix?ix.count:pa.count,E={},p=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],t,k,mn=1e9;
+for(t=0;t+2<n;t+=3){for(k=0;k<3;k++)p[k].fromBufferAttribute(pa,ix?ix.getX(t+k):t+k).applyMatrix4(rd.matrixWorld);if(Math.min(p[0].y,p[1].y,p[2].y)<.2)continue;
+for(k=0;k<3;k++){var a=p[k],b=p[(k+1)%3],ka=a.x.toFixed(2)+','+a.z.toFixed(2),kb=b.x.toFixed(2)+','+b.z.toFixed(2);if(ka===kb)continue;var key=ka<kb?ka+'|'+kb:kb+'|'+ka;if(E[key])E[key].n++;else{E[key]={n:1,a:[a.x,a.z],b:[b.x,b.z]};mn=Math.min(mn,a.x,b.x);}}}
+var seg=Object.keys(E).filter(function(q){return E[q].n===1;}).map(function(q){return E[q];}),cm=mat(0xd9d9d4,.9,0),ym=mat(0xe8e0a0,.9,0);
+seg.forEach(function(s){if(s.a[0]<mn+.3&&s.b[0]<mn+.3)return;var dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],g=B(Math.hypot(dx,dz)+.1,.38,.26,(s.a[0]+s.b[0])/2,0,(s.a[1]+s.b[1])/2,cm);g.rotation.y=-Math.atan2(dz,dx);});
+function ray(ox,oz,dx,dz){var best=1e9;seg.forEach(function(s){var ex=s.b[0]-s.a[0],ez=s.b[1]-s.a[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)return;var wx=s.a[0]-ox,wz=s.a[1]-oz,u=(wx*ez-wz*ex)/den,v=(wx*dz-wz*dx)/den;if(u>0&&v>=-.001&&v<=1.001&&u<best)best=u;});return best;}
+[[[757,202],[932,202],[932,397],[1016,397],[1016,707],[360,707],[360,175],[757,175]],[[757,190],[757,397],[932,397]],[[790,421],[616,421],[616,707]],[[804,421],[804,707]],[[278,137],[340,137],[420,175],[470,175]]].forEach(function(px){
+var P=px.map(function(q){return [-323.5+(q[0]-700)/6.25,581+(q[1]-425)/6.25];}),o=[P[0]],i,j;
+for(i=1;i<P.length-1;i++){var a=P[i-1],b=P[i],c=P[i+1],l1=Math.hypot(a[0]-b[0],a[1]-b[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),f=Math.min(4,l1/2,l2/2),s=[b[0]+(a[0]-b[0])*f/l1,b[1]+(a[1]-b[1])*f/l1],e=[b[0]+(c[0]-b[0])*f/l2,b[1]+(c[1]-b[1])*f/l2];for(j=0;j<=8;j++){var u=j/8,v=1-u;o.push([v*v*s[0]+2*v*u*b[0]+u*u*e[0],v*v*s[1]+2*v*u*b[1]+u*u*e[1]]);}}
+o.push(P[P.length-1]);var next=1.5,run=0;
+for(i=0;i+1<o.length;i++){var x=o[i],y=o[i+1],dx=y[0]-x[0],dz=y[1]-x[1],L=Math.hypot(dx,dz);if(L<1e-6)continue;while(next<=run+L){var f2=(next-run)/L,qx=x[0]+dx*f2,qz=x[1]+dz*f2,nx=-dz/L,nz=dx/L,d1=ray(qx,qz,nx,nz),d2=ray(qx,qz,-nx,-nz),w=d1+d2;
+if(w>3.2&&w<6.6){var g=B(1.8,.012,.14,qx+nx*(d1-d2)/2,.253,qz+nz*(d1-d2)/2,ym);g.rotation.y=-Math.atan2(dz,dx);g.castShadow=false;}next+=3.6;}run+=L;}});})();
+/* весь СКЦ: 5 м на запад и 7 м на юг */
+S.children.slice(n0).forEach(function(o){o.position.x-=5;o.position.z+=7;if(o.userData.p0){o.userData.p0.x-=5;o.userData.p0.z+=7;}});
+/* серое здание СКЦ (корпус со всеми деталями): 2 м на запад */
+S.updateMatrixWorld(true);S.children.slice(n0).forEach(function(o){var q=new THREE.Box3().setFromObject(o),c=new THREE.Vector3(),z=new THREE.Vector3();if(q.isEmpty())return;q.getCenter(c);q.getSize(z);if(c.x<-314.4||c.x>-291.4||c.z<560.2||c.z>581.5||z.x>23||z.z>18)return;o.position.x-=2;if(o.userData.p0)o.userData.p0.x-=2;});
+/* южный квартал: мелкие объекты с восточной стороны придвинуты на 1,5 м к каркасу (трубы к ним укорочены плавно) */
+S.updateMatrixWorld(true);ms.forEach(function(o){if(!o.parent||/Дорога|Бордюр|плита/.test(o.userData.name||''))return;var q=new THREE.Box3().setFromObject(o);if(q.max.x<-286.7||q.min.x>-270||q.max.z<597||q.min.z>624)return;var p=o.geometry.attributes.position,v=new THREE.Vector3(),inv=o.matrixWorld.clone().invert(),g=null,i;for(i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);if(v.x<=-286.7||v.x>-270||v.z<597||v.z>624||v.y>5.2)continue;if(!g)g=o.geometry.clone();v.x-=1.5*Math.min(1,(v.x+286.7)/2);v.applyMatrix4(inv);g.attributes.position.setXYZ(i,v.x,v.y,v.z);}if(g){g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;}});
+/* жёлтая труба: от эстакады на запад, спуск и врезка в нижнюю трубу южного квартала */
+(function(){var ym=mat(0xe6d21a,.45,.1),r=.75,P=[[-278.5,7.5,599.65],[-284.5,7.5,599.65],[-284.5,7.5,597.6],[-284.5,2,597.6],[-286.6,2,597.6]].map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}),i;
+for(i=0;i+1<P.length;i++){var d=P[i+1].clone().sub(P[i]),g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),24),ym);g.position.copy(P[i]).addScaledVector(d,.5);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());g.castShadow=true;g.receiveShadow=true;S.add(g);if(i){var s=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),ym);s.position.copy(P[i]);s.castShadow=true;S.add(s);}}})();
+/* недостающие дороги восточнее СКЦ: продолжение проезда на юг, выезд от СКЦ и длинная дорога до южной */
+(function(){
+/* проём в восточном бордюре СКЦ под выезд */
+var z0=551.3,z1=556.7,cm=mat(0xd9d9d4,.9,0),q=new THREE.Box3();S.updateMatrixWorld(true);
+S.children.slice().forEach(function(o){var p=o.geometry&&o.geometry.parameters;if(!o.isMesh||!p||Math.abs((p.height||0)-.38)>.001)return;q.setFromObject(o);if(q.max.x<-291.2||q.min.x>-289||q.max.z<z0||q.min.z>z1)return;var x=(q.min.x+q.max.x)/2;S.remove(o);if(q.min.z<z0-.2)B(.26,.38,z0-q.min.z,x,0,(z0+q.min.z)/2,cm);if(q.max.z>z1+.2)B(.26,.38,q.max.z-z1,x,0,(q.max.z+z1)/2,cm);});
+function po(m,k){m.side=THREE.DoubleSide;m.polygonOffset=true;m.polygonOffsetFactor=k;m.polygonOffsetUnits=k;return m;}
+var A=po(asph(1,1),-4),C0=po(new THREE.MeshStandardMaterial({color:0xbdbab0,roughness:.9}),-2),dl=po(new THREE.MeshStandardMaterial({color:0xe8e0a0,roughness:.9}),-7);
+var R=[{a:[-265,533.5],b:[-265,556.4],w:6},{a:[-291,553.8],b:[-256,553.8],w:5},{a:[-259,538.8],b:[-259,650],w:6}];
+function flat(r,w,y,m){var dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],L=Math.hypot(dx,dz),g=new THREE.PlaneGeometry(L,w),u=g.attributes.uv,i;for(i=0;i<u.count;i++)u.setXY(i,u.getX(i)*L/12,u.getY(i)*w/12);g.rotateX(-Math.PI/2);var o=new THREE.Mesh(g,m);o.position.set((r.a[0]+r.b[0])/2,y,(r.a[1]+r.b[1])/2);o.rotation.y=-Math.atan2(dz,dx);o.receiveShadow=true;S.add(o);}
+R.forEach(function(r){flat(r,r.w+.8,.03,C0);});R.forEach(function(r){flat(r,r.w,.06,A);});
+/* угол площадки у стыка тоже асфальт */
+(function(){var h=new THREE.Shape();h.moveTo(-262,-536.9);h.lineTo(-259.3,-538.9);h.lineTo(-262,-538.9);var g=new THREE.ShapeGeometry(h),u=g.attributes.uv,i;for(i=0;i<u.count;i++)u.setXY(i,u.getX(i)/12,u.getY(i)/12);g.rotateX(-Math.PI/2);var o=new THREE.Mesh(g,A);o.position.y=.065;S.add(o);})();
+R.forEach(function(r){var dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],L=Math.hypot(dx,dz),s;for(s=3;s<L-2;s+=4){var x=r.a[0]+dx*s/L,z=r.a[1]+dz*s/L;if(R.some(function(t){if(t===r)return false;var cx=Math.max(Math.min(t.a[0],t.b[0]),Math.min(Math.max(t.a[0],t.b[0]),x)),cz=Math.max(Math.min(t.a[1],t.b[1]),Math.min(Math.max(t.a[1],t.b[1]),z));return Math.hypot(x-cx,z-cz)<t.w/2+1.2;}))continue;var g=B(2,.012,.14,x,.075,z,dl);g.rotation.y=-Math.atan2(dz,dx);g.castShadow=false;}});
+})();})();}catch(shE){document.getElementById('err').textContent='Серно-кислотный цех: '+shE.message;}
+/* перекраска: металлоконструкции и трубы белые, ограждения жёлтые */
+try{(function(){unmerge();
+var W=new THREE.MeshStandardMaterial({color:0xf4f6f7,roughness:.55,metalness:.1}),Y=new THREE.MeshStandardMaterial({color:0xf5c400,roughness:.55,metalness:.1});
+var SKIP={e8e0a0:1,bdbab0:1,d9d9d4:1,'3f6b34':1,'5f8f3f':1,'5a4632':1,'5a3f28':1},v=new THREE.Vector3(),q=new THREE.Vector3(),H={};
+S.updateMatrixWorld(true);
+/* эстакады и крупные узлы собраны готовыми кусками по цветам */
+var BW={'0a6e8a':1,'0e6f8a':1,'0e6f99':1,'0e7a96':1,'0e8a8e':1,'075a66':1,'14b4b4':1,'14c8c8':1,'0f8a0f':1,'12b81e':1,'2e9e3a':1,'1f8a2e':1,'14801f':1,'00801f':1,'0a7a22':1,'0d6e24':1,'1018a0':1,'05058c':1,'06185e':1,'04185e':1,'0d55b8':1,'1548b8':1,c01010:1,b3261e:1,a8421a:1,'8a128a':1,c020b0:1,b5b000:1,a89a00:1,c8b400:1,b8620f:1,d69a10:1,c9c49a:1},BY={c9b31a:1,d6c22a:1};
+S.traverse(function(o){var m=o.material;if(o.isMesh&&!o.userData.ed&&m&&m.color&&!m.map&&o.geometry.type==='BufferGeometry'){var bh=m.color.getHexString();if(BW[bh]){o.material=W;return;}if(BY[bh]){o.material=Y;return;}}if(!o.isMesh||o.userData.ed||!m||Array.isArray(m)||!m.color||m.map||m.transparent)return;
+var n=o.userData.name||o.name||'';if(/Забор|забор|гражд|ерил|оручн/.test(n)){o.material=Y;return;}
+var hex=m.color.getHexString();if(SKIP[hex]||/Дорога|Бордюр|Земля|покрытие|плита|разметка|Фундамент|фундамент/.test(n))return;
+var g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();g.boundingBox.getSize(v);o.getWorldScale(q);v.multiply(q);
+if(o.isInstancedMesh&&o.count){var im=new THREE.Matrix4(),ip=new THREE.Vector3(),iq=new THREE.Quaternion(),is=new THREE.Vector3();o.getMatrixAt(0,im);im.decompose(ip,iq,is);v.multiply(is);}
+var d=[Math.abs(v.x),Math.abs(v.y),Math.abs(v.z)].sort(function(a,b){return a-b;});m.color.getHSL(H);
+var t=g.type,cyl=t==='CylinderGeometry',round=(cyl&&(d[2]>3*d[0]||d[2]<=2.6))||t==='TubeGeometry'||(t==='TorusGeometry'&&d[2]<=8)||(t==='SphereGeometry'&&d[2]<=4);
+var bar=d[1]<.7&&d[2]>=1,yellow=H.h>.11&&H.h<.18&&H.s>.45&&H.l>.25&&H.l<.8;
+if(yellow){if(d[0]<=.17&&(bar||d[2]<1.6))o.material=Y;else if(round||bar)o.material=W;return;}
+if(H.l<.09)return;
+if(round&&H.h>.53&&H.h<.69&&H.s>.3&&d[0]>=2.5)return;
+if(round){o.material=W;return;}
+if(bar&&d[2]>=1&&(H.s>.35||(H.s>.08&&H.h>.45&&H.h<.7)))o.material=W;});
+/* корпус фильтров у реки: обшивка и бункеры серые, стойки и связи белые */
+S.updateMatrixWorld(true);
+var GR={'1668c8':new THREE.MeshStandardMaterial({color:0x6e7378,roughness:.7,metalness:.1}),'0f56ac':new THREE.MeshStandardMaterial({color:0x45494e,roughness:.7,metalness:.1})},tg3=[];
+S.traverse(function(g){if(g.type!=='Group')return;var c=new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3());if(Math.abs(c.x+432.6)>6||Math.abs(c.z-335.3)>6)return;g.traverse(function(o){if(o.isMesh&&!o.userData.ed&&o.material&&o.material.color&&GR[o.material.color.getHexString()])tg3.push(o);});});
+tg3.forEach(function(o){var hex=o.material.color.getHexString(),ge=o.geometry.index?o.geometry.toNonIndexed():o.geometry,p=ge.attributes.position,nr=ge.attributes.normal,A=[[],[]],N=[[],[]],P=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],i,j;
+for(i=0;i<p.count;i+=3){for(j=0;j<3;j++)P[j].fromBufferAttribute(p,i+j).applyMatrix4(o.matrixWorld);var k=Math.min(P[0].distanceTo(P[1]),P[1].distanceTo(P[2]),P[2].distanceTo(P[0]))<.8?1:0;for(j=0;j<3;j++){A[k].push(p.getX(i+j),p.getY(i+j),p.getZ(i+j));N[k].push(nr.getX(i+j),nr.getY(i+j),nr.getZ(i+j));}}
+[GR[hex],W].forEach(function(m,k){if(!A[k].length)return;var b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(A[k],3));b.setAttribute('normal',new THREE.Float32BufferAttribute(N[k],3));b.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(A[k].length/3*2),2));var s=new THREE.Mesh(b,m);s.position.copy(o.position);s.quaternion.copy(o.quaternion);s.scale.copy(o.scale);s.castShadow=o.castShadow;s.receiveShadow=o.receiveShadow;s.userData.name=o.userData.name;o.parent.add(s);});o.parent.remove(o);});
+/* синие элементы оборудования (ёмкости, короба с рёбрами) серые; крыши остаются синими */
+(function(){S.updateMatrixWorld(true);
+var G1=new THREE.MeshStandardMaterial({color:0x6e7378,roughness:.7,metalness:.1}),G2=new THREE.MeshStandardMaterial({color:0x45494e,roughness:.7,metalness:.1}),v=new THREE.Vector3(),c=new THREE.Vector3(),h={},L=[],V=[];
+S.traverse(function(o){var m=o.material;if(!o.isMesh||o.isInstancedMesh||o.userData.ed||!m||!m.color||m.map||m.transparent)return;m.color.getHSL(h);if(!(h.h>.53&&h.h<.69&&h.s>.3))return;var b=new THREE.Box3().setFromObject(o);b.getSize(v);b.getCenter(c);var t=o.geometry.type,body=t==='BoxGeometry'&&Math.min(v.x,v.y,v.z)>3&&v.y>8;L.push({o:o,c:c.clone(),s:Math.max(v.x,v.y,v.z),round:/Cylinder|Sphere|Torus|Tube/.test(t)||m.color.getHexString()==='0054a8',body:body});if(body)V.push(b.clone().expandByScalar(1));});
+L.forEach(function(e){if(e.body||e.round)e.o.material=G1;else if(e.s<5||(e.s<30&&V.some(function(b){return b.containsPoint(e.c);})))e.o.material=G2;});})();
+/* здание у эстакады: кирпичное */
+(function(){var cv=document.createElement('canvas');cv.width=cv.height=256;var x=cv.getContext('2d'),r,i;x.fillStyle='#cfc4b6';x.fillRect(0,0,256,256);
+for(r=0;r<8;r++)for(i=-1;i<4;i++){var t=(r*7+i*13+20)%5;x.fillStyle=['#a64b34','#9c432f','#b0553b','#a14832','#aa5038'][t];x.fillRect(i*64+(r%2)*32+2,r*32+2,60,28);}
+var tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.encoding=THREE.sRGBEncoding;tx.repeat.set(4,4);tx.anisotropy=8;
+var m=new THREE.MeshStandardMaterial({map:tx,roughness:.9}),v=new THREE.Vector3(),c=new THREE.Vector3();S.updateMatrixWorld(true);
+S.traverse(function(o){if(!o.isMesh||o.userData.ed||o.geometry.type!=='BoxGeometry')return;var b=new THREE.Box3().setFromObject(o);b.getSize(v);b.getCenter(c);if(Math.abs(c.x+242)<1&&Math.abs(c.z-501.7)<1&&Math.abs(v.x-9)<.5&&Math.abs(v.y-7.2)<.5)o.material=m;});})();
+/* зелёный резервуар: серый */
+(function(){var m=new THREE.MeshStandardMaterial({color:0x6e7378,roughness:.7,metalness:.1}),c=new THREE.Vector3();S.updateMatrixWorld(true);
+S.traverse(function(o){if(!o.isMesh||o.userData.ed||!o.material.color||o.material.color.getHexString()!=='0f8a2a')return;new THREE.Box3().setFromObject(o).getCenter(c);if(Math.hypot(c.x+106.9,c.z-465.6)<4.5&&c.y>12&&c.y<24)o.material=m;});})();
+/* синие элементы у кирпичного здания: серые (крыша самого здания остаётся) */
+(function(){var G1=new THREE.MeshStandardMaterial({color:0x6e7378,roughness:.7,metalness:.1}),G2=new THREE.MeshStandardMaterial({color:0x45494e,roughness:.7,metalness:.1}),c=new THREE.Vector3(),h={};S.updateMatrixWorld(true);
+S.traverse(function(o){var m=o.material;if(!o.isMesh||o.isInstancedMesh||o.userData.ed||!m||!m.color||m.map||m.transparent)return;m.color.getHSL(h);if(!(h.h>.5&&h.h<.69&&h.s>.3))return;new THREE.Box3().setFromObject(o).getCenter(c);
+if(c.x<-258||c.x>-226||c.z<494||c.z>534||(Math.abs(c.x+242)<6&&Math.abs(c.z-501.7)<5.5&&c.y<10))return;o.material=c.y<12?G2:G1;});})();
+/* скруббер с верхней трубой и высокая труба СКЦ: тёмно-красные */
+(function(){var m=new THREE.MeshStandardMaterial({color:0x4a0709,roughness:.7,metalness:.1}),c=new THREE.Vector3(),v=new THREE.Vector3();S.updateMatrixWorld(true);
+S.traverse(function(o){if(!o.isMesh||o.userData.ed||o.material!==W||!/Cylinder|Torus/.test(o.geometry.type))return;var b=new THREE.Box3().setFromObject(o);b.getCenter(c);b.getSize(v);var w=Math.max(v.x,v.z);
+if((Math.hypot(c.x+333.4,c.z-562.2)<.5&&w>1.4&&w<5.5)||(Math.hypot(c.x+362.8,c.z-601.2)<.5&&w>1.4&&w<3))o.material=m;});})();
+})();}catch(rcE){document.getElementById('err').textContent='Цвета: '+rcE.message;}
 safeMerge();
+/* удалить старую плоскую фигуру 116.8×81.5 м, центр X -320.5 Z 594.3, низ Y 0.2 */
+try{S.updateMatrixWorld(true);var dl=[];S.children.forEach(function(o){if(!o.isMesh||!o.geometry)return;var b=new THREE.Box3().setFromObject(o),sz=new THREE.Vector3(),ct=new THREE.Vector3();b.getSize(sz);b.getCenter(ct);if(Math.abs(sz.x-116.8)<.8&&Math.abs(sz.z-81.5)<.8&&sz.y<.05&&Math.abs(ct.x+320.5)<.8&&Math.abs(ct.z-594.3)<.8)dl.push(o);});dl.forEach(function(o){S.remove(o);o.geometry.dispose();});if(!dl.length)document.getElementById('err').textContent='Фигура 116.8×81.5 не найдена';}catch(dlE){document.getElementById('err').textContent='Удаление фигуры: '+dlE.message;}
 requestAnimationFrame(loop);
 }catch(e){document.getElementById('err').textContent='Ошибка: '+e.message;}
 })();

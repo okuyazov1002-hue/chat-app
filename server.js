@@ -67,6 +67,7 @@ app.get("/view/:n", (req, res) => {
   require("fs").existsSync(p) ? res.sendFile(p) : res.send("");
 });
 app.use("/api/staff", express.json({ limit: "2mb" }));
+async function staffCanEditMx(req) { if (await staffCanEdit(req)) return true; try { const su = req.session && req.session.user; if (!su) return false; const col = mongoose.connection.db.collection("users"); const un = typeof su === "string" ? su : (su.username || su.name); let d = un ? await col.findOne({ username: un }, { projection: { position: 1 } }) : null; const idv = su._id || su.id; if (!d && idv) d = await col.findOne({ _id: new mongoose.Types.ObjectId(String(idv)) }, { projection: { position: 1 } }); return !!d && /^\s*директор\s*$/i.test(d.position || ""); } catch (e) { return false; } }
 async function staffCanEdit(req) {
   try {
     const su = req.session && req.session.user;
@@ -159,7 +160,7 @@ app.get("/api/orgm", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
 });
 app.put("/api/orgm", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
   try {
-    if (!(await staffCanEdit(req))) return res.status(403).json({ error: "Нет прав" });
+    if (!(await staffCanEditMx(req))) return res.status(403).json({ error: "Нет прав" });
     const b = req.body || {};
     const s = (v, m) => String(v == null ? "" : v).slice(0, m);
     const key = (k) => s(k, 80).replace(/[.$]/g, "_");
@@ -173,7 +174,8 @@ app.put("/api/orgm", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: "orgm" }); }
 });
-app.get("/api/staff/me", (q, s, n) => ganttAuth(q, s, n), async (req, res) => { res.json({ canEdit: await staffCanEdit(req) }); });
+require("./me-routes")(app, mongoose, bcrypt, express, (q, s, n) => ganttAuth(q, s, n));
+app.get("/api/staff/me", (q, s, n) => ganttAuth(q, s, n), async (req, res) => { res.json({ canEdit: await staffCanEdit(req), canMx: await staffCanEditMx(req) }); });
 app.post("/api/staff", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
   try {
     if (!(await staffCanEdit(req))) return res.status(403).json({ error: "Нет прав" });
