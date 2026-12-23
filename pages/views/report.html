@@ -1,18 +1,37 @@
-<style>.rpwrap{position:fixed;left:100px;top:20px;bottom:20px;right:20px;display:flex;gap:16px}
-.rpbox,.rpview{box-sizing:border-box;border-radius:32px;background:#fff;color:#222;font-family:Inter,system-ui,sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.18)}
-.rpbox{flex:none;width:420px;max-width:40vw;padding:24px 14px 18px;display:flex;flex-direction:column}
+<style>
+.rpwrap{position:fixed;left:100px;top:20px;bottom:20px;right:20px;display:flex;gap:16px;font-family:Inter,system-ui,sans-serif;color:#222}
+.rpbox,.rpview{box-sizing:border-box;border-radius:32px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.18)}
+.rpbox{flex:none;width:420px;max-width:34vw;padding:24px 14px 18px;display:flex;flex-direction:column;background:#fff}
 .rpbox h3{margin:0 8px 12px;font-size:13px}
 .rpsearch{flex:none;height:36px;margin:0 8px 6px;padding:0 14px;border:0;border-radius:18px;background:#fff;color:#222;font:inherit;font-size:11px;box-shadow:inset 3px 3px 7px #d6d6d6,inset -3px -3px 7px #fff}
 .rplist{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:0 8px 10px}
 .rpgroup{margin:14px 4px 4px;font-size:9px;font-weight:700;text-transform:uppercase;color:#777}
-.rpitem{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:7px 12px;border:0;border-radius:11px;background:#fff;color:#222;font:inherit;font-size:10px;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.12)}
-.rpitem b{margin-right:6px}
+.rpitem{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin-top:7px;padding:6px 12px;border:0;border-radius:11px;background:#fff;color:#222;font:inherit;font-size:10px;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.12)}
 .rpitem.on{background:#444;color:#fff}
-.rpview{flex:1;min-width:0;padding:28px;background:rgba(255,255,255,.85);overflow:auto}
-.rpview h2{margin:0;font-size:18px}
-.rpview p{color:#777;font-size:12px}
-.rpitem{display:flex;align-items:center;gap:10px}.rpt{flex:1;min-width:0;display:flex;flex-direction:column}.rpt b{margin-top:2px;font-size:8.5px;color:#888}.rpitem.on .rpt b{color:#ccc}.rpc{flex:none;font-size:11px;font-weight:700}
-.rpsq{width:260px;height:260px;margin-top:20px;border-radius:28px;background:rgba(255,255,255,.8);border:0;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.rpt{flex:1;min-width:0;display:flex;flex-direction:column}.rpt b{margin-top:2px;font-size:8.5px;color:#888}.rpitem.on .rpt b{color:#ccc}
+.rpc{flex:none;font-size:11px;font-weight:700}
+.rpview{flex:1;min-width:0;padding:24px;background:rgba(255,255,255,.85);overflow:auto;scrollbar-width:none}
+.rphead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.rphead h2{margin:0;font-size:18px}
+.rpbtn{flex:none;height:34px;padding:0 18px;border:0;border-radius:17px;background:#444;color:#fff;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}
+.rptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rpcard{background:rgba(255,255,255,.8);border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:14px 18px}
+.rpcard small{display:block;font-size:10px;color:#777}.rpcard strong{font-size:22px}
+.rpsec{margin-top:18px}.rpsec h4{margin:0 0 4px;font-size:12px}
+.rprow{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) 80px 46px;gap:12px;align-items:center;padding:6px 0;font-size:11px}
+.rprow.clk{cursor:pointer}.rprow.clk:hover{background:rgba(0,0,0,.04)}
+.rpbar{position:relative;height:10px;border-radius:5px;background:#e8e8e8}
+.rpbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#555}
+.rpbar u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-2px;background:#000}
+.rpr{text-align:right}
+.rpdet{margin:2px 0 10px;border-collapse:collapse;width:100%;font-size:10px}
+.rpdet td,.rpdet th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.rpdet th{color:#777;font-weight:600}.rpdet .n{text-align:right;white-space:nowrap}
+.rpxl{position:relative;flex:none;margin-left:auto}
+.rpmenu{position:absolute;right:0;top:34px;z-index:5;min-width:170px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.rpmenu[hidden]{display:none}
+.rpmenu button{display:block;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:#222;font:11px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.rpmenu button:hover{background:#eee}
 </style>
 <div class="rpwrap">
 <div class="rpbox">
@@ -22,22 +41,196 @@
 </div>
 <div class="rpview" id="rpView"><p>Выберите проект слева</p></div>
 </div>
+<input type="file" id="rpFile" accept=".xlsx" hidden>
 <script>
 (function () {
-  var list = document.getElementById("rpList"), view = document.getElementById("rpView"), search = document.getElementById("rpSearch");
-  var all = [], selected = "";
+  /*XLSX-START*/
+  async function readXlsx(buf) {
+    var v = new DataView(buf), u = new Uint8Array(buf), e = u.length - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error("Это не файл .xlsx");
+    var files = {}, p = v.getUint32(e + 16, true), n = v.getUint16(e + 10, true), dec = new TextDecoder();
+    for (var i = 0; i < n; i++) {
+      var nl = v.getUint16(p + 28, true), o = v.getUint32(p + 42, true);
+      files[dec.decode(u.subarray(p + 46, p + 46 + nl))] = { m: v.getUint16(p + 10, true), size: v.getUint32(p + 20, true), o: o };
+      p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    }
+    async function text(name) {
+      var f = files[name];
+      if (!f) return "";
+      var s = f.o + 30 + v.getUint16(f.o + 26, true) + v.getUint16(f.o + 28, true), d = u.subarray(s, s + f.size);
+      if (!f.m) return dec.decode(d);
+      return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    }
+    function un(s) {
+      return s.replace(/&#(x?)([0-9a-fA-F]+);/g, function (a, x, c) { return String.fromCodePoint(parseInt(c, x ? 16 : 10)); })
+        .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+    }
+    function joined(x) { var r = "", m, re = /<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g; while ((m = re.exec(x))) r += m[1]; return un(r); }
+    var shared = [], m, sst = await text("xl/sharedStrings.xml"), re = /<(?:\w+:)?si>([\s\S]*?)<\/(?:\w+:)?si>/g;
+    while ((m = re.exec(sst))) shared.push(joined(m[1]));
+    var sheet = Object.keys(files).filter(function (k) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(k); }).sort(function (a, b) { return a.match(/\d+/) - b.match(/\d+/); })[0];
+    var xml = await text(sheet), rows = [], cr = /<(?:\w+:)?c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g;
+    while ((m = cr.exec(xml))) {
+      var ref = /\br="([A-Z]+)(\d+)"/.exec(m[1]);
+      if (!ref || !m[2]) continue;
+      var c = 0; for (var k = 0; k < ref[1].length; k++) c = c * 26 + ref[1].charCodeAt(k) - 64;
+      var t = (/\bt="(\w+)"/.exec(m[1]) || [])[1], val = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(m[2]), out = null;
+      if (t === "inlineStr") out = joined(m[2]);
+      else if (val) out = t === "s" ? shared[+val[1]] : t === "str" ? un(val[1]) : Number(val[1]);
+      (rows[ref[2] - 1] = rows[ref[2] - 1] || [])[c - 1] = out;
+    }
+    return rows.filter(Boolean);
+  }
+  function toData(rows) {
+    var names = ["Проект", "Этап", "Код объекта", "Наименование объекта", "Код оборудования", "Дисциплина / Оборудование", "Стоимость, всего", "Стоимость, план", "Стоимость, факт", "Плановое начало", "Плановое окончание", "Фактическое начало", "Фактическое окончание", "Участок"];
+    var head = (rows[0] || []).map(function (h) { return String(h || "").trim(); });
+    var ix = names.map(function (n) { var i = head.indexOf(n); if (i < 0) throw new Error("Нет колонки: " + n); return i; });
+    var codes = {}, out = [];
+    rows.slice(1).forEach(function (r) {
+      var g = ix.map(function (i) { return r[i] == null ? "" : r[i]; });
+      if (!g[0]) return;
+      codes[g[0]] = 1;
+      for (var k = 9; k < 13; k++) g[k] = typeof g[k] === "number" ? new Date(Math.round((g[k] - 25569) * 86400000)).toISOString().slice(0, 10) : "";
+      out.push(g.slice(1));
+    });
+    var list = Object.keys(codes);
+    if (list.length !== 1) throw new Error("В файле должен быть один проект, найдено: " + (list.join(", ") || "0"));
+    return { code: list[0], rows: out };
+  }
+  function writeXlsx(code, rows) {
+    var head = ["Проект", "Этап", "Участок", "Код объекта", "Наименование объекта", "Код оборудования", "Дисциплина / Оборудование", "Стоимость, всего", "Стоимость, план", "Стоимость, факт", "Плановое начало", "Плановое окончание", "Фактическое начало", "Фактическое окончание"];
+    var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', ns = "http://schemas.openxmlformats.org/", ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    function esc(v) { return String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function cell(v, c, r, st) {
+      var ref = String.fromCharCode(65 + c) + r;
+      if (v === "" || v == null) return "";
+      if (typeof v === "number") return '<c r="' + ref + '" s="' + st + '"><v>' + v + "</v></c>";
+      return '<c r="' + ref + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + esc(v) + "</t></is></c>";
+    }
+    function serial(d) { return d ? Date.parse(d + "T00:00:00Z") / 86400000 + 25569 : ""; }
+    var body = '<row r="1">' + head.map(function (h, c) { return cell(h, c, 1, 3); }).join("") + "</row>";
+    rows.forEach(function (d, i) {
+      var v = [code, d[0], d[12] || "", d[1], d[2], d[3], d[4], d[5], d[6], d[7], serial(d[8]), serial(d[9]), serial(d[10]), serial(d[11])];
+      body += '<row r="' + (i + 2) + '">' + v.map(function (a, c) { return cell(a, c, i + 2, c > 9 ? 1 : c > 6 ? 2 : 0); }).join("") + "</row>";
+    });
+    var widths = [9, 18, 10, 12, 44, 14, 50, 17, 17, 17, 17, 19, 19, 22];
+    var sheet = x + '<worksheet xmlns="' + ns + 'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'
+      + widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("")
+      + "</cols><sheetData>" + body + '</sheetData><autoFilter ref="A1:N' + (rows.length + 1) + '"/></worksheet>';
+    var rel = ns + "officeDocument/2006/relationships";
+    var files = [
+      ["[Content_Types].xml", x + '<Types xmlns="' + ns + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + ct + 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' + ct + 'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="' + ct + 'styles+xml"/></Types>'],
+      ["_rels/.rels", x + '<Relationships xmlns="' + ns + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", x + '<workbook xmlns="' + ns + 'spreadsheetml/2006/main" xmlns:r="' + rel + '"><sheets><sheet name="' + esc(code.slice(0, 31)) + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ["xl/_rels/workbook.xml.rels", x + '<Relationships xmlns="' + ns + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + rel + '/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", x + '<styleSheet xmlns="' + ns + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf xfId="0"/><xf xfId="0" numFmtId="14" applyNumberFormat="1"/><xf xfId="0" numFmtId="4" applyNumberFormat="1"/><xf xfId="0" fontId="1" applyFont="1"/></cellXfs></styleSheet>'],
+      ["xl/worksheets/sheet1.xml", sheet]
+    ];
+    var enc = new TextEncoder(), parts = [], dir = [], off = 0, dirSize = 0;
+    function crc(b) { var c = -1; for (var i = 0; i < b.length; i++) { c ^= b[i]; for (var k = 0; k < 8; k++) c = c >>> 1 ^ (0xedb88320 & -(c & 1)); } return (c ^ -1) >>> 0; }
+    function rec(size, list) { var b = new Uint8Array(size), v = new DataView(b.buffer); list.forEach(function (f) { if (f[2] === 4) v.setUint32(f[0], f[1], true); else v.setUint16(f[0], f[1], true); }); return b; }
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = enc.encode(f[1]), c = crc(data), n = data.length;
+      var lh = rec(30, [[0, 0x04034b50, 4], [4, 20], [14, c, 4], [18, n, 4], [22, n, 4], [26, name.length]]);
+      var ch = rec(46, [[0, 0x02014b50, 4], [4, 20], [6, 20], [16, c, 4], [20, n, 4], [24, n, 4], [28, name.length], [42, off, 4]]);
+      parts.push(lh, name, data); dir.push(ch, name);
+      off += 30 + name.length + n; dirSize += 46 + name.length;
+    });
+    var end = rec(22, [[0, 0x06054b50, 4], [8, files.length], [10, files.length], [12, dirSize, 4], [16, off, 4]]);
+    return new Blob(parts.concat(dir, [end]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  /*XLSX-END*/
+  var list = document.getElementById("rpList"), view = document.getElementById("rpView"), search = document.getElementById("rpSearch"), file = document.getElementById("rpFile");
+  var all = [], totals = {}, canEdit = false, current = null;
   function node(tag, cls, text, parent) {
     var e = document.createElement(tag);
     e.className = cls; e.textContent = text;
     if (parent) parent.appendChild(e);
     return e;
   }
-  function open(p) {
-    selected = p.code;
+  function api(url, body) {
+    return fetch(url, body ? { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : { credentials: "same-origin" })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error || "Ошибка"); return j; }); });
+  }
+  function pct(a, b) { return b ? a / b * 100 : 0; }
+  function fp(x) { return x.toFixed(1).replace(".", ",") + "%"; }
+  function mln(x) { return (x / 1e6).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " млн"; }
+  function dm(s) { return s ? s.split("-").reverse().join(".") : ""; }
+  function sums(rows) { return rows.reduce(function (a, r) { a[0] += r[5]; a[1] += r[6]; a[2] += r[7]; return a; }, [0, 0, 0]); }
+  function groups(rows, key) {
+    var m = new Map();
+    rows.forEach(function (r) { if (!m.has(r[key])) m.set(r[key], []); m.get(r[key]).push(r); });
+    return m;
+  }
+  function barRow(title, rows, parent) {
+    var s = sums(rows), r = node("div", "rprow", "", parent);
+    node("div", "", title, r);
+    var b = node("div", "rpbar", "", r);
+    node("i", "", "", b).style.width = Math.min(100, pct(s[2], s[0])) + "%";
+    node("u", "", "", b).style.left = Math.min(100, pct(s[1], s[0])) + "%";
+    node("div", "rpr", mln(s[0]), r);
+    node("div", "rpr", fp(pct(s[2], s[0])), r);
+    return r;
+  }
+  function details(rows) {
+    var t = node("table", "rpdet", ""), h = t.insertRow();
+    ["Этап", "Код", "Дисциплина / Оборудование", "Стоимость", "Факт", "%", "План: начало, окончание", "Факт: начало, окончание"].forEach(function (x) { node("th", "", x, h); });
+    rows.forEach(function (r) {
+      var tr = t.insertRow();
+      [r[0], r[3], r[4]].forEach(function (x) { node("td", "", x, tr); });
+      [Math.round(r[5]).toLocaleString("ru-RU"), Math.round(r[7]).toLocaleString("ru-RU"), r[5] ? fp(pct(r[7], r[5])) : ""].forEach(function (x) { node("td", "n", x, tr); });
+      node("td", "", dm(r[8]) + " " + dm(r[9]), tr);
+      node("td", "", dm(r[10]) + " " + dm(r[11]), tr);
+    });
+    return t;
+  }
+  function excelButton(head, p, data) {
+    var box = node("div", "rpxl", "", head), b = node("button", "rpbtn", "Excel \u25BE", box), menu = node("div", "rpmenu", "", box);
+    b.type = "button"; menu.hidden = true;
+    function item(text, fn) { var i = node("button", "", text, menu); i.type = "button"; i.onclick = function () { menu.hidden = true; fn(); }; }
+    if (canEdit) item("Загрузить из Excel", function () { file.value = ""; file.click(); });
+    item("Выгрузить в Excel", function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(writeXlsx(p.code, data ? data.rows : []));
+      a.download = p.code + ".xlsx"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+    b.onclick = function () { menu.hidden = !menu.hidden; };
+    box.onmouseleave = function () { menu.hidden = true; };
+  }
+  function show(p, data) {
     view.textContent = "";
-    node("h2", "", p.code + " " + p.name, view); node("div", "rpsq", "", view);
-    
+    var head = node("div", "rphead", "", view);
+    node("h2", "", p.code + " " + p.name, head);
+    excelButton(head, p, data);
+    if (!data) return node("p", "", "Данные ещё не загружены", view);
+    var s = sums(data.rows), tiles = node("div", "rptiles", "", view);
+    [["Общая стоимость", mln(s[0])]].forEach(function (c) {
+      var card = node("div", "rpcard", "", tiles);
+      node("small", "", c[0], card); node("strong", "", c[1], card);
+    });
+    var st = node("div", "rpcard rpsec", "", view);
+    node("h4", "", "По этапам (полоса: факт, черта: план)", st);
+    groups(data.rows, 0).forEach(function (rows, name) { barRow(name, rows, st); });
+    var ob = node("div", "rpcard rpsec", "", view);
+    node("h4", "", "Объекты (нажмите, чтобы увидеть работы и оборудование)", ob);
+    groups(data.rows, 1).forEach(function (rows, code) {
+      var row = barRow(code + " " + rows[0][2], rows, ob), det = null;
+      row.classList.add("clk");
+      row.onclick = function () {
+        if (det) { det.remove(); det = null; return; }
+        det = details(rows); row.after(det);
+      };
+    });
+  }
+  function open(p) {
+    current = p;
     draw();
+    view.textContent = "Загрузка...";
+    api("/api/report/" + encodeURIComponent(p.code))
+      .then(function (d) { if (current === p) show(p, d); })
+      .catch(function (e) { view.textContent = e.message; });
   }
   function draw() {
     var q = search.value.trim().toLowerCase();
@@ -49,18 +242,321 @@
       if (!items.length) return;
       node("div", "rpgroup", g[1], list);
       items.forEach(function (p) {
-        var b = node("button", "rpitem" + (p.code === selected ? " on" : ""), "", list);
+        var b = node("button", "rpitem" + (current && p.code === current.code ? " on" : ""), "", list), t = totals[p.code];
         b.type = "button";
-        var tx = node("span", "rpt", "", b); node("span", "", p.name, tx); node("b", "", p.code, tx); node("span", "rpc", typeof p.percent === "number" ? p.percent + "%" : "\u2014 %", b);
-        
+        var tx = node("span", "rpt", "", b);
+        node("span", "", p.name, tx); node("b", "", p.code, tx);
+        node("span", "rpc", t && t.total ? fp(pct(t.fact, t.total)) : "\u2014 %", b);
         b.onclick = function () { open(p); };
       });
     });
   }
+  function ask(text, cancel) { return new Promise(function (done) { var bg = node("div", "rpask", "", document.body), card = node("div", "rpcardq", "", bg); node("div", "rpq", text, card); var row = node("div", "rpqb", "", card); function end(v) { document.removeEventListener("keydown", key); bg.remove(); done(v); } function key(e) { if (e.key === "Escape") end(false); } if (cancel) node("button", "", "Отмена", row).onclick = function () { end(false); }; var ok = node("button", "pri", cancel ? "Загрузить" : "Понятно", row); ok.onclick = function () { end(true); }; document.addEventListener("keydown", key); ok.focus(); }); }
+  file.onchange = async function () {
+    try {
+      var f = file.files[0];
+      if (!f) return;
+      var d = toData(await readXlsx(await f.arrayBuffer()));
+      var p = all.filter(function (x) { return x.code === d.code; })[0];
+      if (!p) throw new Error("Проекта " + d.code + " нет в списке");
+      var s = sums(d.rows);
+      if (!(await ask("Загрузить " + p.code + " " + p.name + "?\nСтрок: " + d.rows.length + "\nСтоимость: " + mln(s[0]) + "\nФакт: " + mln(s[2]), true))) return;
+      var res = await api("/api/report/" + encodeURIComponent(d.code), { rows: d.rows });
+      totals[d.code] = res.totals;
+      open(p);
+    } catch (e) { ask(e.message, false); }
+  };
   search.oninput = draw;
-  fetch("/api/projects", { credentials: "same-origin" })
-    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (a) { all = a; draw(); })
+  Promise.all([api("/api/projects"), api("/api/report")])
+    .then(function (a) { all = a[0]; canEdit = a[1].canEdit; totals = a[1].totals; draw(); })
     .catch(function () { list.textContent = "Не удалось загрузить список"; });
 })();
 </script>
+
+<style>.rpask{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.6);backdrop-filter:blur(3px);font-family:Inter,system-ui,sans-serif}.rpcardq{width:340px;max-width:90vw;box-sizing:border-box;padding:22px;border-radius:26px;background:#fff;color:#222;box-shadow:0 14px 40px rgba(0,0,0,.22)}.rpq{white-space:pre-line;font-size:12px;line-height:1.8}.rpqb{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.rpqb button{height:32px;padding:0 18px;border:0;border-radius:16px;background:#fff;color:#222;font:600 11px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 9px rgba(0,0,0,.18)}.rpqb button.pri{background:#444;color:#fff}</style>
+<style>.rpsec{display:none!important}</style>
+<style>.rptiles .rpcard{box-sizing:border-box;min-height:160px;display:flex;flex-direction:column;justify-content:center}</style>
+<style>
+.rptiles{display:block}
+.rptiles .rpcard.tb{width:440px;max-width:100%;height:320px;box-sizing:border-box;padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;border-radius:32px;color:#111;font-family:Manrope,'Segoe UI',sans-serif;background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.30));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid #fff;box-shadow:0 30px 60px -28px rgba(0,0,0,.40);animation:tb-rise .7s cubic-bezier(.2,.8,.2,1)}
+.tb canvas{position:absolute;right:0;top:0;width:260px;height:220px;pointer-events:none}
+.tb h2{position:relative;margin:0;font-size:18px}
+.tb-num{position:relative;font-size:92px;font-weight:800;letter-spacing:-4px;line-height:1}
+.tb-unit{position:relative;font-size:24px;font-weight:700;color:#444}
+.tb-note{position:relative;font-size:14px;color:#444}
+@keyframes tb-rise{from{opacity:0;transform:translateY(24px)}}
+</style>
+<script>
+(function () {
+  var view = document.getElementById("rpView");
+  function add(tag, cls, text, to) { var e = document.createElement(tag); e.className = cls; e.textContent = text; to.appendChild(e); return e; }
+  function style() {
+    var card = view.querySelector(".rptiles .rpcard:not(.tb)");
+    if (!card) return;
+    var sum = card.querySelector("strong").textContent.replace(" млн", "");
+    card.textContent = "";
+    card.classList.add("tb");
+    var canvas = add("canvas", "", "", card);
+    add("h2", "", "Стоимость проекта · USD", card);
+    var mid = add("div", "", "", card);
+    add("div", "tb-num", "$" + sum, mid);
+    add("div", "tb-unit", "млн", mid);
+    add("div", "tb-note", "стоимость проекта · USD", card);
+    pollen(canvas);
+  }
+  function pollen(canvas) {
+    var ctx = canvas.getContext("2d"), rnd = Math.random;
+    canvas.width = 520; canvas.height = 440;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    var dots = Array.from({ length: 1600 }, function () {
+      var r = Math.pow(rnd(), 1.5) * 220, a = rnd() * Math.PI / 2;
+      return { x: 260 - r * Math.cos(a) * 1.15, y: r * Math.sin(a), s: 0.3 + rnd() * rnd() * 1.1, o: Math.max(0.12, 0.95 - r / 240), p: rnd() * 6.28, v: 0.6 + rnd() * 1.4, k: 3 + rnd() * 11 };
+    });
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    function frame(ms) {
+      var t = still.matches ? 0 : ms / 1000;
+      ctx.clearRect(0, 0, 260, 220);
+      ctx.fillStyle = "#111";
+      dots.forEach(function (d) {
+        var x = d.x + Math.sin(t * d.v + d.p) * d.k + Math.sin(t * 0.7 + d.y / 30) * 5;
+        var y = d.y + Math.cos(t * d.v * 0.8 + d.p) * d.k;
+        ctx.fillStyle = d.p < 2.2 ? "#b8860b" : "#111"; ctx.globalAlpha = d.o * (0.55 + 0.45 * Math.sin(t * d.v * 2 + d.p * 3));
+        ctx.beginPath(); ctx.arc(x, y, d.s, 0, 6.2832); ctx.fill();
+      });
+      if (canvas.isConnected) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  new MutationObserver(style).observe(view, { childList: true, subtree: true });
+  style();
+})();
+</script>
+
+<style>.rptiles .rpcard.tb{zoom:.65}</style>
+
+<style>.rptiles .rpcard.tb{zoom:.65}</style>
+<style>.tb-num circle:not([fill="#111"]){display:none}</style>
+<script>
+(function () {
+var view = document.getElementById("rpView");
+var F = ["abcdef","bc","abged","abgcd","fgbc","afgcd","afgedc","abc","abcdefg","abcdfg"];
+function h(y) { return `1.2,${y} 2.2,${y - 1} 7.8,${y - 1} 8.8,${y} 7.8,${y + 1} 2.2,${y + 1}`; }
+function v(x, y) { return `${x},${y} ${x + 1},${y + 1} ${x + 1},${y + 6.6} ${x},${y + 7.6} ${x - 1},${y + 6.6} ${x - 1},${y + 1}`; }
+var P = { a: h(1), g: h(9), d: h(17), f: v(1, 1.2), b: v(9, 1.2), e: v(1, 9.2), c: v(9, 9.2) };
+function seg7() {
+  var num = view.querySelector(".tb-num");
+  if (!num || num.querySelector("svg")) return;
+  var x = 0, out = "";
+  num.textContent.replace(/[^0-9,]/g, "").split("").forEach(function (ch) {
+    if (ch === ",") { out += `<polygon points="${x},15.5 ${x + 2.2},15.5 ${x + 1},20 ${x - 0.4},20"/>`; x += 5; return; }
+    F[ch].split("").forEach(function (s) { out += `<polygon transform="translate(${x} 0)" points="${P[s]}"/>`; });
+    x += 13;
+  });
+  var w = x - 3;
+  num.innerHTML = `<svg viewBox="-1 0 ${w + 2} 20" fill="#111" style="display:block;width:${(w + 2) * 3}px;max-width:100%;margin-bottom:10px">${out}</svg>`;
+}
+new MutationObserver(seg7).observe(view, { childList: true, subtree: true });
+seg7();
+})();
+</script>
+<style>.rptiles .rpcard.tb>div{display:flex;align-items:flex-end;gap:14px}.tb .tb-num svg{margin-bottom:0!important}.tb .tb-unit{line-height:1}</style>
+
+<style>.rptiles .rpcard.tb .tb-unit{font-size:22px;font-weight:600;color:#888;line-height:1;padding-bottom:2px}</style>
+<style>.rptiles .rpcard.tb .tb-note{display:none}</style>
+<style>.rptiles .rpcard.tb .tb-unit{padding-bottom:28px}</style>
+<style>.rptiles .rpcard.tb{justify-content:flex-start;gap:36px}</style>
+<style>.rptiles .rpcard.tb{height:224px}</style>
+<style>
+.rptiles{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.rptiles .rpcard.tb{flex:none;width:440px}.sb{zoom:.8;flex:1 1 560px;box-sizing:border-box;padding:18px 24px;display:flex;gap:18px;background:#fff;border-radius:24px;color:#111;font-family:Manrope,"Segoe UI",sans-serif;box-shadow:0 24px 48px -20px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.05)}
+.sb-cell{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.sb h3{margin:0;font-size:14px;font-weight:800;white-space:nowrap}.sb-line{display:flex;align-items:center;gap:10px;height:30px}
+.sb-num{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#eee;color:#555}.sb-num.on{background:#111;color:#fff}.sb-bar{flex:1;position:relative;height:5px;border-radius:3px;background:#ececec}
+.sb-fill{height:5px;border-radius:3px;background:#111;transform-origin:left;animation:sb-grow 1.2s ease backwards}.sb-mark{position:absolute;top:-4px;width:2px;height:13px;background:#111}.sb-row{display:flex;align-items:flex-end;gap:4px;font-size:13px;font-weight:800}
+.sb-pair{display:flex;gap:28px}.sb-pair small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#555}@keyframes sb-grow{from{transform:scaleX(0)}}
+</style>
+<script>
+(function () {
+var view = document.getElementById("rpView"), S = ["abcdef","bc","abged","abgcd","fgbc","afgcd","afgedc","abc","abcdefg","abcdfg"];
+var P = { a: "M3 2H19", b: "M20 3V18", c: "M20 22V37", d: "M3 38H19", e: "M2 22V37", f: "M2 3V18", g: "M3 20H19" };
+function dg(text, h) {
+  var x = 0, d = "";
+  text.split("").forEach(function (ch) {
+    if (ch === ",") { d += `<path transform="translate(${x} 0)" d="M4 36L2 43"/>`; x += 11; }
+    else if (S[ch]) { d += `<path transform="translate(${x} 0)" d="${S[ch].split("").map(function (s) { return P[s]; }).join("")}"/>`; x += 29; }
+  });
+  return `<svg viewBox="-1 -1 ${x - 3} 46" width="${Math.round((x - 3) * h / 46)}" height="${h}" fill="none" stroke="#111" stroke-width="3.6" stroke-linecap="round">${d}</svg>`;
+}
+function stages() {
+  var tiles = view.querySelector(".rptiles"), rows = view.querySelectorAll(".rpsec")[0];
+  if (!tiles || !rows || tiles.querySelector(".sb")) return;
+  var all = Array.from(rows.querySelectorAll(".rprow"));
+  var html = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]].map(function (n, i) {
+    var r = all.find(function (e) { return n[1].test(e.firstChild.textContent); });
+    var fact = r ? Math.round(parseFloat(r.querySelector("i").style.width) || 0) : 0;
+    var plan = r ? Math.round(parseFloat(r.querySelector("u").style.left) || 0) : 0;
+    var usd = r ? r.querySelector(".rpr").textContent.replace(" млн", "") : "0,00";
+    function pc(v, l) { return `<div><div class="sb-row">${dg(String(v), 23)}<span>%</span></div><small>${l}</small></div>`; }
+    return `<div class="sb-cell"><h3>${n[0]}</h3><div class="sb-line"><div class="sb-num${fact ? " on" : ""}">${i + 1}</div><div class="sb-bar"><div class="sb-fill" style="width:${fact}%;animation-delay:${i / 4}s"></div>${plan ? `<div class="sb-mark" style="left:${plan}%"></div>` : ""}</div></div><div class="sb-row">${dg(usd, 28)}<span>млн $</span></div><div class="sb-pair">${pc(fact, "факт")}${pc(plan, "план")}</div></div>`;
+  }).join("");
+  var box = document.createElement("section");
+  box.className = "sb"; box.innerHTML = html; tiles.appendChild(box);
+}
+new MutationObserver(stages).observe(view, { childList: true, subtree: true });
+stages();
+})();
+</script>
+<style>.sb .sb-pair svg{width:auto;height:17px}.sb .sb-pair .sb-row span{font-size:11px}.sb .sb-pair small{font-size:11px}</style>
+<style>.rptiles .tb h2,.rptiles .sb h3{font-family:Manrope,"Segoe UI",sans-serif!important;font-weight:700!important;color:#111!important;letter-spacing:normal!important}.rptiles .tb h2{font-size:18px!important}.rptiles .sb h3{font-size:14.6px!important}</style>
+<style>.rptiles .rpcard.tb{height:224px}.rptiles .sb{height:182px;box-sizing:border-box;align-self:flex-start}</style>
+<style>
+.sc{box-sizing:border-box;width:100%;margin-top:16px;padding:20px 28px;background:#2e2e2e;color:#fff;border-radius:22px;font-family:Manrope,"Segoe UI",sans-serif;box-shadow:0 24px 48px -20px rgba(0,0,0,.35)}
+.sc-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.sc h3{margin:0;font-size:11.7px;font-weight:700}.sc-key{display:flex;gap:18px;font-size:11px;font-weight:700}
+.sc-key span:before{content:"";display:inline-block;width:18px;margin-right:6px;vertical-align:middle;border-top:3px solid #fff}.sc-key span+span{color:#a6a6a6}.sc-key span+span:before{border-top:2px dashed #a6a6a6}
+.sc svg{display:block;width:100%;height:auto}.sc-line{stroke-dasharray:1;animation:sc-draw 1.4s ease backwards}@keyframes sc-draw{from{stroke-dashoffset:1}}
+</style>
+<script>
+(function () { var view = document.getElementById("rpView"), W = 790, L = 8, R = 8; var MN = ["01","02","03","04","05","06","07","08","09","10","11","12"]; function fmt(v) { return String(Math.round(v * 10) / 10).replace(".", ","); }
+function series(rows) { var now = 0, first = Infinity, last = 0;
+rows.forEach(function (r) { [r[10], r[11]].forEach(function (d) { if (d) now = Math.max(now, Date.parse(d)); }); if (r[8]) first = Math.min(first, Date.parse(r[8])); if (r[9]) last = Math.max(last, Date.parse(r[9])); });
+var T = rows.reduce(function (a, r) { return a + r[5]; }, 0); if (!T || !last || first === Infinity) return null;
+function cum(t, col, s, e) { return rows.reduce(function (sum, r) { var a = Date.parse(r[s]), b = r[e] ? Date.parse(r[e]) : Math.max(now, a); if (!r[col] || !(t >= a)) return sum; return sum + (t >= b ? r[col] : r[col] * (t - a) / (b - a)); }, 0) / T * 100; }
+var out = { months: [], cp: [], cf: [] }, d = new Date(first), y = d.getUTCFullYear(), m = d.getUTCMonth(); for (var i = 0; i < 120 && Date.UTC(y, m + i, 1) <= last; i++) {
+var start = Date.UTC(y, m + i, 1), end = Date.UTC(y, m + i + 1, 0), k = new Date(start); out.months.push([MN[k.getUTCMonth()], i === 0 || k.getUTCMonth() === 0 ? k.getUTCFullYear() : ""]); out.cp.push(cum(end, 5, 8, 9));
+if (start <= now) out.cf.push(cum(Math.min(end, now), 7, 10, 11)); } return out; } function chart(q) { var cp = q.cp, cf = q.cf, n = cf.length - 1, step = (W - L - R) / cp.length, bw = Math.min(16, step / 2 - 3);
+function inc(a) { return a.map(function (v, i) { return v - (i ? a[i - 1] : 0); }); } var mp = inc(q.full || cp), mf = inc(cf), barK = 48 / Math.max.apply(null, [1].concat(mp, mf)); function X(i) { return L + step * (i + 0.5); } function Y(v) { return 200 - v * 1.8; }
+function text(x, y, t, anchor, size) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "middle"}" fill="#fff" font-size="${size || 12}" font-weight="700">${t}</text>`; }
+function bar(x, v, c) { return `<rect x="${x}" y="${200 - v * barK}" width="${bw}" height="${v * barK}" rx="3" fill="${c}"><title>${fmt(v)}%</title></rect>`; }
+function line(a) { return a.map(function (v, i) { return (i ? "L" : "M") + X(i) + " " + Y(v); }).join(""); }
+var s = [0, 25, 50, 75, 100].map(function (v) { return `<path d="M${L} ${Y(v)}H${W - R}" stroke="#454545"/>`; }).join("");
+q.months.forEach(function (m, i) { s += bar(X(i) - bw - 1, mp[i], "#585858") + (i <= n ? bar(X(i) + 1, mf[i], "#fff") : "") + text(X(i), 220, m[0]) + text((X(i) + X((q.months.findIndex(function (n, j) { return j > i && n[1] !== ""; }) + 1 || q.months.length + 1) - 2)) / 2, 234, m[1]); });
+s += `<path d="${line(cp)}" fill="none" stroke="#a6a6a6" stroke-width="2" stroke-dasharray="6 6"/>`;
+if (n >= 0) s += `<path class="sc-line" pathLength="1" d="${line(cf)}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(cf[n])}" r="6" fill="#fff"/>` + text(X(n) - 10, Y(cf[n]) - 12, "факт " + fmt(cf[n]) + "%", "end", 13) + text(X(n) + 12, Y(cp[n]) + 18, "план " + fmt(cp[n]) + "%", "start", 13);
+q.months.forEach(function (m, i) { if (!m[1]) return; var j = i + 1; while (j < q.months.length && !q.months[j][1]) j++; s += `<path d="M${L + step * i} 210V244H${L + step * j}V210" fill="none" stroke="#bbb" stroke-width="1"/>`; }); return `<svg viewBox="0 0 ${W} 248">${s}</svg>`; } function scurve() { var tiles = view.querySelector(".rptiles"), head = view.querySelector(".rphead h2"); if (!tiles || !head || view.querySelector(".sc")) return;
+var box = document.createElement("section"); box.className = "sc"; box.hidden = true; tiles.after(box); fetch("/api/report/" + encodeURIComponent(head.textContent.split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) {
+var q = d && d.rows && series(d.rows); if (q) { box.innerHTML = `<div class="sc-head"><h3>S-кривая выполнения</h3><div class="sc-key"><span>факт</span><span>план</span></div></div>` + chart(q); box.hidden = false; swi(box, q); } }); }
+var CSS = ".sc-head{align-items:center}.sc-sw{position:relative;display:flex;padding:4px;margin-left:auto;border-radius:20px;background:#363636;box-shadow:inset 2px 2px 6px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.06)}.sc-sw button{position:relative;width:76px;height:26px;padding:0;border:0;background:none;color:#aaa;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}.sc-sw button.on{color:#fff}.sc-sw i{position:absolute;left:4px;top:4px;width:76px;height:26px;border-radius:13px;background:#5c5c5c;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:transform .35s ease}";
+function group(q, mode) {
+  var out = { months: [], cp: [], cf: [] }, yr, shown, last, n = -1;
+  q.months.forEach(function (m, i) {
+    if (m[1]) yr = m[1]; var qn = Math.floor(MN.indexOf(m[0]) / 3), key = mode === "y" ? String(yr) : yr + "-" + qn;
+    if (key !== last) { n++; last = key; out.months.push(mode === "y" ? [String(yr), ""] : [["I","II","III","IV"][qn] + " кв", yr !== shown ? yr : ""]); shown = yr; }
+    (out.full = out.full || [])[n] = q.cp[i]; if (i < q.cf.length) { out.cp[n] = q.cp[i]; out.cf[n] = q.cf[i]; } else if (out.cf[n] === undefined) out.cp[n] = q.cp[i];
+  });
+  return out;
+}
+function swi(box, q) {
+  var st = document.createElement("style"); st.textContent = CSS; box.appendChild(st);
+  var sw = document.createElement("div"); sw.className = "sc-sw";
+  sw.innerHTML = `<i style="transform:translateX(200%)"></i><button type="button" data-m="y">Год</button><button type="button" data-m="q">Квартал</button><button type="button" data-m="m" class="on">Месяц</button>`;
+  box.querySelector(".sc-head").appendChild(sw);
+  sw.querySelectorAll("button").forEach(function (b, k) {
+    b.onclick = function () {
+      sw.querySelector(".on").classList.remove("on"); b.classList.add("on"); sw.querySelector("i").style.transform = `translateX(${k * 100}%)`;
+      box.querySelector("svg").outerHTML = chart(b.dataset.m === "m" ? q : group(q, b.dataset.m));
+    };
+  });
+}
+new MutationObserver(scurve).observe(view, { childList: true, subtree: true }); scurve(); })();
+</script>
+<style>.rptiles .rpcard.tb,.rptiles .sb,.rpview .sc{font-family:Inter,system-ui,sans-serif!important}.rptiles .tb h2,.rptiles .sb h3,.rpview .sc h3{font-family:inherit!important;font-weight:700!important}</style>
+<style>.rpview .sc{background:#444}.sc .sc-key{display:none}.sc rect[fill="#585858"]{fill:#6e6e6e}.sc path[stroke="#454545"]{stroke:#595959}</style>
+<style>.sc text[y="220"],.sc text[y="234"]{font-size:9.5px;font-weight:400;fill:#d0d0d0}</style>
+<style>.sb .sb-mark{background:#b8860b}.sb .sb-pair>div+div svg{stroke:#b8860b}.sb .sb-pair>div+div .sb-row span,.sb .sb-pair>div+div small{color:#b8860b}.sc path[stroke="#a6a6a6"]{stroke:#b8860b}.sc rect[fill="#585858"]{fill:#b8860b}.sc text[text-anchor="start"]{fill:#e0a91b}</style>
+<style>.rptiles .rpcard.tb{gap:18px}.rptiles .rpcard.tb>.tb-pf{position:relative;gap:30px;font-size:14px;font-weight:700;color:#111}.tb-pf span{display:flex;align-items:flex-end;gap:6px}.tb-pf .pl{color:#b8860b}</style>
+<script>
+(function () {
+var view = document.getElementById("rpView"), S = ["abcdef","bc","abged","abgcd","fgbc","afgcd","afgedc","abc","abcdefg","abcdfg"];
+var P = { a: "M3 2H19", b: "M20 3V18", c: "M20 22V37", d: "M3 38H19", e: "M2 22V37", f: "M2 3V18", g: "M3 20H19" };
+function dg(text, color) {
+  var x = 0, d = "";
+  text.split("").forEach(function (ch) {
+    if (ch === ",") { d += `<path transform="translate(${x} 0)" d="M4 36L2 43"/>`; x += 11; }
+    else if (S[ch]) { d += `<path transform="translate(${x} 0)" d="${S[ch].split("").map(function (s) { return P[s]; }).join("")}"/>`; x += 29; }
+  });
+  return `<svg viewBox="-1 -1 ${x - 3} 46" width="${Math.round((x - 3) * 26 / 46)}" height="26" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round">${d}</svg>`;
+}
+function planFact() {
+  var card = view.querySelector(".rptiles .rpcard.tb"), sec = view.querySelector(".rpsec");
+  if (!card || !sec || card.querySelector(".tb-pf")) return;
+  var T = 0, F = 0, Q = 0;
+  Array.from(sec.querySelectorAll(".rprow")).forEach(function (r) {
+    var usd = parseFloat(r.querySelector(".rpr").textContent.replace(/[^0-9,]/g, "").replace(",", ".")) || 0;
+    T += usd; F += usd * (parseFloat(r.querySelector("i").style.width) || 0); Q += usd * (parseFloat(r.querySelector("u").style.left) || 0);
+  });
+  if (!T) return;
+  function part(name, v, cls, color) { return `<span class="${cls}">${name} ${dg((v / T).toFixed(1).replace(".", ","), color)}%</span>`; }
+  var box = document.createElement("div"); box.className = "tb-pf";
+  box.innerHTML = part("факт", F, "", "#111") + part("план", Q, "pl", "#b8860b");
+  card.appendChild(box);
+}
+new MutationObserver(planFact).observe(view, { childList: true, subtree: true });
+planFact();
+})();
+</script>
+<style>.sc .sc-sw button:focus{outline:none}</style>
+<style>.sc .sc-sw{zoom:.75}</style>
+<style>.rpview .sc{width:75%}</style>
+<style>.rpview .sc{width:68%}</style>
+<style>.ox-row{display:flex;gap:16px;align-items:stretch}.ox-row>.sc{flex:none}.ox{flex:1;min-width:0;position:relative;min-height:260px;margin-top:16px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -20px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.05)}.ox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<script>
+(function () {
+var view = document.getElementById("rpView");
+function oxy() {
+  var sc = view.querySelector(".sc"), h = view.querySelector(".rphead h2");
+  if (!sc || !h || h.textContent.indexOf("OXS01") !== 0 || view.querySelector(".ox")) return;
+  var row = document.createElement("div"); row.className = "ox-row"; sc.before(row); row.appendChild(sc);
+  var box = document.createElement("div"); box.className = "ox"; box.innerHTML = `<iframe title="OXS01"></iframe>`; row.appendChild(box); (function wait() { if (!box.isConnected) return; if (sc.hidden) return setTimeout(wait, 300); setTimeout(function () { box.firstChild.src = "/3d/voc.html#only=oxs"; }, 800); })();
+}
+new MutationObserver(oxy).observe(view, { childList: true, subtree: true });
+oxy();
+})();
+</script>
+<style>
+.sk,.rpview .sc[hidden],.ox:not(.ready){position:relative;overflow:hidden}.sk{border-radius:22px;background:#ececec}.rpview .sc[hidden]{display:block!important;min-height:290px}
+.sk:after,.rpview .sc[hidden]:after,.ox:not(.ready):after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-100%);animation:sk-wave 1.3s linear infinite}
+.rpview .sc[hidden]:after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%)}
+.ox:not(.ready){background:#ececec}.ox iframe{opacity:0;transition:opacity .5s}.ox.ready iframe{opacity:1}.sk-row{display:flex;gap:16px;margin-bottom:16px}
+@keyframes sk-wave{to{transform:translateX(100%)}}
+</style>
+<script>
+(function () {
+var view = document.getElementById("rpView");
+function skeleton() {
+  if (view.textContent !== "Загрузка...") return;
+  view.innerHTML = `<div class="sk" style="height:28px;width:280px;margin-bottom:18px"></div><div class="sk-row"><div class="sk" style="width:286px;height:146px"></div><div class="sk" style="flex:1;height:146px"></div></div><div class="sk-row"><div class="sk" style="width:68%;height:290px"></div><div class="sk" style="flex:1;height:290px"></div></div>`;
+}
+view.addEventListener("load", function (e) {
+  var f = e.target;
+  if (f.tagName === "IFRAME" && f.getAttribute("src")) setTimeout(function () { f.parentNode.classList.add("ready"); }, 700);
+}, true);
+new MutationObserver(skeleton).observe(view, { childList: true, subtree: true });
+skeleton();
+})();
+</script>
+<style>
+.gs{box-sizing:border-box;width:100%;margin-top:16px;padding:16px 20px;background:#fff;color:#111;border-radius:22px;font-family:Inter,sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05)}.gs.sk{height:300px;background:#ececec}
+.gs svg{display:block;width:100%;height:auto}.gs-fill{transform-box:fill-box;transform-origin:left;animation:gs-grow 1s ease backwards}@keyframes gs-grow{from{transform:scaleX(0)}}
+</style>
+<script>
+(function () { var view = document.getElementById("rpView"), Y = "#b8860b", ORDER = ["Проектирование", "Поставка", "Строительство", "ПНР"], mode = "m"; function time(d) { return new Date(d + "T00:00:00").getTime(); }
+function show(d) { return d ? d.split("-").reverse().join(".") : "-"; } function pct(a, b) { return b ? Math.max(0, Math.min(100, a / b * 100)) : 0; }
+function tx(x, y, t, size, anchor, fill) { return `<text x="${x}" y="${y}" font-size="${size || 11}" font-weight="700" text-anchor="${anchor || "middle"}" fill="${fill || "#111"}">${t}</text>`; } function add(s, r) {
+s.total += +r[5] || 0; s.plan += +r[6] || 0; s.fact += +r[7] || 0; if (r[8] && (!s.start || r[8] < s.start)) s.start = r[8]; if (r[9] && (!s.end || r[9] > s.end)) s.end = r[9]; }
+function empty(name) { return { name: name, total: 0, plan: 0, fact: 0, start: "", end: "" }; } function chart(rows) { var map = {}, all = empty("Итого");
+rows.forEach(function (r) { var n = String(r[0] || "").trim(); if (!n) return; map[n] = map[n] || empty(n); add(map[n], r); add(all, r); });
+var list = Object.values(map).sort(function (a, b) { return (ORDER.indexOf(a.name) + 1 || 9) - (ORDER.indexOf(b.name) + 1 || 9); }); if (!list.length || !all.start || !all.end) return "";
+var y0 = +all.start.slice(0, 4), y1 = +all.end.slice(0, 4) + 1, t0 = time(y0 + "-01-01"), t1 = time(y1 + "-01-01"); function X(t) { return 520 + (t - t0) / (t1 - t0) * 660; } var sep = 50 + list.length * 34, h = sep + 36, o = "";
+for (var y = y0; y <= y1; y++) { o += `<path d="M${X(time(y + "-01-01"))} 6V${h - 2}" stroke="#eee"/>`; if (y < y1) o += tx((X(time(y + "-01-01")) + X(time((y + 1) + "-01-01"))) / 2, mode === "y" ? 20 : 14, y, 10); } if (mode !== "y") for (var m = new Date(y0, 0, 1), k = mode === "q" ? 3 : 1; m < t1; m.setMonth(m.getMonth() + k)) { var a = X(+m), z = X(+new Date(m.getFullYear(), m.getMonth() + k, 1)); if (m.getMonth()) o += `<path d="M${a} 18V${h - 2}" stroke="#f3f3f3"/>`; o += tx((a + z) / 2, 27, k === 3 ? ["I", "II", "III", "IV"][m.getMonth() / 3] : String(m.getMonth() + 1).padStart(2, "0"), k === 3 ? 8 : 7, "middle", "#777"); }
+o += `<path d="M0 30H1190" stroke="#eee"/>` + tx(48, 20, "Этап", 10, "start") + tx(270, 20, "Начало", 10) + tx(350, 20, "Окончание", 10) + tx(422, 20, "Факт", 10) + tx(482, 20, "План", 10); function row(y, s, size) {
+var f = pct(s.fact, s.total), p = pct(s.plan, s.total), r = tx(48, y + 5, s.name.replace(/&/g, "&amp;").replace(/</g, "&lt;"), size, "start") + tx(270, y + 4, show(s.start), 9.5) + tx(350, y + 4, show(s.end), 9.5);
+[[394, "#111", f], [454, Y, p]].forEach(function (c) { r += `<rect x="${c[0] + 6}" y="${y - 9}" width="44" height="18" rx="6" fill="${c[1]}"/>` + tx(c[0] + 28, y + 4, Math.round(c[2]) + "%", 9.5, "middle", "#fff"); });
+if (!s.start || !s.end) return r; var x = X(time(s.start)), w = Math.max(24, X(time(s.end)) - x); r += `<rect x="${x}" y="${y - 8}" width="${w}" height="16" rx="8" fill="#ececec"/>`;
+if (Math.round(f)) r += `<rect class="gs-fill" x="${x + 4}" y="${y - 5}" width="${(w - 8) * f / 100}" height="10" rx="5" fill="#111"/>`;
+if (Math.round(p)) r += `<rect x="${x + w * p / 100 - 2}" y="${y - 11}" width="4" height="22" rx="2" fill="${Y}"/>`; return r; } list.forEach(function (s, i) { var y = 50 + i * 34, on = s.fact > 0;
+o += `<circle cx="18" cy="${y}" r="11" fill="${on ? "#111" : "#eee"}"/>` + tx(18, y + 4, i + 1, 10, "middle", on ? "#fff" : "#111") + row(y, s, 11); }); var now = Date.now();
+if (now > t0 && now < t1) o += `<path d="M${X(now)} 30V${sep}" stroke="${Y}" stroke-width="2" stroke-dasharray="5 5"/>`; o += `<path d="M0 ${sep}H1190" stroke="#111" stroke-width="1.5"/>` + row(sep + 18, all, 12);
+return `<svg viewBox="0 0 1190 ${h}">${o}</svg>`; } function mount() { var h2 = view.querySelector(".rphead h2"); if (!h2 || view.querySelector(".gs")) return; var box = document.createElement("section"); box.className = "gs sk"; mode = "m";
+view.appendChild(box); fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { var svg = chart(d.rows || []);
+if (!svg) return box.style.display = "none"; box.classList.remove("sk"); box.rows = d.rows; box.innerHTML = chart(d.rows); }).catch(function () { box.style.display = "none"; }); } new MutationObserver(mount).observe(view, { childList: true, subtree: true }); view.addEventListener("click", function (e) { var btn = e.target.closest("button[data-m]"), g = view.querySelector(".gs"); if (!btn) return; mode = btn.dataset.m; if (g && g.rows) g.innerHTML = chart(g.rows); }, true);
+mount(); })();
+</script>
+<style>.gs{flex:none;height:auto;overflow:hidden;padding:8px 20px}.gs.sk{height:200px}</style>

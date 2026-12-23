@@ -357,7 +357,11 @@
       links=links.filter(function(x){return x.id!==l.id});render(cal.scrollLeft,false);
     }).catch(function(){});
   }
-  function toast(msg){
+  function pickArrow(e){if(!cal.isConnected)return;var h=e.target.closest&&e.target.closest(".gtlh");if(!h&&e.target.closest&&e.target.closest(".gtip"))return;document.querySelectorAll(".gtsvg .gtl.sel").forEach(function(x){x.classList.remove("sel")});if(h&&h.nextElementSibling){e.preventDefault();e.stopPropagation();h.nextElementSibling.classList.add("sel")}}
+document.addEventListener("pointerdown",pickArrow,true);
+document.addEventListener("mousedown",function(e){if(cal.isConnected&&e.target.closest&&e.target.closest(".gtlh"))e.stopPropagation()},true);
+document.addEventListener("keydown",function(e){if(!cal.isConnected||e.key!=="Delete"||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))return;var s=document.querySelector(".gtsvg .gtl.sel");if(!s)return;var id=s.previousElementSibling.getAttribute("data-id");var l=links.filter(function(x){return String(x.id)===id})[0];if(l){e.preventDefault();s.classList.remove("sel");delLink(l)}});
+function toast(msg){
     if(banner)banner.remove();
     banner=el("gtbanner",msg);view.appendChild(banner);
     var me=banner;setTimeout(function(){if(banner===me){banner.remove();banner=null}},2500);
@@ -813,7 +817,7 @@
     if(!list.length){b.appendChild(el("ipe","нет"));return b}
     list.forEach(function(l){
       var o=byId(pick(l)),r=el("ipg");
-      r.appendChild(el("ipn",o?o.name:"?"));
+      r.appendChild(el("ipn",o?o.name:"?"));var del=document.createElement("button");del.type="button";del.className="ipx";del.textContent="\u00d7";del.title="Удалить связь";del.onclick=function(){var t=this.closest(".gtip");delLink(l);if(t)t.remove()};r.appendChild(del);
       r.appendChild(typeBtn(l));
       r.appendChild(el("ipd",(l.lag>0?"+":"")+l.lag+" д"));
       b.appendChild(r);
@@ -1004,3 +1008,4 @@
 </script>
 <style id="upmo-glass">.gtview{background:rgba(255,255,255,.9)!important}</style>
 <style id="upmo-raise">.gtcal{box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.18)!important}</style>
+<style id="upmo-links">.gtsvg{z-index:4;pointer-events:none}.gtsvg .gtlh{pointer-events:stroke!important;stroke:transparent!important;stroke-width:12px!important;fill:none!important;cursor:pointer}.gtsvg .gtl.sel{stroke:#d32f2f!important;stroke-width:2.5px!important}.gtip .ipg{grid-template-columns:1fr 30px 44px 18px!important;align-items:center}.gtip .ipx{grid-column:4;grid-row:1;width:18px;height:18px;padding:0;border:0;border-radius:9px;background:#fff;color:#b3261e;font-size:13px;line-height:18px;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.2)}</style>
