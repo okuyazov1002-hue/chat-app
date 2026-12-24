@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.a{fill:#000!important}</style><rect width="64" height="64" rx="14" fill="#fff"/><svg x="6" y="6" width="52" height="52" viewBox="0 0 200 200" role="img" aria-label="Логотип">
+      <g transform="translate(100 100) rotate(45)" fill="#ECE4D4">
+        <circle class="a ph0" cx="-42" cy="-60" r="7"/>
+        <rect class="a ph0" x="-49" y="-38" width="14" height="44" rx="7"/>
+        <rect class="a ph1" x="-25" y="-62" width="14" height="80" rx="7"/>
+        <rect class="a ph0" x="-25" y="32" width="14" height="34" rx="7"/>
+        <circle class="a ph1" cx="6" cy="-64" r="7"/>
+        <rect class="a ph0" x="-1" y="-40" width="14" height="102" rx="7"/>
+        <rect class="a ph0" x="23" y="-62" width="14" height="36" rx="7"/>
+        <rect class="a ph1" x="23" y="-10" width="14" height="86" rx="7"/>
+      </g>
+    </svg></svg>

@@ -390,8 +390,8 @@ function toast(msg){
     links.forEach(function(l){
       var a=bars[l.from],b=bars[l.to];if(!a||!b)return;
       var pa=a.closest(".rp"),pb=b.closest(".rp");
-      if(!pa||!pb||!pa.classList.contains("open")||!pb.classList.contains("open"))return;
-      var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      if(!pa||!pb)return;var ea=pa.classList.contains("open")?a:pa.querySelector(".gtsum"),eb=pb.classList.contains("open")?b:pb.querySelector(".gtsum");if(!ea||!eb||ea===eb)return;
+      var ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect();
       var fromEnd=(l.type==="FS"||l.type==="FF"),toStart=(l.type==="FS"||l.type==="SS");
       var x1=(fromEnd?ra.right:ra.left)-br.left,y1=ra.top+ra.height/2-br.top;
       var x2=(toStart?rb.left:rb.right)-br.left,y2=rb.top+rb.height/2-br.top;
@@ -878,7 +878,7 @@ function toast(msg){
     if(!d.tg)return;
     var a=byId(d.id),b=byId(d.tg.dataset.id);
     if(!a||!b)return;
-    if(a.project!==b.project){toast("Связывать можно работы одного проекта");return}
+    
     api("POST","/api/gantt/"+encodeURIComponent(a.project)+"/link",{from:a.id,to:b.id,type:"FS",lag:0}).then(function(r){
       links.push(r);applyLogic([r.to]).then(function(n){toast("Связь создана (FS)"+(n?(", сдвинуто работ: "+n):""))});
     }).catch(function(er){toast((er&&er.error==="dup")?"Такая связь уже есть":"Не удалось связать")});
@@ -963,7 +963,7 @@ function toast(msg){
     var id=b.dataset.id;if(id===linkFrom)return;
     var a=byId(linkFrom),t=byId(id);if(!a||!t)return;
     var from=linkFrom;endLink();
-    if(a.project!==t.project){toast("Связывать можно работы одного проекта");return}
+    
     linkDialog(from,id);
   });
   /* меню правой кнопки */

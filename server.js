@@ -291,7 +291,7 @@ app.post("/api/gantt/:project/link", ganttAuth, async function (req, res) {
     const p = gstr(req.params.project, 40), b = req.body || {};
     const from = gstr(b.from, 40), to = gstr(b.to, 40), type = gstr(b.type, 2), lag = Number(b.lag || 0);
     if (!from || !to || from === to || ["FS", "SS", "FF", "SF"].indexOf(type) < 0 || !Number.isInteger(lag) || lag < -365 || lag > 365) return res.status(400).json({ error: "bad" });
-    const n = await gcol("gantt_tasks").countDocuments({ project: p, id: { $in: [from, to] } });
+    const n = await gcol("gantt_tasks").countDocuments({ id: { $in: [from, to] } });
     if (n !== 2) return res.status(400).json({ error: "bad" });
     if (await gcol("gantt_links").findOne({ project: p, from: from, to: to })) return res.status(409).json({ error: "dup" });
     const doc = { id: gid(), project: p, from: from, to: to, type: type, lag: lag };
@@ -370,7 +370,7 @@ app.put("/api/gstages/:project", ganttAuth, async function (req, res) {
       const dead = await gcol("gantt_tasks").find({ project: p, stage: { $in: gone } }, { projection: { id: 1 } }).toArray();
       const ids = dead.map(function (d) { return d.id; });
       if (ids.length) {
-        await gcol("gantt_links").deleteMany({ project: p, $or: [{ from: { $in: ids } }, { to: { $in: ids } }] });
+        await gcol("gantt_links").deleteMany({ $or: [{ from: { $in: ids } }, { to: { $in: ids } }] });
         await gcol("gantt_tasks").deleteMany({ project: p, id: { $in: ids } });
       }
     }

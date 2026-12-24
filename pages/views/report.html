@@ -204,7 +204,7 @@
     var head = node("div", "rphead", "", view);
     node("h2", "", p.code + " " + p.name, head);
     excelButton(head, p, data);
-    if (!data) return node("p", "", "Данные ещё не загружены", view);
+    if (!data) data = { rows: [] };
     var s = sums(data.rows), tiles = node("div", "rptiles", "", view);
     [["Общая стоимость", mln(s[0])]].forEach(function (c) {
       var card = node("div", "rpcard", "", tiles);
@@ -432,7 +432,7 @@ s += `<path d="${line(cp)}" fill="none" stroke="#a6a6a6" stroke-width="2" stroke
 if (n >= 0) s += `<path class="sc-line" pathLength="1" d="${line(cf)}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(cf[n])}" r="6" fill="#fff"/>` + text(X(n) - 10, Y(cf[n]) - 12, "факт " + fmt(cf[n]) + "%", "end", 13) + text(X(n) + 12, Y(cp[n]) + 18, "план " + fmt(cp[n]) + "%", "start", 13);
 q.months.forEach(function (m, i) { if (!m[1]) return; var j = i + 1; while (j < q.months.length && !q.months[j][1]) j++; s += `<path d="M${L + step * i} 210V244H${L + step * j}V210" fill="none" stroke="#bbb" stroke-width="1"/>`; }); return `<svg viewBox="0 0 ${W} 248">${s}</svg>`; } function scurve() { var tiles = view.querySelector(".rptiles"), head = view.querySelector(".rphead h2"); if (!tiles || !head || view.querySelector(".sc")) return;
 var box = document.createElement("section"); box.className = "sc"; box.hidden = true; tiles.after(box); fetch("/api/report/" + encodeURIComponent(head.textContent.split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) {
-var q = d && d.rows && series(d.rows); if (q) { box.innerHTML = `<div class="sc-head"><h3>S-кривая выполнения</h3><div class="sc-key"><span>факт</span><span>план</span></div></div>` + chart(q); box.hidden = false; swi(box, q); } }); }
+var q = d && d.rows && series(d.rows); if (q) { box.innerHTML = `<div class="sc-head"><h3>S-кривая выполнения</h3><div class="sc-key"><span>факт</span><span>план</span></div></div>` + chart(q); box.hidden = false; swi(box, q); } else { box.innerHTML = `<div class="sc-head"><h3>S-кривая выполнения</h3></div><svg viewBox="0 0 790 248"><path d="M8 20H720M8 65H720M8 110H720M8 155H720M8 200H720" stroke="#595959" fill="none"/></svg>`; box.hidden = false; } }); }
 var CSS = ".sc-head{align-items:center}.sc-sw{position:relative;display:flex;padding:4px;margin-left:auto;border-radius:20px;background:#363636;box-shadow:inset 2px 2px 6px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.06)}.sc-sw button{position:relative;width:76px;height:26px;padding:0;border:0;background:none;color:#aaa;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}.sc-sw button.on{color:#fff}.sc-sw i{position:absolute;left:4px;top:4px;width:76px;height:26px;border-radius:13px;background:#5c5c5c;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:transform .35s ease}";
 function group(q, mode) {
   var out = { months: [], cp: [], cf: [] }, yr, shown, last, n = -1;
@@ -482,7 +482,7 @@ function planFact() {
     var usd = parseFloat(r.querySelector(".rpr").textContent.replace(/[^0-9,]/g, "").replace(",", ".")) || 0;
     T += usd; F += usd * (parseFloat(r.querySelector("i").style.width) || 0); Q += usd * (parseFloat(r.querySelector("u").style.left) || 0);
   });
-  if (!T) return;
+  T = T || 1;
   function part(name, v, cls, color) { return `<span class="${cls}">${name} ${dg((v / T).toFixed(1).replace(".", ","), color)}%</span>`; }
   var box = document.createElement("div"); box.className = "tb-pf";
   box.innerHTML = part("факт", F, "", "#111") + part("план", Q, "pl", "#b8860b");
@@ -543,8 +543,8 @@ function tx(x, y, t, size, anchor, fill) { return `<text x="${x}" y="${y}" font-
 s.total += +r[5] || 0; s.plan += +r[6] || 0; s.fact += +r[7] || 0; if (r[8] && (!s.start || r[8] < s.start)) s.start = r[8]; if (r[9] && (!s.end || r[9] > s.end)) s.end = r[9]; }
 function empty(name) { return { name: name, total: 0, plan: 0, fact: 0, start: "", end: "" }; } function chart(rows) { var map = {}, all = empty("Итого");
 rows.forEach(function (r) { var n = String(r[0] || "").trim(); if (!n) return; map[n] = map[n] || empty(n); add(map[n], r); add(all, r); });
-var list = Object.values(map).sort(function (a, b) { return (ORDER.indexOf(a.name) + 1 || 9) - (ORDER.indexOf(b.name) + 1 || 9); }); if (!list.length || !all.start || !all.end) return "";
-var y0 = +all.start.slice(0, 4), y1 = +all.end.slice(0, 4) + 1, t0 = time(y0 + "-01-01"), t1 = time(y1 + "-01-01"); function X(t) { return 520 + (t - t0) / (t1 - t0) * 660; } var sep = 50 + list.length * 34, h = sep + 36, o = "";
+var list = Object.values(map).sort(function (a, b) { return (ORDER.indexOf(a.name) + 1 || 9) - (ORDER.indexOf(b.name) + 1 || 9); }); if (!list.length) list = ORDER.map(empty);
+var cy = String(new Date().getFullYear()), y0 = +(all.start || cy).slice(0, 4), y1 = +(all.end || cy).slice(0, 4) + 1, t0 = time(y0 + "-01-01"), t1 = time(y1 + "-01-01"); function X(t) { return 520 + (t - t0) / (t1 - t0) * 660; } var sep = 50 + list.length * 34, h = sep + 36, o = "";
 for (var y = y0; y <= y1; y++) { o += `<path d="M${X(time(y + "-01-01"))} 6V${h - 2}" stroke="#eee"/>`; if (y < y1) o += tx((X(time(y + "-01-01")) + X(time((y + 1) + "-01-01"))) / 2, mode === "y" ? 20 : 14, y, 10); } if (mode !== "y") for (var m = new Date(y0, 0, 1), k = mode === "q" ? 3 : 1; m < t1; m.setMonth(m.getMonth() + k)) { var a = X(+m), z = X(+new Date(m.getFullYear(), m.getMonth() + k, 1)); if (m.getMonth()) o += `<path d="M${a} 18V${h - 2}" stroke="#f3f3f3"/>`; o += tx((a + z) / 2, 27, k === 3 ? ["I", "II", "III", "IV"][m.getMonth() / 3] : String(m.getMonth() + 1).padStart(2, "0"), k === 3 ? 8 : 7, "middle", "#777"); }
 o += `<path d="M0 30H1190" stroke="#eee"/>` + tx(48, 20, "Этап", 10, "start") + tx(270, 20, "Начало", 10) + tx(350, 20, "Окончание", 10) + tx(422, 20, "Факт", 10) + tx(482, 20, "План", 10); function row(y, s, size) {
 var f = pct(s.fact, s.total), p = pct(s.plan, s.total), r = tx(48, y + 5, s.name.replace(/&/g, "&amp;").replace(/</g, "&lt;"), size, "start") + tx(270, y + 4, show(s.start), 9.5) + tx(350, y + 4, show(s.end), 9.5);
@@ -555,8 +555,36 @@ if (Math.round(p)) r += `<rect x="${x + w * p / 100 - 2}" y="${y - 11}" width="4
 o += `<circle cx="18" cy="${y}" r="11" fill="${on ? "#111" : "#eee"}"/>` + tx(18, y + 4, i + 1, 10, "middle", on ? "#fff" : "#111") + row(y, s, 11); }); var now = Date.now();
 if (now > t0 && now < t1) o += `<path d="M${X(now)} 30V${sep}" stroke="${Y}" stroke-width="2" stroke-dasharray="5 5"/>`; o += `<path d="M0 ${sep}H1190" stroke="#111" stroke-width="1.5"/>` + row(sep + 18, all, 12);
 return `<svg viewBox="0 0 1190 ${h}">${o}</svg>`; } function mount() { var h2 = view.querySelector(".rphead h2"); if (!h2 || view.querySelector(".gs")) return; var box = document.createElement("section"); box.className = "gs sk"; mode = "m";
-view.appendChild(box); fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { var svg = chart(d.rows || []);
+view.appendChild(box); fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { d = d || { rows: [] }; var svg = chart(d.rows || []);
 if (!svg) return box.style.display = "none"; box.classList.remove("sk"); box.rows = d.rows; box.innerHTML = chart(d.rows); }).catch(function () { box.style.display = "none"; }); } new MutationObserver(mount).observe(view, { childList: true, subtree: true }); view.addEventListener("click", function (e) { var btn = e.target.closest("button[data-m]"), g = view.querySelector(".gs"); if (!btn) return; mode = btn.dataset.m; if (g && g.rows) g.innerHTML = chart(g.rows); }, true);
 mount(); })();
 </script>
 <style>.gs{flex:none;height:auto;overflow:hidden;padding:8px 20px}.gs.sk{height:200px}</style>
+<style>
+.rpview{overflow-y:auto}.rpview>*{flex-shrink:0}.obx{margin-top:16px;background:#fff;color:#111;border-radius:22px;font-family:Inter,sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05)}
+.obx-head{display:flex;align-items:center;gap:10px;width:100%;padding:14px 20px;border:0;background:none;cursor:pointer;font:700 14px Inter,sans-serif;color:#111}.obx-head b{padding:2px 9px;border-radius:9px;background:#111;color:#fff;font-size:11px}
+.obx-head i{margin-left:auto;width:7px;height:7px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}.obx.open i{transform:rotate(225deg)}
+.obx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.obx.open .obx-body{grid-template-rows:1fr}.obx-in{min-height:0;overflow:clip;padding:0 16px;transition:padding .45s ease}.obx.open .obx-in{padding-bottom:12px}
+.obx-r{display:grid;grid-template-columns:270px repeat(3,minmax(150px,1fr));column-gap:14px;align-items:center;padding:0 10px;margin-bottom:5px}.obx-th{position:sticky;top:0;z-index:1;background:#fff;height:22px;font-size:11px;font-weight:800}
+.obx-c{min-height:42px;border-radius:10px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.07)}.obx-n{min-width:0;font-size:9.5px;font-weight:700}.obx-n b{display:block;font-size:11px;font-weight:800}.obx-n span{display:block}
+.obx-t{position:relative;height:7px;border-radius:4px;background:#ececec;margin-bottom:5px}.obx-f{height:7px;border-radius:4px;background:#111}.obx-m{position:absolute;top:-2px;width:3px;height:11px;border-radius:2px;background:#b8860b}
+.obx-d{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:#555;line-height:1.3}.obx-d b{color:#111;font-weight:800}.obx-d i{font-style:normal;color:#b8860b}
+</style>
+<script>
+(function () { var view = document.getElementById("rpView"); function esc(v) { return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function pct(a, b) { return b ? Math.max(0, Math.min(100, Math.round(a / b * 100))) : 0; } function date(d) { return d ? d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(2, 4) : ""; }
+function list(rows) { var map = {}; rows.forEach(function (r) { var k = String(r[1] || "").trim(); if (!k) return; var o = map[k] = map[k] || { code: k, name: r[2], st: [] };
+var i = ["Проект", "Постав", "Строит"].indexOf(String(r[0] || "").trim().slice(0, 6)); if (i < 0) return; var s = o.st[i] = o.st[i] || { total: 0, plan: 0, fact: 0, start: "", end: "" };
+s.total += +r[5] || 0; s.plan += +r[6] || 0; s.fact += +r[7] || 0; if (r[8] && (!s.start || r[8] < s.start)) s.start = r[8]; if (r[9] && (!s.end || r[9] > s.end)) s.end = r[9]; });
+return Object.values(map).sort(function (a, b) { return a.code.localeCompare(b.code); }); } function cell(s) {
+if (!s) return `<div><div class="obx-t"></div><div class="obx-d"><span>-</span></div></div>`; var f = pct(s.fact, s.total), p = pct(s.plan, s.total);
+return `<div><div class="obx-t"><div class="obx-f" style="width:${f}%"></div>${p ? `<div class="obx-m" style="left:calc(${p}% - 2px)"></div>` : ""}</div><div class="obx-d"><span>${date(s.start)}</span><b>${f}% <i>/ ${p}%</i></b><span>${date(s.end)}</span></div></div>`;
+} function mount() { var h2 = view.querySelector(".rphead h2"); if (!h2 || !view.querySelector(".gs") || view.querySelector(".obx")) return; var box = document.createElement("section");
+box.className = "obx"; box.innerHTML = `<button type="button" class="obx-head"><span>Объекты</span><b></b><i></i></button><div class="obx-body"></div>`; view.appendChild(box);
+box.firstChild.addEventListener("click", function () { if (box.classList.toggle("open")) setTimeout(function () { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 460); });
+fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { var a = list(d && d.rows || []);
+box.querySelector("b").textContent = a.length;
+box.lastChild.innerHTML = `<div class="obx-in"><div class="obx-r obx-th"><span>Объект</span><span>Проектирование</span><span>Поставка</span><span>Строительство</span></div>` + a.map(function (o) {
+return `<div class="obx-r obx-c"><div class="obx-n"><b>${esc(o.code)}</b><span>${esc(o.name)}</span></div>${cell(o.st[0])}${cell(o.st[1])}${cell(o.st[2])}</div>`;
+}).join("") + "</div>"; }).catch(function () { box.lastChild.textContent = "Не удалось загрузить объекты"; }); } new MutationObserver(mount).observe(view, { childList: true, subtree: true }); mount(); })();
+</script>
