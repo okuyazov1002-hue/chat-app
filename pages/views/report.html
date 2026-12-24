@@ -345,7 +345,7 @@ function v(x, y) { return `${x},${y} ${x + 1},${y + 1} ${x + 1},${y + 6.6} ${x},
 var P = { a: h(1), g: h(9), d: h(17), f: v(1, 1.2), b: v(9, 1.2), e: v(1, 9.2), c: v(9, 9.2) };
 function seg7() {
   var num = view.querySelector(".tb-num");
-  if (!num || num.querySelector("svg")) return;
+  if (num || !num) return;
   var x = 0, out = "";
   num.textContent.replace(/[^0-9,]/g, "").split("").forEach(function (ch) {
     if (ch === ",") { out += `<polygon points="${x},15.5 ${x + 2.2},15.5 ${x + 1},20 ${x - 0.4},20"/>`; x += 5; return; }
@@ -377,7 +377,7 @@ seg7();
 (function () {
 var view = document.getElementById("rpView"), S = ["abcdef","bc","abged","abgcd","fgbc","afgcd","afgedc","abc","abcdefg","abcdfg"];
 var P = { a: "M3 2H19", b: "M20 3V18", c: "M20 22V37", d: "M3 38H19", e: "M2 22V37", f: "M2 3V18", g: "M3 20H19" };
-function dg(text, h) {
+function dg(text, h) { return `<em style="font:700 ${Math.round(h * .75)}px/1 Inter,sans-serif">${text}</em>`;
   var x = 0, d = "";
   text.split("").forEach(function (ch) {
     if (ch === ",") { d += `<path transform="translate(${x} 0)" d="M4 36L2 43"/>`; x += 11; }
@@ -466,7 +466,7 @@ new MutationObserver(scurve).observe(view, { childList: true, subtree: true }); 
 (function () {
 var view = document.getElementById("rpView"), S = ["abcdef","bc","abged","abgcd","fgbc","afgcd","afgedc","abc","abcdefg","abcdfg"];
 var P = { a: "M3 2H19", b: "M20 3V18", c: "M20 22V37", d: "M3 38H19", e: "M2 22V37", f: "M2 3V18", g: "M3 20H19" };
-function dg(text, color) {
+function dg(text, color) { return `<em style="font:700 20px/1 Inter,sans-serif;color:${color}">${text}</em>`;
   var x = 0, d = "";
   text.split("").forEach(function (ch) {
     if (ch === ",") { d += `<path transform="translate(${x} 0)" d="M4 36L2 43"/>`; x += 11; }
@@ -588,3 +588,4 @@ box.lastChild.innerHTML = `<div class="obx-in"><div class="obx-r obx-th"><span>�
 return `<div class="obx-r obx-c"><div class="obx-n"><b>${esc(o.code)}</b><span>${esc(o.name)}</span></div>${cell(o.st[0])}${cell(o.st[1])}${cell(o.st[2])}</div>`;
 }).join("") + "</div>"; }).catch(function () { box.lastChild.textContent = "Не удалось загрузить объекты"; }); } new MutationObserver(mount).observe(view, { childList: true, subtree: true }); mount(); })();
 </script>
+<style>.rptiles .rpcard.tb .tb-num{font:700 62px/1 Inter,sans-serif;letter-spacing:-1px}.sb em,.tb-pf em{font-style:normal}.sb .sb-pair>div:last-child em{color:#b8860b}</style>
