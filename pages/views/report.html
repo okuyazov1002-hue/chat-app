@@ -306,11 +306,12 @@ window.rpStages = function (names) {
     card.textContent = "";
     card.classList.add("tb");
     var canvas = add("canvas", "", "", card);
-    add("h2", "", "Стоимость проекта · USD", card);
+    var cur = upmoCur(view.querySelector(".rphead h2").textContent.split(" ")[0]), iso = cur === "€" ? "EUR" : "USD";
+    add("h2", "", "Стоимость проекта · " + iso, card);
     var mid = add("div", "", "", card);
-    add("div", "tb-num", "$" + sum, mid);
+    add("div", "tb-num", cur + sum, mid);
     add("div", "tb-unit", "млн", mid);
-    add("div", "tb-note", "стоимость проекта · USD", card);
+    add("div", "tb-note", "стоимость проекта · " + iso, card);
     pollen(canvas);
   }
   function pollen(canvas) {
@@ -404,7 +405,7 @@ function stages() {
     var plan = r ? Math.round(parseFloat(r.querySelector("u").style.left) || 0) : 0;
     var usd = r ? r.querySelector(".rpr").textContent.replace(" млн", "") : "0,00";
     function pc(v, l) { return `<div><div class="sb-row">${dg(String(v), 23)}<span>%</span></div><small>${l}</small></div>`; }
-    return `<div class="sb-cell"><h3>${n[0]}</h3><div class="sb-line"><div class="sb-num${fact ? " on" : ""}">${i + 1}</div><div class="sb-bar"><div class="sb-fill" style="width:${fact}%;animation-delay:${i / 4}s"></div>${plan ? `<div class="sb-mark" style="left:${plan}%"></div>` : ""}</div></div><div class="sb-row">${dg(usd, 28)}<span>млн $</span></div><div class="sb-pair">${pc(fact, "факт")}${pc(plan, "план")}</div></div>`;
+    return `<div class="sb-cell"><h3>${n[0]}</h3><div class="sb-line"><div class="sb-num${fact ? " on" : ""}">${i + 1}</div><div class="sb-bar"><div class="sb-fill" style="width:${fact}%;animation-delay:${i / 4}s"></div>${plan ? `<div class="sb-mark" style="left:${plan}%"></div>` : ""}</div></div><div class="sb-row">${dg(usd, 28)}<span>млн ${upmoCur(view.querySelector(".rphead h2").textContent.split(" ")[0])}</span></div><div class="sb-pair">${pc(fact, "факт")}${pc(plan, "план")}</div></div>`;
   }).join("");
   var box = document.createElement("section");
   box.className = "sb"; box.innerHTML = html; tiles.appendChild(box);

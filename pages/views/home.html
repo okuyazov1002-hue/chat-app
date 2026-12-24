@@ -14,11 +14,15 @@
 .hm-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hm-ring b{font-size:28px;line-height:1.15}
 .hm-nums{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px}
-.hm-nums b{display:block;margin-top:4px;font-size:26px;line-height:1.1;white-space:nowrap}
+.hm-g{flex:1;min-width:0;display:flex;align-items:center;gap:24px}
+.hm-g+.hm-g{padding-left:32px;border-left:1px solid #666}
+.hm-cur{margin:0 0 12px;font-size:11px;font-weight:700;color:#8a6508}
+.hm-stage+.hm-cur{margin-top:24px}
+.hm-nums b{display:block;margin-top:4px;font-size:22px;line-height:1.1;white-space:nowrap}
 .hm-nums .pl{color:#e0a91b}
 .hm-list{display:flex;flex-direction:column}
 .hm-scroll{flex:1;min-height:0;margin:0 -8px;padding:2px 8px 8px;overflow:auto;scrollbar-width:thin}
-.hm-stage{margin-bottom:20px}
+.hm-stage{margin-bottom:16px}
 .hm-stage:last-child{margin-bottom:0}
 .hm-line{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;font-weight:600}
 .hm-line span:last-child{white-space:nowrap}
@@ -45,7 +49,7 @@
 .hm-tabs button:focus-visible{outline:2px solid #111;outline-offset:1px}
 @media(max-width:1100px){
 .hm{position:static;display:flex;flex-direction:column;margin:-8px 0 0 -24px}
-.hm-sum{flex-wrap:wrap}.hm-nums{flex:1 1 260px}.hm-list{max-height:640px}
+.hm-sum{flex-direction:column;align-items:stretch}.hm-g+.hm-g{padding:24px 0 0;border-left:0;border-top:1px solid #666}.hm-list{max-height:640px}
 }
 @media(max-width:620px){.hm-pr{grid-template-columns:minmax(0,1fr) 52px 70px}.hm-pr .hm-bar{display:none}}
 </style>
@@ -60,7 +64,7 @@
 </div>
 <script>
 (function () {
-  var root = document.getElementById("hm"), LIMIT = 50;
+  var root = document.getElementById("hm"), LIMIT = 50, CUR = [["€", "в евро"], ["$", "в долларах"]];
   function $(id) { return root.querySelector("#" + id); }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -68,7 +72,7 @@
   function dm(s) { return s.split("-").reverse().join("."); }
   function pct(a, b) { return b ? a / b * 100 : 0; }
   function num(x, n) { return x.toLocaleString("ru-RU", { minimumFractionDigits: n, maximumFractionDigits: n }); }
-  function mln(x) { return "$" + num(x / 1e6, 2) + " млн"; }
+  function mln(x, cur) { return cur + num(x / 1e6, 2) + " млн"; }
   function lim(x) { return Math.max(0, Math.min(100, x)); }
   function bar(f, p) { return '<div class="hm-bar"><i style="width:' + lim(f) + '%"></i>' + (p ? '<u style="left:' + lim(p) + '%"></u>' : "") + "</div>"; }
   function diff(d) { return (d > 0 ? "+" : d < 0 ? "\u2212" : "") + num(Math.abs(d), 1); }
@@ -102,19 +106,22 @@
     }, 100);
   }
 
+  // Суммы в разных валютах не складываем: у каждой валюты свой итог.
   function summary(list) {
-    var T = 0, P = 0, F = 0;
-    list.forEach(function (p) { if (p.t) { T += p.t.total; P += p.t.plan; F += p.t.fact; } });
-    if (!T) return $("hmSum").innerHTML = "<small>Данных пока нет. Загрузите Excel по проекту на странице «Отчёт».</small>";
-    var f = pct(F, T), p = pct(P, T), d = round1(f - p), L = 2 * Math.PI * 62, a = lim(p) / 50 * Math.PI - Math.PI / 2;
-    function pt(r) { return (75 + r * Math.cos(a)) + " " + (75 + r * Math.sin(a)); }
-    $("hmSum").innerHTML = '<div class="hm-ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#666" stroke-width="12"/>'
-      + (F ? '<circle cx="75" cy="75" r="62" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="' + lim(f) / 100 * L + " " + L + '" transform="rotate(-90 75 75)"/>' : "")
-      + (P ? '<path d="M' + pt(53) + "L" + pt(71) + '" stroke="#e0a91b" stroke-width="4" stroke-linecap="round"/>' : "")
-      + "</svg><div><b>" + num(f, 1) + "%</b><small>факт</small></div></div>"
-      + '<div class="hm-nums"><div><small>Стоимость проектов</small><b>' + mln(T) + "</b></div><div><small>Выполнено</small><b>" + mln(F) + "</b></div>"
-      + '<div><small>План</small><b class="pl">' + num(p, 1) + "%</b></div><div><small>Отклонение от плана, п.п.</small><b>" + diff(d) + "</b></div>"
-      + "<div><small>Проектов с данными</small><b>" + list.filter(function (p) { return p.t; }).length + " из " + list.length + "</b></div></div>";
+    var html = CUR.map(function (c) {
+      var T = 0, P = 0, F = 0, n = 0;
+      list.forEach(function (p) { if (p.t && upmoCur(p.code) === c[0]) { n++; T += p.t.total; P += p.t.plan; F += p.t.fact; } });
+      if (!n) return "";
+      var f = pct(F, T), p = pct(P, T), d = round1(f - p), L = 2 * Math.PI * 62, a = lim(p) / 50 * Math.PI - Math.PI / 2;
+      function pt(r) { return (75 + r * Math.cos(a)) + " " + (75 + r * Math.sin(a)); }
+      return '<div class="hm-g"><div class="hm-ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#666" stroke-width="12"/>'
+        + (F ? '<circle cx="75" cy="75" r="62" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="' + lim(f) / 100 * L + " " + L + '" transform="rotate(-90 75 75)"/>' : "")
+        + (P ? '<path d="M' + pt(53) + "L" + pt(71) + '" stroke="#e0a91b" stroke-width="4" stroke-linecap="round"/>' : "")
+        + "</svg><div><b>" + num(f, 1) + "%</b><small>факт</small></div></div>"
+        + '<div class="hm-nums"><div><small>Проекты ' + c[1] + ": " + n + "</small><b>" + mln(T, c[0]) + "</b></div><div><small>Выполнено</small><b>" + mln(F, c[0]) + "</b></div>"
+        + '<div><small>План</small><b class="pl">' + num(p, 1) + "%</b></div><div><small>Отклонение, п.п.</small><b>" + diff(d) + "</b></div></div></div>";
+    }).join("");
+    $("hmSum").innerHTML = html || "<small>Данных пока нет. Загрузите Excel по проекту на странице «Отчёт».</small>";
   }
 
   function projects(list) {
@@ -130,14 +137,17 @@
 
   function stages(rows) {
     var names = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Изготовление", /изготов/i], ["Логистика", /логист/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]];
-    $("hmStages").innerHTML = names.map(function (n) {
-      var T = 0, P = 0, F = 0;
-      rows.forEach(function (r) { if (n[1].test(r.v[0])) { T += r.v[5]; P += r.v[6]; F += r.v[7]; } });
-      if (!T && /Изготовление|Логистика/.test(n[0])) return "";
-      var f = pct(F, T), p = pct(P, T);
-      return '<div class="hm-stage"><div class="hm-line"><span>' + n[0] + "</span><span>" + (T ? num(f, 1) + "% / " + num(p, 1) + "%" : "\u2014") + "</span></div>" + bar(f, p)
-        + '<div class="hm-line" style="margin:6px 0 0"><small>' + (T ? mln(T) : "нет данных") + "</small></div></div>";
-    }).join("");
+    $("hmStages").innerHTML = CUR.map(function (c) {
+      var own = rows.filter(function (r) { return upmoCur(r.code) === c[0]; });
+      if (!own.length) return "";
+      return '<div class="hm-cur">Проекты ' + c[1] + "</div>" + names.map(function (n) {
+        var T = 0, P = 0, F = 0, k = 0;
+        own.forEach(function (r) { if (n[1].test(r.v[0])) { k++; T += r.v[5]; P += r.v[6]; F += r.v[7]; } });
+        if (!k) return "";
+        var f = pct(F, T), p = pct(P, T);
+        return '<div class="hm-stage"><div class="hm-line"><span>' + n[0] + " <small>" + mln(T, c[0]) + "</small></span><span>" + (T ? num(f, 1) + "% / " + num(p, 1) + "%" : "\u2014") + "</span></div>" + bar(f, p) + "</div>";
+      }).join("");
+    }).join("") || none("Данных пока нет");
   }
 
   function due(rows, failed) {
