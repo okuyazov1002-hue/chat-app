@@ -43,11 +43,12 @@
 </div>
 <input type="file" id="rpFile" accept=".xlsx" hidden>
 <script>
-// Этапы отчёта. Если в данных есть «Изготовление» или «Логистика» (МЦ, СКЦ), поставка делится на них.
+// Этапы отчёта. У СКЦ и МЦ, а также если в данных есть «Изготовление» или «Логистика», поставка делится на них.
 window.rpStages = function (names) {
-  var split = names.some(function (n) { return /изготов|логист/i.test(n); });
+  var h = document.querySelector("#rpView .rphead h2"), supply = names.some(function (n) { return /постав/i.test(n); });
+  var split = names.some(function (n) { return /изготов|логист/i.test(n); }) || (!supply && !!h && /^(CSM01|PSP01) /.test(h.textContent));
   return [["Проектирование", /проект/i]]
-    .concat(!split || names.some(function (n) { return /постав/i.test(n); }) ? [["Поставка", /постав/i]] : [])
+    .concat(!split || supply ? [["Поставка", /постав/i]] : [])
     .concat(split ? [["Изготовление", /изготов/i], ["Логистика", /логист/i]] : [])
     .concat([["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]]);
 };
