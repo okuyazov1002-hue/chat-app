@@ -44,27 +44,27 @@
   var OBJ=[
     {code:"IEE03",name:"Главная понизительная подстанция №03",pv:6,objs:[]},
     {code:"OXS01",name:"Кислородная станция",pv:3,objs:[
-      {code:"AB01",name:"Цех с бытовыми помещениями",file:"/3d/voc.html",v:"b21"},
-      {code:"ZZ01",name:"Общеплощадочные работы",file:"/3d/voc.html",v:"v3"},
-      {code:"AS01",name:"Блоки разделения воздуха",file:"/3d/voc.html",v:"b22"},
-      {code:"AS02",name:"Буферный резервуар воздуха КИПиА",file:"/3d/voc.html",v:"p346_983_40"},
-      {code:"AS03",name:"Вакуумный резервуар жидкого азота 20м3",file:"/3d/voc.html",v:"p182_1190_40"},
-      {code:"AS04",name:"Вакуумный резервуар жидкого кислорода 100м3",file:"/3d/voc.html",v:"p255_1190_40"},
-      {code:"AS05",name:"Насос жидкого кислорода",file:"/3d/voc.html",v:"p198_1145_35"},
-      {code:"AS06",name:"Испаритель жидкого кислорода",file:"/3d/voc.html",v:"p219_1088_35"},
-      {code:"AS07",name:"Испаритель жидкого азота",file:"/3d/voc.html",v:"p333_1141_35"},
-      {code:"AS08",name:"Водяной насос",file:"/3d/voc.html",v:"p240_1036_45"},
-      {code:"AS09",name:"Сброс отработанной жидкости",file:"/3d/voc.html",v:"p30_1035_40"},
-      {code:"AN01",name:"Анализаторная",file:"/3d/voc.html",v:"p122_1133_40"},
-      {code:"PP01",name:"Блок комплексной очистки",file:"/3d/voc.html",v:"b25"},
-      {code:"WC01",name:"Здание охлаждения",file:"/3d/voc.html",v:"b20"},
-      {code:"EX01",name:"Здания расширителя",file:"/3d/voc.html",v:"b24"},
-      {code:"CS01",name:"Компрессорная станция",file:"/3d/voc.html",v:"b19"},
-      {code:"TS01",name:"Здание электрощитовой с ТП",file:"/3d/voc.html",v:"b23"},
-      {code:"PP02",name:"Блок очистки и подготовки газов",file:"/3d/voc.html",v:"p924_643_60"},
-      {code:"CS02",name:"Воздушные фильтры",file:"/3d/voc.html",v:"p551_395_120"}
+      {code:"AB01",name:"Цех с бытовыми помещениями",file:"/3d/zavod/index.html",v:"b21"},
+      {code:"ZZ01",name:"Общеплощадочные работы",file:"/3d/zavod/index.html",v:"v3"},
+      {code:"AS01",name:"Блоки разделения воздуха",file:"/3d/zavod/index.html",v:"b22"},
+      {code:"AS02",name:"Буферный резервуар воздуха КИПиА",file:"/3d/zavod/index.html",v:"p346_983_40"},
+      {code:"AS03",name:"Вакуумный резервуар жидкого азота 20м3",file:"/3d/zavod/index.html",v:"p182_1190_40"},
+      {code:"AS04",name:"Вакуумный резервуар жидкого кислорода 100м3",file:"/3d/zavod/index.html",v:"p255_1190_40"},
+      {code:"AS05",name:"Насос жидкого кислорода",file:"/3d/zavod/index.html",v:"p198_1145_35"},
+      {code:"AS06",name:"Испаритель жидкого кислорода",file:"/3d/zavod/index.html",v:"p219_1088_35"},
+      {code:"AS07",name:"Испаритель жидкого азота",file:"/3d/zavod/index.html",v:"p333_1141_35"},
+      {code:"AS08",name:"Водяной насос",file:"/3d/zavod/index.html",v:"p240_1036_45"},
+      {code:"AS09",name:"Сброс отработанной жидкости",file:"/3d/zavod/index.html",v:"p30_1035_40"},
+      {code:"AN01",name:"Анализаторная",file:"/3d/zavod/index.html",v:"p122_1133_40"},
+      {code:"PP01",name:"Блок комплексной очистки",file:"/3d/zavod/index.html",v:"b25"},
+      {code:"WC01",name:"Здание охлаждения",file:"/3d/zavod/index.html",v:"b20"},
+      {code:"EX01",name:"Здания расширителя",file:"/3d/zavod/index.html",v:"b24"},
+      {code:"CS01",name:"Компрессорная станция",file:"/3d/zavod/index.html",v:"b19"},
+      {code:"TS01",name:"Здание электрощитовой с ТП",file:"/3d/zavod/index.html",v:"b23"},
+      {code:"PP02",name:"Блок очистки и подготовки газов",file:"/3d/zavod/index.html",v:"p924_643_60"},
+      {code:"CS02",name:"Воздушные фильтры",file:"/3d/zavod/index.html",v:"p551_395_120"}
     ]},    {code:"WAC01",name:"Водооборотный цикл",objs:[
-      {code:"WAC01",name:"ВОЦ: 3D-модель площадки",file:"/3d/voc.html",v:1}
+      {code:"WAC01",name:"ВОЦ: 3D-модель площадки",file:"/3d/zavod/index.html",v:1}
     ]}
   ];
   function objsOf(code){var r=[];OBJ.forEach(function(g){if(g.code===code){r=r.concat(g.objs)}});return r}
@@ -102,7 +102,7 @@
         if(!os.length){var sp=document.createElement("span");sp.textContent="Объектов пока нет";w.appendChild(sp)}
         else{os.forEach(function(x){var ob=document.createElement("button");ob.type="button";ob.className="ob";bold(ob,x.code,x.name);ob.addEventListener("click",function(){open3d(x,ob)});w.appendChild(ob)})}
         o.appendChild(w);
-        b.addEventListener("click",function(){var was=d.classList.contains("open");[].forEach.call(box.querySelectorAll(".mp.open"),function(n){n.classList.remove("open")});if(!was)d.classList.add("open");var g=OBJ.filter(function(q){return q.code===z.code})[0];if(g&&(g.pv!=null||g.objs.length))goView("/3d/voc.html",g.pv!=null?g.pv:(g.objs[0].v||0))});
+        b.addEventListener("click",function(){var was=d.classList.contains("open");[].forEach.call(box.querySelectorAll(".mp.open"),function(n){n.classList.remove("open")});if(!was)d.classList.add("open");var g=OBJ.filter(function(q){return q.code===z.code})[0];if(g&&(g.pv!=null||g.objs.length))goView("/3d/zavod/index.html",g.pv!=null?g.pv:(g.objs[0].v||0))});
         d.appendChild(b);d.appendChild(o);grp.appendChild(d);
       });
       box.appendChild(grp);
@@ -119,7 +119,7 @@
       g.hidden=!any;
     });
   });
-  fetch("/api/projects",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(a){build(a);goView("/3d/voc.html",0)});
+  fetch("/api/projects",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(a){build(a);goView("/3d/zavod/index.html",13)});
 })();
 </script>
 
