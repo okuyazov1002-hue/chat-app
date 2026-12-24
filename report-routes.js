@@ -34,7 +34,7 @@ module.exports = function (app, mongoose, express, ganttAuth, canEdit) {
       const rows = src.map((r) => [str(r[0]), str(r[1]), str(r[2]), str(r[3]), str(r[4]), num(r[5]), num(r[6]), num(r[7]), date(r[8]), date(r[9]), date(r[10]), date(r[11]), str(r[12])]);
       const sum = (i) => rows.reduce((a, r) => a + r[i], 0);
       const totals = { total: sum(5), plan: sum(6), fact: sum(7) };
-      await col().insertOne({ project: code, at: new Date(), by: str((req.session.user || {}).username), rows: rows, totals: totals });
+      await col().insertOne({ project: code, at: new Date(), by: str(req.session.user), rows: rows, totals: totals });
       res.json({ ok: true, totals: totals });
     } catch (e) { fail(res); }
   });

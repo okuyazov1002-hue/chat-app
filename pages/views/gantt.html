@@ -217,6 +217,7 @@
   function api(m,u,b){
     return fetch(u,{method:m,credentials:"same-origin",headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined}).then(function(r){
       if(r.status===401){location.href="/login.html";throw 0}
+      if(r.status===403)toast("Нет прав: проекты и этапы меняют админ и директор");
       return r.json().then(function(j){if(!r.ok)throw j;return j});
     });
   }

@@ -43,6 +43,14 @@
 </div>
 <input type="file" id="rpFile" accept=".xlsx" hidden>
 <script>
+// Этапы отчёта. Если в данных есть «Изготовление» или «Логистика» (МЦ, СКЦ), поставка делится на них.
+window.rpStages = function (names) {
+  var split = names.some(function (n) { return /изготов|логист/i.test(n); });
+  return [["Проектирование", /проект/i]]
+    .concat(!split || names.some(function (n) { return /постав/i.test(n); }) ? [["Поставка", /постав/i]] : [])
+    .concat(split ? [["Изготовление", /изготов/i], ["Логистика", /логист/i]] : [])
+    .concat([["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]]);
+};
 (function () {
   /*XLSX-START*/
   async function readXlsx(buf) {
@@ -85,7 +93,7 @@
   function toData(rows) {
     var names = ["Проект", "Этап", "Код объекта", "Наименование объекта", "Код оборудования", "Дисциплина / Оборудование", "Стоимость, всего", "Стоимость, план", "Стоимость, факт", "Плановое начало", "Плановое окончание", "Фактическое начало", "Фактическое окончание", "Участок"];
     var head = (rows[0] || []).map(function (h) { return String(h || "").trim(); });
-    var ix = names.map(function (n) { var i = head.indexOf(n); if (i < 0) throw new Error("Нет колонки: " + n); return i; });
+    var ix = names.map(function (n) { var i = head.indexOf(n); if (i < 0 && n !== "Участок") throw new Error("Нет колонки: " + n); return i; });
     var codes = {}, out = [];
     rows.slice(1).forEach(function (r) {
       var g = ix.map(function (i) { return r[i] == null ? "" : r[i]; });
@@ -389,7 +397,7 @@ function stages() {
   var tiles = view.querySelector(".rptiles"), rows = view.querySelectorAll(".rpsec")[0];
   if (!tiles || !rows || tiles.querySelector(".sb")) return;
   var all = Array.from(rows.querySelectorAll(".rprow"));
-  var html = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]].map(function (n, i) {
+  var html = rpStages(all.map(function (e) { return e.firstChild.textContent; })).map(function (n, i) {
     var r = all.find(function (e) { return n[1].test(e.firstChild.textContent); });
     var fact = r ? Math.round(parseFloat(r.querySelector("i").style.width) || 0) : 0;
     var plan = r ? Math.round(parseFloat(r.querySelector("u").style.left) || 0) : 0;
@@ -537,13 +545,13 @@ skeleton();
 .gs svg{display:block;width:100%;height:auto}.gs-fill{transform-box:fill-box;transform-origin:left;animation:gs-grow 1s ease backwards}@keyframes gs-grow{from{transform:scaleX(0)}}
 </style>
 <script>
-(function () { var view = document.getElementById("rpView"), Y = "#b8860b", ORDER = ["Проектирование", "Поставка", "Строительство", "ПНР"], mode = "m"; function time(d) { return new Date(d + "T00:00:00").getTime(); }
+(function () { var view = document.getElementById("rpView"), Y = "#b8860b", ORDER = ["Проектирование", "Поставка", "Изготовление", "Логистика", "Строительство", "ПНР"], mode = "m"; function time(d) { return new Date(d + "T00:00:00").getTime(); }
 function show(d) { return d ? d.split("-").reverse().join(".") : "-"; } function pct(a, b) { return b ? Math.max(0, Math.min(100, a / b * 100)) : 0; }
 function tx(x, y, t, size, anchor, fill) { return `<text x="${x}" y="${y}" font-size="${size || 11}" font-weight="700" text-anchor="${anchor || "middle"}" fill="${fill || "#111"}">${t}</text>`; } function add(s, r) {
 s.total += +r[5] || 0; s.plan += +r[6] || 0; s.fact += +r[7] || 0; if (r[8] && (!s.start || r[8] < s.start)) s.start = r[8]; if (r[9] && (!s.end || r[9] > s.end)) s.end = r[9]; }
 function empty(name) { return { name: name, total: 0, plan: 0, fact: 0, start: "", end: "" }; } function chart(rows) { var map = {}, all = empty("Итого");
 rows.forEach(function (r) { var n = String(r[0] || "").trim(); if (!n) return; map[n] = map[n] || empty(n); add(map[n], r); add(all, r); });
-var list = Object.values(map).sort(function (a, b) { return (ORDER.indexOf(a.name) + 1 || 9) - (ORDER.indexOf(b.name) + 1 || 9); }); if (!list.length) list = ORDER.map(empty);
+var list = Object.values(map).sort(function (a, b) { return (ORDER.indexOf(a.name) + 1 || 9) - (ORDER.indexOf(b.name) + 1 || 9); }); if (!list.length) list = rpStages([]).map(function (s) { return empty(s[0]); });
 var cy = String(new Date().getFullYear()), y0 = +(all.start || cy).slice(0, 4), y1 = +(all.end || cy).slice(0, 4) + 1, t0 = time(y0 + "-01-01"), t1 = time(y1 + "-01-01"); function X(t) { return 520 + (t - t0) / (t1 - t0) * 660; } var sep = 50 + list.length * 34, h = sep + 36, o = "";
 for (var y = y0; y <= y1; y++) { o += `<path d="M${X(time(y + "-01-01"))} 6V${h - 2}" stroke="#eee"/>`; if (y < y1) o += tx((X(time(y + "-01-01")) + X(time((y + 1) + "-01-01"))) / 2, mode === "y" ? 20 : 14, y, 10); } if (mode !== "y") for (var m = new Date(y0, 0, 1), k = mode === "q" ? 3 : 1; m < t1; m.setMonth(m.getMonth() + k)) { var a = X(+m), z = X(+new Date(m.getFullYear(), m.getMonth() + k, 1)); if (m.getMonth()) o += `<path d="M${a} 18V${h - 2}" stroke="#f3f3f3"/>`; o += tx((a + z) / 2, 27, k === 3 ? ["I", "II", "III", "IV"][m.getMonth() / 3] : String(m.getMonth() + 1).padStart(2, "0"), k === 3 ? 8 : 7, "middle", "#777"); }
 o += `<path d="M0 30H1190" stroke="#eee"/>` + tx(48, 20, "Этап", 10, "start") + tx(270, 20, "Начало", 10) + tx(350, 20, "Окончание", 10) + tx(422, 20, "Факт", 10) + tx(482, 20, "План", 10); function row(y, s, size) {
@@ -565,7 +573,7 @@ mount(); })();
 .obx-head{display:flex;align-items:center;gap:10px;width:100%;padding:14px 20px;border:0;background:none;cursor:pointer;font:700 14px Inter,sans-serif;color:#111}.obx-head b{padding:2px 9px;border-radius:9px;background:#111;color:#fff;font-size:11px}
 .obx-head i{margin-left:auto;width:7px;height:7px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}.obx.open i{transform:rotate(225deg)}
 .obx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.obx.open .obx-body{grid-template-rows:1fr}.obx-in{min-height:0;overflow:clip;padding:0 16px;transition:padding .45s ease}.obx.open .obx-in{padding-bottom:12px}
-.obx-r{display:grid;grid-template-columns:270px repeat(3,minmax(150px,1fr));column-gap:14px;align-items:center;padding:0 10px;margin-bottom:5px}.obx-th{position:sticky;top:0;z-index:1;background:#fff;height:22px;font-size:11px;font-weight:800}
+.obx-r{display:grid;grid-template-columns:270px repeat(var(--n,3),minmax(0,1fr));column-gap:14px;align-items:center;padding:0 10px;margin-bottom:5px}.obx-th{position:sticky;top:0;z-index:1;background:#fff;height:22px;font-size:11px;font-weight:800}
 .obx-c{min-height:42px;border-radius:10px;box-shadow:0 4px 10px -6px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.07)}.obx-n{min-width:0;font-size:9.5px;font-weight:700}.obx-n b{display:block;font-size:11px;font-weight:800}.obx-n span{display:block}
 .obx-t{position:relative;height:7px;border-radius:4px;background:#ececec;margin-bottom:5px}.obx-f{height:7px;border-radius:4px;background:#111}.obx-m{position:absolute;top:-2px;width:3px;height:11px;border-radius:2px;background:#b8860b}
 .obx-d{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:#555;line-height:1.3}.obx-d b{color:#111;font-weight:800}.obx-d i{font-style:normal;color:#b8860b}
@@ -573,8 +581,8 @@ mount(); })();
 <script>
 (function () { var view = document.getElementById("rpView"); function esc(v) { return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function pct(a, b) { return b ? Math.max(0, Math.min(100, Math.round(a / b * 100))) : 0; } function date(d) { return d ? d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(2, 4) : ""; }
-function list(rows) { var map = {}; rows.forEach(function (r) { var k = String(r[1] || "").trim(); if (!k) return; var o = map[k] = map[k] || { code: k, name: r[2], st: [] };
-var i = ["Проект", "Постав", "Строит"].indexOf(String(r[0] || "").trim().slice(0, 6)); if (i < 0) return; var s = o.st[i] = o.st[i] || { total: 0, plan: 0, fact: 0, start: "", end: "" };
+function list(rows, stages) { var map = {}; rows.forEach(function (r) { var k = String(r[1] || "").trim(); if (!k) return; var o = map[k] = map[k] || { code: k, name: r[2], st: [] };
+var i = stages.findIndex(function (s) { return s[1].test(r[0]); }); if (i < 0) return; var s = o.st[i] = o.st[i] || { total: 0, plan: 0, fact: 0, start: "", end: "" };
 s.total += +r[5] || 0; s.plan += +r[6] || 0; s.fact += +r[7] || 0; if (r[8] && (!s.start || r[8] < s.start)) s.start = r[8]; if (r[9] && (!s.end || r[9] > s.end)) s.end = r[9]; });
 return Object.values(map).sort(function (a, b) { return a.code.localeCompare(b.code); }); } function cell(s) {
 if (!s) return `<div><div class="obx-t"></div><div class="obx-d"><span>-</span></div></div>`; var f = pct(s.fact, s.total), p = pct(s.plan, s.total);
@@ -582,10 +590,10 @@ return `<div><div class="obx-t"><div class="obx-f" style="width:${f}%"></div>${p
 } function mount() { var h2 = view.querySelector(".rphead h2"); if (!h2 || !view.querySelector(".gs") || view.querySelector(".obx")) return; var box = document.createElement("section");
 box.className = "obx"; box.innerHTML = `<button type="button" class="obx-head"><span>Объекты</span><b></b><i></i></button><div class="obx-body"></div>`; view.appendChild(box);
 box.firstChild.addEventListener("click", function () { if (box.classList.toggle("open")) setTimeout(function () { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 460); });
-fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { var a = list(d && d.rows || []);
+fetch("/api/report/" + encodeURIComponent(h2.textContent.trim().split(" ")[0])).then(function (r) { return r.json(); }).then(function (d) { var rows = d && d.rows || [], stages = rpStages(rows.map(function (r) { return r[0]; })).slice(0, -1), a = list(rows, stages); box.style.setProperty("--n", stages.length);
 box.querySelector("b").textContent = a.length;
-box.lastChild.innerHTML = `<div class="obx-in"><div class="obx-r obx-th"><span>Объект</span><span>Проектирование</span><span>Поставка</span><span>Строительство</span></div>` + a.map(function (o) {
-return `<div class="obx-r obx-c"><div class="obx-n"><b>${esc(o.code)}</b><span>${esc(o.name)}</span></div>${cell(o.st[0])}${cell(o.st[1])}${cell(o.st[2])}</div>`;
+box.lastChild.innerHTML = `<div class="obx-in"><div class="obx-r obx-th"><span>Объект</span>${stages.map(function (s) { return "<span>" + s[0] + "</span>"; }).join("")}</div>` + a.map(function (o) {
+return `<div class="obx-r obx-c"><div class="obx-n"><b>${esc(o.code)}</b><span>${esc(o.name)}</span></div>${stages.map(function (s, i) { return cell(o.st[i]); }).join("")}</div>`;
 }).join("") + "</div>"; }).catch(function () { box.lastChild.textContent = "Не удалось загрузить объекты"; }); } new MutationObserver(mount).observe(view, { childList: true, subtree: true }); mount(); })();
 </script>
 <style>.rptiles .rpcard.tb .tb-num{font:700 62px/1 Inter,sans-serif;letter-spacing:-1px}.sb em,.tb-pf em{font-style:normal}.sb .sb-pair>div:last-child em{color:#b8860b}</style>

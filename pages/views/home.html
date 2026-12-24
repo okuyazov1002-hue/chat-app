@@ -129,10 +129,11 @@
   }
 
   function stages(rows) {
-    var names = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]];
+    var names = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Изготовление", /изготов/i], ["Логистика", /логист/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]];
     $("hmStages").innerHTML = names.map(function (n) {
       var T = 0, P = 0, F = 0;
       rows.forEach(function (r) { if (n[1].test(r.v[0])) { T += r.v[5]; P += r.v[6]; F += r.v[7]; } });
+      if (!T && /Изготовление|Логистика/.test(n[0])) return "";
       var f = pct(F, T), p = pct(P, T);
       return '<div class="hm-stage"><div class="hm-line"><span>' + n[0] + "</span><span>" + (T ? num(f, 1) + "% / " + num(p, 1) + "%" : "\u2014") + "</span></div>" + bar(f, p)
         + '<div class="hm-line" style="margin:6px 0 0"><small>' + (T ? mln(T) : "нет данных") + "</small></div></div>";

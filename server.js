@@ -21,6 +21,9 @@ app.use(session({
   cookie: { httpOnly: true, sameSite: 'lax', secure: 'auto', maxAge: 1000 * 60 * 60 * 12 }
 }));
 
+// 3D-модели отдаём только после входа, поэтому они лежат в pages, а не в public.
+app.use('/3d', (req, res, next) => req.session.user ? next() : res.redirect('/login.html'), express.static(require('path').join(__dirname, 'pages', '3d'), { setHeaders: res => res.set('Cache-Control', 'private, no-cache') }));
+
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const page = body => `<!doctype html><meta charset="utf-8"><title>UPMO</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif}.box{background:#fff;width:280px;padding:32px;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);text-align:center}input,button{width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #ccd3dd;font-size:14px}button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}input:focus{outline:none;border-color:#1f5fbf;box-shadow:0 0 0 3px rgba(31,95,191,.2)}</style><div class="box"><h1>UPMO</h1>` + body + `</div><script src="/bg-waves.js" defer></script>`;
 const fails = {};
@@ -237,6 +240,14 @@ app.get('/', (req, res) => {
 // ---- Диаграмма Ганта: работы и связи (Mongo: gantt_tasks, gantt_links) ----
 app.use("/api/gantt", express.json({ limit: "1mb" }));
 const ganttAuth = function (req, res, next) { if (!req.session || !req.session.user) return res.status(401).json({ error: "auth" }); next(); };
+// Проекты и список этапов меняют только разработчик, админ и директор.
+const projAuth = async function (req, res, next) {
+  try {
+    const d = await mongoose.connection.db.collection("users").findOne({ username: req.session.user }, { projection: { role: 1, position: 1 } });
+    if (d && (d.role === "developer" || d.role === "admin" || /^\s*директор\s*$/i.test(d.position || ""))) return next();
+    res.status(403).json({ error: "Нет прав" });
+  } catch (e) { res.status(500).json({ error: "server" }); }
+};
 const gcol = function (n) { return mongoose.connection.db.collection(n); };
 const gid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
 const gstr = function (v, n) { return String(v == null ? "" : v).trim().slice(0, n || 200); };
@@ -308,7 +319,7 @@ app.use("/api/gstages", express.json({ limit: "1mb" }));
 app.use("/api/projects", express.json({ limit: "1mb" }));
 const pq = function (id) { const n = Number(id); return Number.isFinite(n) ? { $or: [{ id: id }, { id: n }] } : { id: id }; };
 const ptype = function (v) { return v === "aux" ? "aux" : v === "mile" ? "mile" : "main"; };
-app.post("/api/projects", ganttAuth, async function (req, res) {
+app.post("/api/projects", ganttAuth, projAuth, async function (req, res) {
   try {
     const code = gstr(req.body.code, 20).toUpperCase(), name = gstr(req.body.name, 200);
     if (!code || !name) return res.status(400).json({ error: "bad" });
@@ -320,7 +331,7 @@ app.post("/api/projects", ganttAuth, async function (req, res) {
     res.json({ id: doc.id, type: doc.type, code: doc.code, name: doc.name, ord: doc.ord });
   } catch (e) { res.status(500).json({ error: "server" }); }
 });
-app.put("/api/projects/:id", ganttAuth, async function (req, res) {
+app.put("/api/projects/:id", ganttAuth, projAuth, async function (req, res) {
   try {
     const col = gcol("tender_reg"), cur = await col.findOne(pq(req.params.id));
     if (!cur) return res.status(404).json({ error: "none" });
@@ -340,7 +351,7 @@ app.put("/api/projects/:id", ganttAuth, async function (req, res) {
     res.json({ id: o.id, type: o.type, code: o.code, name: o.name, ord: o.ord });
   } catch (e) { res.status(500).json({ error: "server" }); }
 });
-app.delete("/api/projects/:id", ganttAuth, async function (req, res) {
+app.delete("/api/projects/:id", ganttAuth, projAuth, async function (req, res) {
   try {
     const col = gcol("tender_reg"), cur = await col.findOne(pq(req.params.id));
     if (!cur) return res.status(404).json({ error: "none" });
@@ -353,7 +364,7 @@ app.get("/api/gstages", ganttAuth, async function (req, res) {
   try { res.json(await gcol("gantt_stages").find({}, { projection: { _id: 0 } }).sort({ project: 1, ord: 1 }).toArray()); }
   catch (e) { res.status(500).json({ error: "server" }); }
 });
-app.put("/api/gstages/:project", ganttAuth, async function (req, res) {
+app.put("/api/gstages/:project", ganttAuth, projAuth, async function (req, res) {
   try {
     const p = gstr(req.params.project, 40), a = Array.isArray(req.body.stages) ? req.body.stages : null;
     if (!p || !a || a.length < 1 || a.length > 20) return res.status(400).json({ error: "bad" });
