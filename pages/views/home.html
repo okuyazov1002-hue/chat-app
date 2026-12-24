@@ -1,0 +1,186 @@
+<style>
+.hm{position:fixed;left:100px;top:20px;bottom:20px;right:20px;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax(280px,360px);grid-template-rows:auto minmax(0,1fr);gap:16px;font-family:Inter,system-ui,sans-serif;color:#111}
+.hm *{box-sizing:border-box}
+.hm-c{min-width:0;min-height:0;padding:22px 24px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.18)}
+.hm h3{margin:0 0 14px;font-size:14px;font-weight:700}
+.hm small{font-size:11px;color:#666}
+.hm-hi{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.hm-time{font-size:52px;font-weight:700;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hm-hi p{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.hm-sum{grid-column:2/4;display:flex;align-items:center;gap:32px;background:#444;color:#fff}
+.hm-sum small{color:#d0d0d0}
+.hm-ring{position:relative;flex:none;width:150px;height:150px}
+.hm-ring svg{display:block;width:100%;height:100%}
+.hm-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hm-ring b{font-size:28px;line-height:1.15}
+.hm-nums{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px}
+.hm-nums b{display:block;margin-top:4px;font-size:26px;line-height:1.1;white-space:nowrap}
+.hm-nums .pl{color:#e0a91b}
+.hm-list{display:flex;flex-direction:column}
+.hm-scroll{flex:1;min-height:0;margin:0 -8px;padding:2px 8px 8px;overflow:auto;scrollbar-width:thin}
+.hm-stage{margin-bottom:20px}
+.hm-stage:last-child{margin-bottom:0}
+.hm-line{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;font-weight:600}
+.hm-line span:last-child{white-space:nowrap}
+.hm-bar{position:relative;height:8px;border-radius:4px;background:#e8e8e8}
+.hm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#111}
+.hm-bar u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;border-radius:2px;background:#b8860b}
+.hm-key{display:flex;gap:16px;margin:-6px 0 16px;font-size:11px;color:#666}
+.hm-key span:before{content:"";display:inline-block;width:14px;height:8px;margin-right:6px;border-radius:4px;background:#111}
+.hm-key span+span:before{width:3px;height:12px;vertical-align:-2px;background:#b8860b}
+.hm-pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,30%) 52px 74px;gap:14px;align-items:center;width:100%;margin-bottom:8px;padding:10px 14px;border:0;border-radius:14px;background:#fff;color:#111;font:inherit;font-size:12px;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.1);transition:box-shadow .2s}
+.hm-pr:hover{box-shadow:0 0 0 1px rgba(0,0,0,.2),0 5px 14px rgba(0,0,0,.18)}
+.hm-pr:focus-visible{outline:2px solid #444;outline-offset:2px}
+.hm-pr b{display:block;font-size:11px;color:#666}
+.hm-pr .n{text-align:right;font-weight:700;white-space:nowrap}
+.hm .bad{color:#b3261e}
+.hm-it{padding:10px 0;border-top:1px solid #ececec;font-size:12px;line-height:1.4}
+.hm-it:first-child{border-top:0;padding-top:0}
+.hm-it div{display:flex;justify-content:space-between;gap:10px;margin-top:3px;font-size:11px;color:#666}
+.hm-it div b{white-space:nowrap}
+.hm-no{font-size:12px;line-height:1.5;color:#666}
+.hm-tabs{display:flex;gap:4px;margin:0 0 14px;padding:4px;border-radius:18px;background:#eee}
+.hm-tabs button{flex:1;height:28px;padding:0 8px;border:0;border-radius:14px;background:none;color:#555;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.hm-tabs button[aria-pressed=true]{background:#444;color:#fff}
+.hm-tabs button:focus-visible{outline:2px solid #111;outline-offset:1px}
+@media(max-width:1100px){
+.hm{position:static;display:flex;flex-direction:column;margin:-8px 0 0 -24px}
+.hm-sum{flex-wrap:wrap}.hm-nums{flex:1 1 260px}.hm-list{max-height:640px}
+}
+@media(max-width:620px){.hm-pr{grid-template-columns:minmax(0,1fr) 52px 70px}.hm-pr .hm-bar{display:none}}
+</style>
+<div class="hm" id="hm">
+  <section class="hm-c hm-hi"><div><div class="hm-time" id="hmTime"></div><small id="hmDate"></small></div><p id="hmHi"></p></section>
+  <section class="hm-c hm-sum" id="hmSum"><small>Загрузка...</small></section>
+  <section class="hm-c hm-list"><h3>Этапы по всем проектам</h3><div class="hm-key"><span>факт</span><span>план</span></div><div class="hm-scroll" id="hmStages"></div></section>
+  <section class="hm-c hm-list"><h3>Проекты</h3><div class="hm-scroll" id="hmProjects"></div></section>
+  <section class="hm-c hm-list"><h3>Сроки</h3>
+    <div class="hm-tabs"><button type="button" data-k="late" aria-pressed="true">Просрочено</button><button type="button" data-k="soon" aria-pressed="false">Ближайшие 30 дней</button></div>
+    <div class="hm-scroll" id="hmDue"></div></section>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("hm"), LIMIT = 50;
+  function $(id) { return root.querySelector("#" + id); }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function dm(s) { return s.split("-").reverse().join("."); }
+  function pct(a, b) { return b ? a / b * 100 : 0; }
+  function num(x, n) { return x.toLocaleString("ru-RU", { minimumFractionDigits: n, maximumFractionDigits: n }); }
+  function mln(x) { return "$" + num(x / 1e6, 2) + " млн"; }
+  function lim(x) { return Math.max(0, Math.min(100, x)); }
+  function bar(f, p) { return '<div class="hm-bar"><i style="width:' + lim(f) + '%"></i>' + (p ? '<u style="left:' + lim(p) + '%"></u>' : "") + "</div>"; }
+  function diff(d) { return (d > 0 ? "+" : d < 0 ? "\u2212" : "") + num(Math.abs(d), 1); }
+  function round1(x) { return Math.round(x * 10) / 10; }
+  function none(t) { return '<div class="hm-no">' + t + "</div>"; }
+  function api(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (r.status === 401) { location.href = "/login.html"; return new Promise(function () {}); }
+      if (!r.ok) throw new Error(url);
+      return r.json();
+    });
+  }
+
+  function clock() {
+    if (!root.isConnected) return clearInterval(timer);
+    var d = new Date(), s = d.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("hmTime").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    $("hmDate").textContent = s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  var timer = setInterval(clock, 5000);
+  clock();
+  api("/api/me").then(function (u) { $("hmHi").textContent = "Здравствуйте, " + (u.name || u.username); }).catch(function () {});
+
+  // Переход в отчёт сразу на нужный проект: ждём список слева и нажимаем строку с этим кодом.
+  function openReport(code) {
+    document.querySelector('.upmo-side a[href="/report.html"]').click();
+    var n = 0, t = setInterval(function () {
+      var it = Array.from(document.querySelectorAll(".rpitem")).find(function (b) { return b.querySelector("b").textContent === code; });
+      if (it) it.click();
+      if (it || ++n > 100 || location.pathname !== "/report.html") clearInterval(t);
+    }, 100);
+  }
+
+  function summary(list) {
+    var T = 0, P = 0, F = 0;
+    list.forEach(function (p) { if (p.t) { T += p.t.total; P += p.t.plan; F += p.t.fact; } });
+    if (!T) return $("hmSum").innerHTML = "<small>Данных пока нет. Загрузите Excel по проекту на странице «Отчёт».</small>";
+    var f = pct(F, T), p = pct(P, T), d = round1(f - p), L = 2 * Math.PI * 62, a = lim(p) / 50 * Math.PI - Math.PI / 2;
+    function pt(r) { return (75 + r * Math.cos(a)) + " " + (75 + r * Math.sin(a)); }
+    $("hmSum").innerHTML = '<div class="hm-ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#666" stroke-width="12"/>'
+      + (F ? '<circle cx="75" cy="75" r="62" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="' + lim(f) / 100 * L + " " + L + '" transform="rotate(-90 75 75)"/>' : "")
+      + (P ? '<path d="M' + pt(53) + "L" + pt(71) + '" stroke="#e0a91b" stroke-width="4" stroke-linecap="round"/>' : "")
+      + "</svg><div><b>" + num(f, 1) + "%</b><small>факт</small></div></div>"
+      + '<div class="hm-nums"><div><small>Стоимость проектов</small><b>' + mln(T) + "</b></div><div><small>Выполнено</small><b>" + mln(F) + "</b></div>"
+      + '<div><small>План</small><b class="pl">' + num(p, 1) + "%</b></div><div><small>Отклонение от плана, п.п.</small><b>" + diff(d) + "</b></div>"
+      + "<div><small>Проектов с данными</small><b>" + list.filter(function (p) { return p.t; }).length + " из " + list.length + "</b></div></div>";
+  }
+
+  function projects(list) {
+    var box = $("hmProjects");
+    list = list.slice().sort(function (a, b) { return !a.t - !b.t || (a.t ? a.d - b.d : 0); });
+    box.innerHTML = list.map(function (p, i) {
+      return '<button type="button" class="hm-pr" data-i="' + i + '" title="Открыть отчёт"><span>' + esc(p.name) + "<b>" + esc(p.code) + "</b></span>"
+        + (p.t ? bar(p.f, p.p) + '<span class="n">' + num(p.f, 1) + '%</span><span class="n' + (p.d < 0 ? " bad" : "") + '">' + diff(p.d) + " п.п.</span>"
+          : bar(0, 0) + '<span class="n">\u2014</span><span class="n"><small>нет данных</small></span>') + "</button>";
+    }).join("") || none("Проектов пока нет");
+    box.onclick = function (e) { var b = e.target.closest(".hm-pr"); if (b) openReport(list[b.dataset.i].code); };
+  }
+
+  function stages(rows) {
+    var names = [["Проектирование", /проект/i], ["Поставка", /постав/i], ["Строительство", /строит/i], ["ПНР", /пнр|испыт/i]];
+    $("hmStages").innerHTML = names.map(function (n) {
+      var T = 0, P = 0, F = 0;
+      rows.forEach(function (r) { if (n[1].test(r.v[0])) { T += r.v[5]; P += r.v[6]; F += r.v[7]; } });
+      var f = pct(F, T), p = pct(P, T);
+      return '<div class="hm-stage"><div class="hm-line"><span>' + n[0] + "</span><span>" + (T ? num(f, 1) + "% / " + num(p, 1) + "%" : "\u2014") + "</span></div>" + bar(f, p)
+        + '<div class="hm-line" style="margin:6px 0 0"><small>' + (T ? mln(T) : "нет данных") + "</small></div></div>";
+    }).join("");
+  }
+
+  function due(rows, failed) {
+    var now = new Date(), a = iso(now), z = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30));
+    var open = rows.filter(function (r) { return r.v[9] && !r.v[11] && !(r.v[5] && r.v[7] >= r.v[5]); })
+      .sort(function (x, y) { return x.v[9] < y.v[9] ? -1 : x.v[9] > y.v[9] ? 1 : 0; });
+    var sets = { late: open.filter(function (r) { return r.v[9] < a; }), soon: open.filter(function (r) { return r.v[9] >= a && r.v[9] <= z; }) };
+    function days(s) { return Math.round((Date.parse(a) - Date.parse(s)) / 864e5); }
+    function draw(k) {
+      var s = sets[k];
+      $("hmDue").innerHTML = (failed ? '<div class="hm-it bad">Не загрузились данные: ' + esc(failed.join(", ")) + "</div>" : "") + (s.slice(0, LIMIT).map(function (r) {
+        var v = r.v, n = Math.abs(days(v[9]));
+        return '<div class="hm-it">' + esc(v[4] || v[2]) + "<div><span>" + esc([r.code, v[1], v[0]].filter(Boolean).join(" · ")) + '</span><b class="' + (k === "late" ? "bad" : "") + '">'
+          + (k === "late" ? n + " дн." : n ? "через " + n + " дн." : "сегодня") + "</b></div><div><span>срок " + dm(v[9]) + "</span><span>" + num(pct(v[7], v[5]), 0) + "%</span></div></div>";
+      }).join("") || none(k === "late" ? "Просроченных работ нет" : "В ближайшие 30 дней сроков нет")) + (s.length > LIMIT ? none("Показаны первые " + LIMIT + " из " + s.length) : "");
+      $("hmDue").scrollTop = 0;
+    }
+    root.querySelectorAll(".hm-tabs button").forEach(function (b) {
+      b.textContent = (b.dataset.k === "late" ? "Просрочено" : "30 дней") + " · " + sets[b.dataset.k].length;
+      b.onclick = function () {
+        root.querySelectorAll(".hm-tabs button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        draw(b.dataset.k);
+      };
+    });
+    draw("late");
+  }
+
+  Promise.all([api("/api/projects"), api("/api/report")]).then(function (a) {
+    var list = a[0].filter(function (p) { return p.type !== "mile"; }).map(function (p) {
+      var t = a[1].totals[p.code]; t = t && t.total ? t : null;
+      var f = t ? pct(t.fact, t.total) : 0, q = t ? pct(t.plan, t.total) : 0;
+      return { code: p.code, name: p.name, t: t, f: f, p: q, d: round1(f - q) };
+    });
+    if (!root.isConnected) return;
+    summary(list); projects(list);
+    var failed = [];
+    return Promise.all(list.filter(function (p) { return p.t; }).map(function (p) {
+      return api("/api/report/" + encodeURIComponent(p.code)).then(function (d) { return (d && d.rows || []).map(function (v) { return { code: p.code, v: v }; }); })
+        .catch(function () { failed.push(p.code); return []; });
+    })).then(function (x) {
+      if (!root.isConnected) return;
+      var rows = [].concat.apply([], x);
+      stages(rows); due(rows, failed.length ? failed : null);
+    });
+  }).catch(function () { if (root.isConnected) $("hmSum").innerHTML = "<small>Не удалось загрузить данные. Обновите страницу.</small>"; });
+})();
+</script>
