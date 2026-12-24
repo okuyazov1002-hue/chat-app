@@ -28,6 +28,7 @@
 .rpdet td,.rpdet th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 .rpdet th{color:#777;font-weight:600}.rpdet .n{text-align:right;white-space:nowrap}
 .rpxl{position:relative;flex:none;margin-left:auto}
+.rpnote{margin-left:auto;font-size:11px;color:#666;text-align:right}.rpnote+.cur-sw{width:190px;flex:none}.rphead .rpxl{margin-left:0}
 .rpmenu{position:absolute;right:0;top:34px;z-index:5;min-width:170px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .rpmenu[hidden]{display:none}
 .rpmenu button{display:block;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:#222;font:11px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
@@ -44,6 +45,27 @@
 <input type="file" id="rpFile" accept=".xlsx" hidden>
 <script>
 // Этапы отчёта. У СКЦ и МЦ, а также если в данных есть «Изготовление» или «Логистика», поставка делится на них.
+// Валюта отчёта: сначала валюта контракта, дальше та, что выбрана переключателем.
+window.rpMoney = {
+  own: "USD", cur: "USD",
+  open: function (code, head) {
+    var m = this;
+    m.own = m.cur = upmoCur(code);
+    m.note = document.createElement("span"); m.note.className = "rpnote"; head.appendChild(m.note);
+    head.appendChild(upmoMoney.make([["EUR", "EUR"], ["USD", "USD"], ["UZS", "UZS"]], m.cur, m.own, function (c) { m.cur = c; m.paint(); }));
+  },
+  paint: function () {
+    var m = this;
+    m.note.textContent = upmoMoney.note(m.own, m.cur);
+    document.querySelectorAll("#rpView [data-money]").forEach(function (e) {
+      var p = upmoMoney.parts(upmoMoney.conv(+e.dataset.money, m.own, m.cur), m.cur), tile = e.classList.contains("tb");
+      if (tile) e.querySelector("h2").textContent = "Стоимость проекта · " + m.cur;
+      if (tile) e.querySelector(".tb-num").style.fontSize = m.cur === "UZS" ? "46px" : "";
+      e.querySelector(tile ? ".tb-num" : "em").textContent = p.sign + p.num;
+      e.querySelector(tile ? ".tb-unit" : "span").textContent = p.unit;
+    });
+  }
+};
 window.rpStages = function (names) {
   var h = document.querySelector("#rpView .rphead h2"), supply = names.some(function (n) { return /постав/i.test(n); });
   var split = names.some(function (n) { return /изготов|логист/i.test(n); }) || (!supply && !!h && /^(CSM01|PSP01) /.test(h.textContent));
@@ -174,6 +196,7 @@ window.rpStages = function (names) {
   }
   function barRow(title, rows, parent) {
     var s = sums(rows), r = node("div", "rprow", "", parent);
+    r.dataset.v = s[0];
     node("div", "", title, r);
     var b = node("div", "rpbar", "", r);
     node("i", "", "", b).style.width = Math.min(100, pct(s[2], s[0])) + "%";
@@ -212,12 +235,13 @@ window.rpStages = function (names) {
     view.textContent = "";
     var head = node("div", "rphead", "", view);
     node("h2", "", p.code + " " + p.name, head);
+    rpMoney.open(p.code, head);
     excelButton(head, p, data);
     if (!data) data = { rows: [] };
     var s = sums(data.rows), tiles = node("div", "rptiles", "", view);
     [["Общая стоимость", mln(s[0])]].forEach(function (c) {
       var card = node("div", "rpcard", "", tiles);
-      node("small", "", c[0], card); node("strong", "", c[1], card);
+      node("small", "", c[0], card); node("strong", "", c[1], card).dataset.v = s[0];
     });
     var st = node("div", "rpcard rpsec", "", view);
     node("h4", "", "По этапам (полоса: факт, черта: план)", st);
@@ -302,16 +326,15 @@ window.rpStages = function (names) {
   function style() {
     var card = view.querySelector(".rptiles .rpcard:not(.tb)");
     if (!card) return;
-    var sum = card.querySelector("strong").textContent.replace(" млн", "");
+    card.dataset.money = card.querySelector("strong").dataset.v;
     card.textContent = "";
     card.classList.add("tb");
     var canvas = add("canvas", "", "", card);
-    var cur = upmoCur(view.querySelector(".rphead h2").textContent.split(" ")[0]), iso = cur === "€" ? "EUR" : "USD";
-    add("h2", "", "Стоимость проекта · " + iso, card);
+    add("h2", "", "", card);
     var mid = add("div", "", "", card);
-    add("div", "tb-num", cur + sum, mid);
+    add("div", "tb-num", "", mid);
     add("div", "tb-unit", "млн", mid);
-    add("div", "tb-note", "стоимость проекта · " + iso, card);
+    rpMoney.paint();
     pollen(canvas);
   }
   function pollen(canvas) {
@@ -403,12 +426,11 @@ function stages() {
     var r = all.find(function (e) { return n[1].test(e.firstChild.textContent); });
     var fact = r ? Math.round(parseFloat(r.querySelector("i").style.width) || 0) : 0;
     var plan = r ? Math.round(parseFloat(r.querySelector("u").style.left) || 0) : 0;
-    var usd = r ? r.querySelector(".rpr").textContent.replace(" млн", "") : "0,00";
     function pc(v, l) { return `<div><div class="sb-row">${dg(String(v), 23)}<span>%</span></div><small>${l}</small></div>`; }
-    return `<div class="sb-cell"><h3>${n[0]}</h3><div class="sb-line"><div class="sb-num${fact ? " on" : ""}">${i + 1}</div><div class="sb-bar"><div class="sb-fill" style="width:${fact}%;animation-delay:${i / 4}s"></div>${plan ? `<div class="sb-mark" style="left:${plan}%"></div>` : ""}</div></div><div class="sb-row">${dg(usd, 28)}<span>млн ${upmoCur(view.querySelector(".rphead h2").textContent.split(" ")[0])}</span></div><div class="sb-pair">${pc(fact, "факт")}${pc(plan, "план")}</div></div>`;
+    return `<div class="sb-cell"><h3>${n[0]}</h3><div class="sb-line"><div class="sb-num${fact ? " on" : ""}">${i + 1}</div><div class="sb-bar"><div class="sb-fill" style="width:${fact}%;animation-delay:${i / 4}s"></div>${plan ? `<div class="sb-mark" style="left:${plan}%"></div>` : ""}</div></div><div class="sb-row" data-money="${r ? r.dataset.v : 0}">${dg("", 28)}<span></span></div><div class="sb-pair">${pc(fact, "факт")}${pc(plan, "план")}</div></div>`;
   }).join("");
   var box = document.createElement("section");
-  box.className = "sb"; box.innerHTML = html; tiles.appendChild(box);
+  box.className = "sb"; box.innerHTML = html; tiles.appendChild(box); rpMoney.paint();
 }
 new MutationObserver(stages).observe(view, { childList: true, subtree: true });
 stages();

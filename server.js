@@ -178,6 +178,7 @@ app.put("/api/orgm", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
   } catch (e) { res.status(500).json({ error: "orgm" }); }
 });
 require("./me-routes")(app, mongoose, bcrypt, express, (q, s, n) => ganttAuth(q, s, n));
+require("./rates-routes")(app, (q, s, n) => ganttAuth(q, s, n));
 require("./report-routes")(app, mongoose, express, (q, s, n) => ganttAuth(q, s, n), staffCanEdit);
 app.get("/api/staff/me", (q, s, n) => ganttAuth(q, s, n), async (req, res) => { res.json({ canEdit: await staffCanEdit(req), canMx: await staffCanEditMx(req) }); });
 app.post("/api/staff", (q, s, n) => ganttAuth(q, s, n), async (req, res) => {
